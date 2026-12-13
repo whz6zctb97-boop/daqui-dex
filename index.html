@@ -70,12 +70,21 @@ label.big-btn{cursor:pointer;text-align:center;box-sizing:border-box;-webkit-tap
 .price-alert-row:first-of-type{border-top:0}
 .price-alert-row button{flex:0 0 auto;padding:8px 11px;border:0;border-radius:9px;background:var(--yellow);color:#17191d;font-size:11px;font-weight:850}
 .wish-alert{margin-top:8px;padding:9px;border-radius:10px;background:#3a1f2e;border:1px solid #7c2d4e;font-size:11px;line-height:1.45}
+.dup-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.dup-badge{display:inline-block;margin-top:6px;padding:4px 9px;border-radius:999px;background:#3a2f12;color:var(--yellow);font-size:11px;font-weight:850}
+.trade-select{margin-top:8px}
+.share-note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:8px}
+.variant-group{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.variant-group h3{margin:0 0 8px;font-size:15px}
+.variant-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid #ffffff1a;font-size:12px;color:var(--muted);line-height:1.5}
+.variant-row b{color:var(--text)}
 </style>
 </head>
 <body><div class="app"><header><div class="brand">DaQui<span>Dex</span></div><button class="avatar" data-view="profile" aria-label="Profilo">⚡</button></header><main>
-<section class="view active" id="home"><div class="hero"><div class="eyebrow">La tua collezione Pokémon</div><h1>Ogni carta ha una storia.</h1><p>Raccogli, organizza e tieni sotto controllo la tua collezione, una carta alla volta.</p><button class="scan-cta" data-view="scan">📷 Scansiona una carta</button><button class="ghost-cta" data-view="search">＋ Cerca una carta</button></div><div class="head"><h2>Il tuo riepilogo</h2><small>La tua raccolta</small></div><div class="stats"><div class="stat"><div class="stat-label">Carte possedute</div><div class="stat-value accent" id="total-cards">0</div></div><div class="stat"><div class="stat-label">Valore stimato</div><div class="stat-value" id="total-value">— €</div></div></div><div id="home-stats"></div><div class="head"><h2>La tua collezione</h2><small id="home-count">0 carte</small></div><div id="home-collection"></div><div class="footer">DaQuiDex · La tua collezione Pokémon, il suo valore.</div></section>
+<section class="view active" id="home"><div class="hero"><div class="eyebrow">La tua collezione Pokémon</div><h1>Ogni carta ha una storia.</h1><p>Raccogli, organizza e tieni sotto controllo la tua collezione, una carta alla volta.</p><button class="scan-cta" data-view="scan">📷 Scansiona una carta</button><button class="ghost-cta" data-view="search">＋ Cerca una carta</button><button class="ghost-cta" data-view="duplicates">🔁 Doppioni e scambi</button></div><div class="head"><h2>Il tuo riepilogo</h2><small>La tua raccolta</small></div><div class="stats"><div class="stat"><div class="stat-label">Carte possedute</div><div class="stat-value accent" id="total-cards">0</div></div><div class="stat"><div class="stat-label">Valore stimato</div><div class="stat-value" id="total-value">— €</div></div></div><div id="home-stats"></div><div class="head"><h2>La tua collezione</h2><small id="home-count">0 carte</small></div><div id="home-collection"></div><div class="footer">DaQuiDex · La tua collezione Pokémon, il suo valore.</div></section>
 <section class="view" id="search"><h1 class="page-title">Cerca carte</h1><p class="desc">Cerca il nome in italiano, poi scegli la lingua della carta che possiedi.</p><form id="search-form"><label class="field-label" for="search-input">Nome della carta o del Pokémon</label><input class="search" id="search-input" type="search" placeholder="Es. Charizard, Pikachu…" autocomplete="off" minlength="2" required></form><div class="meta-grid"><div><label class="field-label" for="filter-number">Numero carta</label><input class="search" id="filter-number" type="search" placeholder="Es. 025"></div><div><label class="field-label" for="filter-illustrator">Illustratore</label><input class="search" id="filter-illustrator" type="search" placeholder="Nome illustratore"></div></div><div class="status" id="search-status" aria-live="polite">Scrivi almeno 2 caratteri per iniziare la ricerca in italiano.</div><div class="results" id="search-results"></div></section>
-<section class="view" id="collection"><h1 class="page-title">La mia collezione</h1><p class="desc">Le carte che hai aggiunto alla tua raccolta personale.</p><div class="head"><h2>Le tue carte</h2><small id="collection-count">0 carte</small></div><div class="toolbar"><div><label class="field-label" for="set-filter">Set</label><select class="control" id="set-filter"><option value="">Tutti i set</option></select></div><div><label class="field-label" for="sort-mode">Ordina per</label><select class="control" id="sort-mode"><option value="set">Set</option><option value="name">Nome</option><option value="value">Valore</option></select></div></div><button class="big-btn" data-view="scan">📷 Scansiona e aggiungi</button><div id="collection-list"></div><div class="hint" id="collection-storage-hint">La raccolta è salvata su questo dispositivo. Accedi per sincronizzarla online.</div></section>
+<section class="view" id="collection"><h1 class="page-title">La mia collezione</h1><p class="desc">Le carte che hai aggiunto alla tua raccolta personale.</p><div class="head"><h2>Le tue carte</h2><small id="collection-count">0 carte</small></div><div class="toolbar"><div><label class="field-label" for="set-filter">Set</label><select class="control" id="set-filter"><option value="">Tutti i set</option></select></div><div><label class="field-label" for="sort-mode">Ordina per</label><select class="control" id="sort-mode"><option value="set">Set</option><option value="name">Nome</option><option value="value">Valore</option></select></div></div><button class="big-btn" data-view="scan">📷 Scansiona e aggiungi</button><button class="big-btn alt" data-view="duplicates">🔁 Doppioni e scambi</button><div id="collection-list"></div><div class="hint" id="collection-storage-hint">La raccolta è salvata su questo dispositivo. Accedi per sincronizzarla online.</div></section>
+<section class="view" id="duplicates"><h1 class="page-title">Doppioni e scambi</h1><p class="desc">Le copie extra della tua collezione, pronte da vendere o scambiare.</p><div id="duplicates-summary"></div><label class="field-label" for="trade-filter">Mostra</label><select class="control" id="trade-filter"><option value="">Tutti i doppioni</option><option value="sell">💶 Da vendere</option><option value="trade">🔁 Da scambiare</option><option value="keep">🔒 Tengo</option><option value="unset">Non impostati</option></select><button class="big-btn" id="share-duplicates" type="button">📋 Copia lista doppioni</button><div class="share-note" id="share-note"></div><div class="status" id="duplicates-status" aria-live="polite"></div><div id="duplicates-list"></div><div id="variant-duplicates"></div></section>
 <section class="view" id="scan"><h1 class="page-title">Scansiona una carta</h1><p class="desc">Inquadra la carta: leggo nome e numero, ti mostro i candidati e con un tocco la carta entra direttamente nella collezione. Il riconoscimento automatico va confermato con un tocco sul candidato giusto.</p><div class="scan-box"><video id="scan-video" playsinline muted hidden></video><img id="scan-preview" alt="Foto della carta" hidden><label class="big-btn scan-main" for="scan-camera">📷 Scatta foto alla carta</label><input class="file-input" type="file" id="scan-camera" accept="image/*" capture="environment"><label class="big-btn alt" for="scan-file">🖼️ Scegli dalla galleria</label><input class="file-input" type="file" id="scan-file" accept="image/*"><button class="big-btn alt" id="scan-start" type="button">Prova fotocamera live</button><button class="big-btn" id="scan-shoot" type="button" hidden>Scatta e riconosci</button><div class="scan-help">Su iPhone tocca “Scatta foto alla carta”: si apre la fotocamera del telefono.</div><div class="status" id="scan-status" aria-live="polite">Consiglio: carta dritta, luce buona, nome e numero ben visibili.</div></div><div class="head"><h2>Non la riconosce?</h2><small>inserisci a mano</small></div><label class="field-label" for="scan-name">Nome carta</label><input class="search" id="scan-name" placeholder="Es. Pikachu"><label class="field-label" for="scan-number">Numero (es. 025/165 o TG12)</label><input class="search" id="scan-number" placeholder="Es. 025/165"><button class="big-btn alt" id="scan-manual">Cerca candidati</button><div class="head"><h2>Candidati</h2><small>tocca per aggiungere</small></div><div class="results" id="scan-results"></div></section>
 <section class="view" id="binders"><h1 class="page-title">Raccoglitori</h1><p class="desc">Organizza le carte in raccoglitori personali. Le carte già presenti restano nella tua collezione.</p><label class="field-label" for="binder-name">Nuovo raccoglitore</label><div class="meta-grid"><input class="search" id="binder-name" maxlength="40" placeholder="Es. Set base, Pikachu…"><button class="primary" id="create-binder" style="margin-top:0">＋ Crea</button></div><div id="binder-list" class="feature-list"></div></section>
 <section class="view" id="wishlist"><h1 class="page-title">Lista desideri</h1><p class="desc">Tieni da parte le carte che vuoi cercare o acquistare.</p><div class="hint">Aggiungi una carta dai risultati della ricerca con il pulsante “☆ Desideri”.</div><div id="wishlist-list" class="cards"></div></section>
@@ -85,7 +94,7 @@ label.big-btn{cursor:pointer;text-align:center;box-sizing:border-box;-webkit-tap
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){'use strict';
-const STORAGE_KEY='daqu dex_collection_v1',API='https://api.tcgdex.net/v2',views=['home','collection','search','scan','binders','wishlist','profile'];let collection=loadCollection(),searchTimer=null,searchSequence=0;const detailCache=new Map();const BINDER_KEY='daqu dex_binders_v1',WISHLIST_KEY='daqu dex_wishlist_v1';let binders=readStore(BINDER_KEY,[]),wishlist=readStore(WISHLIST_KEY,[]).map(w=>{const x={...w};x.language=x.language||'it';x.cardId=String(x.cardId||x.id||'').replace(/^[^:]+::/,'');x.id=x.language+'::'+x.cardId;return x;});
+const STORAGE_KEY='daqu dex_collection_v1',API='https://api.tcgdex.net/v2',views=['home','collection','search','scan','binders','wishlist','profile','duplicates'];let collection=loadCollection(),searchTimer=null,searchSequence=0;const detailCache=new Map();const BINDER_KEY='daqu dex_binders_v1',WISHLIST_KEY='daqu dex_wishlist_v1';let binders=readStore(BINDER_KEY,[]),wishlist=readStore(WISHLIST_KEY,[]).map(w=>{const x={...w};x.language=x.language||'it';x.cardId=String(x.cardId||x.id||'').replace(/^[^:]+::/,'');x.id=x.language+'::'+x.cardId;return x;});
 function readStore(key,fallback){try{const v=JSON.parse(localStorage.getItem(key)||'null');return Array.isArray(v)?v:fallback}catch(e){return fallback}}function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));if(key===BINDER_KEY||key===WISHLIST_KEY)scheduleCloudSync();return true}catch(e){alert('Spazio di salvataggio non disponibile. Libera spazio nel browser e riprova.');return false}}function languageName(l){return({'it':'Italiano','en':'Inglese','ja':'Giapponese','zh-tw':'Cinese tradizionale','zh-cn':'Cinese semplificato'})[l]||l||'Lingua non specificata'}function openModal(title,html){document.getElementById('modal-title').textContent=title;document.getElementById('modal-content').innerHTML=html;document.getElementById('card-modal').classList.add('open')}function closeModal(){document.getElementById('card-modal').classList.remove('open')}document.getElementById('modal-close').onclick=closeModal;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});document.getElementById('card-modal').addEventListener('click',e=>{if(e.target.id==='card-modal')closeModal()});
 function loadCollection(){try{const raw=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');if(!Array.isArray(raw))return[];return raw.filter(x=>x&&typeof x==='object'&&x.id!=null).map(x=>{const i={...x};i.id=String(i.id);i.name=String(i.name||'Carta senza nome');i.image=String(i.image||'');i.meta=String(i.meta||'');i.quantity=Math.max(1,Math.floor(Number(i.quantity)||1));if(!i.cardId)i.cardId=i.id;if(!i.language)i.language='it';if(!i.variantKey)i.variantKey='legacy';if(!i.variantLabel)i.variantLabel='Variante non specificata (dato precedente)';if(!i.entryKey)i.entryKey=makeEntryKey(i.language,i.cardId,i.variantKey);return i})}catch(e){console.error('Lettura raccolta non riuscita',e);return[]}}
 function saveCollection(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(collection));scheduleCloudSync();return true}catch(e){console.error(e);alert('Non riesco a salvare la raccolta. Lo spazio del browser potrebbe essere esaurito.');return false}}
@@ -95,7 +104,7 @@ function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
 function cardImage(card){if(!card||!card.image)return'';const b=String(card.image).replace(/\/$/,'');return/\.(png|jpe?g|webp)(\?.*)?$/i.test(b)?b:b+'/high.webp'}
 function imageMarkup(url,name){const base=String(url||'').replace(/\/(?:high|low)\.(?:webp|png|jpe?g)(?:\?.*)?$/i,'');const fallback='<div class="image-fallback" hidden><span>🃏</span><span>Immagine non disponibile<br>La carta resta nella raccolta</span></div>';if(!base)return'<div class="image-wrap">'+fallback+'</div>';return'<div class="image-wrap"><img src="'+escapeHTML(url)+'" data-image-base="'+escapeHTML(base)+'" data-image-attempt="0" alt="'+escapeHTML(name)+'" loading="lazy" referrerpolicy="no-referrer" onerror="window.handleCardImageError(this)">'+fallback+'</div>'}
 window.handleCardImageError=function(img){const base=img.dataset.imageBase||'',alternatives=['/high.png','/low.webp','/low.png'],n=Number(img.dataset.imageAttempt||0);if(n<alternatives.length){img.dataset.imageAttempt=String(n+1);img.src=base+alternatives[n];return}img.hidden=true;const f=img.parentElement.querySelector('.image-fallback');if(f)f.hidden=false};
-function showView(name){if(!views.includes(name))return;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('.nav button').forEach(x=>{const a=x.dataset.view===name;x.classList.toggle('active',a);if(a)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});if(name==='collection')renderCollection();if(name==='binders')renderBinders();if(name==='wishlist')renderWishlist();window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function showView(name){if(!views.includes(name))return;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('.nav button').forEach(x=>{const a=x.dataset.view===name;x.classList.toggle('active',a);if(a)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});if(name==='collection')renderCollection();if(name==='binders')renderBinders();if(name==='wishlist')renderWishlist();if(name==='duplicates'&&typeof renderDuplicates==='function')renderDuplicates();window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 function totalQuantity(){return collection.reduce((s,x)=>s+x.quantity,0)}function renderStats(){const n=totalQuantity();document.getElementById('total-cards').textContent=n;document.getElementById('home-count').textContent=n+' carte';document.getElementById('total-value').textContent='— €';const t=document.getElementById('home-collection');if(!n){t.innerHTML='<div class="empty"><div class="empty-icon">🃏</div><h3>La tua avventura inizia qui</h3><p>Aggiungi le tue prime carte per vederle comparire qui.</p><button class="primary" id="home-search">＋ Cerca una carta</button></div>';document.getElementById('home-search').onclick=()=>showView('search');return}t.innerHTML='<div class="cards">'+collection.slice(0,4).map(i=>'<article class="card">'+imageMarkup(i.image,i.name)+'<div class="card-name">'+escapeHTML(i.name)+'</div><div class="card-meta">'+escapeHTML(i.variantLabel)+'<br>Quantità: '+i.quantity+'</div></article>').join('')+'</div><button class="primary" id="open-collection">Apri tutta la collezione</button>';document.getElementById('open-collection').onclick=()=>showView('collection')}
 function renderCollection(){const t=document.getElementById('collection-list');document.getElementById('collection-count').textContent=totalQuantity()+' carte';if(!collection.length){t.innerHTML='<div class="empty"><div class="empty-icon">🃏</div><h3>La tua avventura inizia qui</h3><p>Non hai ancora aggiunto carte. Vai alla ricerca per iniziare a costruire la tua raccolta.</p><button class="primary" data-go-search>＋ Cerca una carta</button></div>';t.querySelector('[data-go-search]').onclick=()=>showView('search');return}t.innerHTML='<div class="cards">'+collection.map(i=>'<article class="card">'+imageMarkup(i.image,i.name)+'<div class="card-name">'+escapeHTML(i.name)+'</div><div class="card-meta">'+escapeHTML(i.meta)+'<br>'+escapeHTML(languageName(i.language))+' · '+escapeHTML(i.variantLabel)+(i.condition?' · '+escapeHTML(i.condition):'')+(i.graded?' · '+escapeHTML(i.gradingCompany||'Gradata')+' '+escapeHTML(i.grade||''):'')+'</div><div class="qty"><button data-action="minus" data-entry="'+escapeHTML(i.entryKey)+'">−</button><span>× '+i.quantity+'</span><button data-action="plus" data-entry="'+escapeHTML(i.entryKey)+'">＋</button></div><div class="inline-actions"><button type="button" data-action="details" data-entry="'+escapeHTML(i.entryKey)+'">Dettagli / modifica</button><button class="secondary" data-action="remove" data-entry="'+escapeHTML(i.entryKey)+'">Rimuovi</button></div></article>').join('')+'</div>'}
 document.getElementById('collection-list').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const i=collection.find(x=>x.entryKey===b.dataset.entry);if(!i)return;if(b.dataset.action==='details'){editCard(i);return}if(b.dataset.action==='plus')i.quantity++;if(b.dataset.action==='minus'){i.quantity--;if(i.quantity<1)collection=collection.filter(x=>x.entryKey!==i.entryKey)}if(b.dataset.action==='remove')collection=collection.filter(x=>x.entryKey!==i.entryKey);if(saveCollection()){renderStats();renderCollection()}});
@@ -804,6 +813,116 @@ document.getElementById('scan-results')?.addEventListener('click',async e=>{
     }
   }catch(err){scanStatus('Aggiunta non riuscita: '+err.message);el.style.opacity=''}
 });
+
+// ===== DOPPIONI E SCAMBI =====
+function duplicateEntries(list){
+  return (list||collection).filter(i=>i.quantity>1).map(i=>({...i,extraCopies:i.quantity-1,
+    extraValue:typeof i.priceEur==='number'?i.priceEur*(i.quantity-1):null}))
+    .sort((a,b)=>(b.extraValue||0)-(a.extraValue||0));
+}
+function duplicatesSummary(list){
+  const d=duplicateEntries(list);
+  return{cards:d.length,extraCopies:d.reduce((s,i)=>s+i.extraCopies,0),
+    extraValue:d.reduce((s,i)=>s+(i.extraValue||0),0),
+    priced:d.filter(i=>i.extraValue!=null).length};
+}
+function variantDuplicateGroups(list){
+  const groups=new Map();
+  (list||collection).forEach(i=>{
+    if(!i.localId)return;
+    const key=(i.setId||entrySetName(i))+'|'+normLocalId(i.localId);
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(i);
+  });
+  return [...groups.values()].filter(g=>g.length>1)
+    .map(g=>({name:g[0].name,setName:entrySetName(g[0]),localId:g[0].localId,entries:g,
+      totalCopies:g.reduce((s,i)=>s+i.quantity,0)}))
+    .sort((a,b)=>a.name.localeCompare(b.name,'it'));
+}
+function tradeLabel(v){return({sell:'💶 Da vendere',trade:'🔁 Da scambiare',keep:'🔒 Tengo'})[v]||'Non impostato'}
+function shareableDuplicates(list){
+  const d=duplicateEntries(list);
+  const marked=d.filter(i=>i.tradeStatus==='sell'||i.tradeStatus==='trade');
+  return{items:marked.length?marked:d,onlyMarked:marked.length>0};
+}
+function buildDuplicatesText(list){
+  const{items,onlyMarked}=shareableDuplicates(list);
+  const total=items.reduce((s,i)=>s+(i.extraValue||0),0);
+  const lines=['🔁 Doppioni Pokémon disponibili'+(onlyMarked?' (da vendere/scambiare)':'')];
+  items.forEach(i=>{
+    lines.push('- '+i.name+' ('+entrySetName(i)+', '+languageName(i.language)+', '+(i.variantLabel||'Variante non specificata')+') x'+i.extraCopies+' extra'
+      +(i.extraValue!=null?' — circa '+fmtEur(i.extraValue):' — prezzo da concordare')
+      +(i.tradeStatus==='sell'?' · da vendere':i.tradeStatus==='trade'?' · da scambiare':''));
+  });
+  lines.push('Totale stimato: circa '+fmtEur(total));
+  lines.push('PARTO DA QUI · DaQuiDex');
+  return lines.join('\n');
+}
+function duplicateCardHTML(i){
+  const opts=[['','Non impostato'],['sell','💶 Da vendere'],['trade','🔁 Da scambiare'],['keep','🔒 Tengo']]
+    .map(([v,l])=>'<option value="'+v+'"'+((i.tradeStatus||'')===v?' selected':'')+'>'+l+'</option>').join('');
+  return '<article class="card">'+imageMarkup(i.image,i.name)+'<div class="card-name">'+escapeHTML(i.name)+'</div>'
+    +'<div class="card-meta">'+escapeHTML(entrySetName(i))+(i.localId?' · N. '+escapeHTML(i.localId):'')+'<br>'
+    +escapeHTML(languageName(i.language))+' · '+escapeHTML(i.variantLabel||'')+'</div>'
+    +'<span class="dup-badge">'+i.quantity+' copie totali · '+i.extraCopies+' extra</span>'
+    +'<div class="price">'+(i.extraValue!=null?fmtEur(i.extraValue)+' <small>valore copie extra · Cardmarket</small>':'prezzo n/d')+'</div>'
+    +'<label class="field-label">Stato</label><select class="control trade-select" data-trade-status="'+escapeHTML(i.entryKey)+'">'+opts+'</select>'
+    +'<div class="qty"><button data-dup-action="minus" data-entry="'+escapeHTML(i.entryKey)+'">−</button><span>× '+i.quantity+'</span><button data-dup-action="plus" data-entry="'+escapeHTML(i.entryKey)+'">＋</button></div></article>';
+}
+function renderDuplicates(){
+  const sumEl=document.getElementById('duplicates-summary'),listEl=document.getElementById('duplicates-list'),
+    varEl=document.getElementById('variant-duplicates'),noteEl=document.getElementById('share-note');
+  if(!sumEl||!listEl)return;
+  const sum=duplicatesSummary();
+  sumEl.innerHTML='<div class="dup-summary">'
+    +'<div class="stat"><div class="stat-label">Carte doppie</div><div class="stat-value">'+sum.cards+'</div></div>'
+    +'<div class="stat"><div class="stat-label">Copie extra</div><div class="stat-value accent">'+sum.extraCopies+'</div></div>'
+    +'<div class="stat"><div class="stat-label">Valore doppioni</div><div class="stat-value" style="font-size:17px">'+fmtEur(sum.extraValue)+'</div></div></div>'
+    +(sum.cards&&sum.priced<sum.cards?'<div class="price nd">Valore calcolato su '+sum.priced+' di '+sum.cards+' doppioni con prezzo disponibile.</div>':'');
+  const filter=document.getElementById('trade-filter')?.value||'';
+  let items=duplicateEntries();
+  if(filter==='unset')items=items.filter(i=>!i.tradeStatus);
+  else if(filter)items=items.filter(i=>i.tradeStatus===filter);
+  listEl.innerHTML=items.length?'<div class="cards">'+items.map(duplicateCardHTML).join('')+'</div>'
+    :'<div class="empty"><div class="empty-icon">🔁</div><h3>'+(sum.cards?'Nessun doppione con questo stato':'Nessun doppione')+'</h3><p>'+(sum.cards?'Prova a cambiare il filtro qui sopra.':'Quando avrai due copie della stessa carta, comparirà qui pronta da vendere o scambiare.')+'</p></div>';
+  const{onlyMarked}=shareableDuplicates();
+  if(noteEl)noteEl.textContent=sum.cards?(onlyMarked
+    ?'La lista condivisibile includerà solo le carte marcate “Da vendere” o “Da scambiare”.'
+    :'Nessuna carta marcata: la lista condivisibile includerà tutti i doppioni. Marca le carte qui sotto per selezionarle.'):'';
+  const groups=variantDuplicateGroups();
+  if(varEl)varEl.innerHTML=groups.length?'<div class="head"><h2>Stessa carta, più varianti o lingue</h2><small>'+groups.length+' gruppi</small></div>'
+    +groups.map(g=>'<div class="variant-group"><h3>'+escapeHTML(g.name)+' <small class="subtle">'+escapeHTML(g.setName)+' · N. '+escapeHTML(g.localId)+' · '+g.totalCopies+' copie</small></h3>'
+      +g.entries.map(i=>'<div class="variant-row"><span><b>'+escapeHTML(languageName(i.language))+'</b> · '+escapeHTML(i.variantLabel||'')+(i.tradeStatus?' · '+tradeLabel(i.tradeStatus):'')+'</span><span>× '+i.quantity+(typeof i.priceEur==='number'?' · '+fmtEur(i.priceEur):'')+'</span></div>').join('')
+      +'</div>').join(''):'';
+}
+document.getElementById('trade-filter')?.addEventListener('change',renderDuplicates);
+document.getElementById('duplicates-list')?.addEventListener('change',e=>{
+  const sel=e.target.closest('[data-trade-status]');if(!sel)return;
+  const i=collection.find(x=>x.entryKey===sel.dataset.tradeStatus);if(!i)return;
+  if(sel.value)i.tradeStatus=sel.value;else delete i.tradeStatus;
+  if(saveCollection()){renderDuplicates();document.getElementById('duplicates-status').textContent='Stato salvato: '+i.name+' → '+tradeLabel(i.tradeStatus)+'.'}
+});
+document.getElementById('duplicates-list')?.addEventListener('click',e=>{
+  const b=e.target.closest('[data-dup-action]');if(!b)return;
+  const i=collection.find(x=>x.entryKey===b.dataset.entry);if(!i)return;
+  if(b.dataset.dupAction==='plus')i.quantity++;
+  if(b.dataset.dupAction==='minus'){i.quantity--;if(i.quantity<1)collection=collection.filter(x=>x.entryKey!==i.entryKey)}
+  if(saveCollection()){renderStats();renderCollection();renderDuplicates()}
+});
+document.getElementById('share-duplicates')?.addEventListener('click',async()=>{
+  const status=document.getElementById('duplicates-status');
+  if(!duplicateEntries().length){status.textContent='Non hai ancora doppioni da condividere.';return}
+  const text=buildDuplicatesText();
+  try{
+    if(navigator.share){await navigator.share({title:'Doppioni Pokémon · PARTO DA QUI',text});status.textContent='Lista pronta da condividere.';return}
+    throw Error('share non disponibile');
+  }catch(e){
+    if(e?.name==='AbortError')return;
+    try{await navigator.clipboard.writeText(text);status.textContent='✓ Lista doppioni copiata: incollala dove vuoi (WhatsApp, Instagram, Vinted).'}
+    catch(e2){status.textContent='Copia non riuscita su questo browser. Riprova o usa la condivisione del telefono.'}
+  }
+});
+
 // avvio: statistiche + prezzi in background
 renderStats();renderCollection();renderWishlist();setTimeout(()=>refreshPrices(),600);setTimeout(()=>refreshWishlistPrices(),900);
 setInterval(()=>{refreshPrices();refreshWishlistPrices()},30*60*1000);
