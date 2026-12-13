@@ -54,6 +54,22 @@ label.big-btn{cursor:pointer;text-align:center;box-sizing:border-box;-webkit-tap
 .missing-btns{display:flex;flex-direction:column;gap:6px}
 .missing-btns button{padding:8px 10px;border:0;border-radius:9px;background:var(--yellow);color:#17191d;font-size:11px;font-weight:850;white-space:nowrap}
 .missing-btns button.alt{background:#414650;color:#fff}
+.value-box{margin-top:12px;padding:17px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.value-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.value-now{font-size:25px;font-weight:900;color:var(--yellow)}
+.value-range{display:flex;gap:6px}.value-range button{padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--raised);color:var(--muted);font-size:11px;font-weight:800}
+.value-range button.active{background:var(--yellow);color:#17191d;border-color:var(--yellow)}
+.value-chart{width:100%;height:150px;margin-top:12px}
+.value-deltas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.value-delta{padding:11px;border:1px solid var(--line);border-radius:12px;background:#1e2127;font-size:12px;color:var(--muted)}
+.value-delta b{display:block;margin-top:4px;font-size:15px;color:var(--text)}
+.value-delta .up{color:#34d399}.value-delta .down{color:#ff8585}
+.price-alert{margin-top:12px;padding:14px;border:1px solid #7c2d4e;border-radius:16px;background:linear-gradient(135deg,#3a1f2e,#25272d)}
+.price-alert h3{margin:0 0 8px;font-size:15px}
+.price-alert-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #ffffff1f;font-size:13px;line-height:1.45}
+.price-alert-row:first-of-type{border-top:0}
+.price-alert-row button{flex:0 0 auto;padding:8px 11px;border:0;border-radius:9px;background:var(--yellow);color:#17191d;font-size:11px;font-weight:850}
+.wish-alert{margin-top:8px;padding:9px;border-radius:10px;background:#3a1f2e;border:1px solid #7c2d4e;font-size:11px;line-height:1.45}
 </style>
 </head>
 <body><div class="app"><header><div class="brand">DaQui<span>Dex</span></div><button class="avatar" data-view="profile" aria-label="Profilo">⚡</button></header><main>
@@ -228,7 +244,8 @@ async function readCloud(uid){
 function useCloudData(data){
  const map=new Map();binders=(data.binders||[]).map(b=>{const id=String(b.external_id||b.id);map.set(b.id,id);return{id,name:b.name}});
  collection=(data.collection||[]).map(r=>{const lang=r.language||'it',card=String(r.external_card_id||r.card_id||''),vk=r.variant_key||'legacy',key=r.entry_key||makeEntryKey(lang,card,vk);return{id:key,entryKey:key,cardId:card,language:lang,variantKey:vk,variantLabel:r.variant_label||'Variante non specificata',name:r.card_name||'Carta',image:r.image_url||'',meta:r.card_meta||'',quantity:Math.max(1,Number(r.quantity)||1),condition:r.condition||'Non specificata',notes:r.notes||'',binderId:r.binder_id?(map.get(r.binder_id)||''):'',graded:!!r.is_graded,gradingCompany:r.grading_company||'',grade:r.grade||''}});
- wishlist=(data.wishlist||[]).map(r=>{const lang=r.language||'it',card=String(r.external_card_id||'');return{id:lang+'::'+card,cardId:card,language:lang,name:r.card_name||'Carta',image:r.image_url||''}});
+ const localWish=new Map((wishlist||[]).map(w=>[w.id,w]));
+ wishlist=(data.wishlist||[]).map(r=>{const lang=r.language||'it',card=String(r.external_card_id||''),id=lang+'::'+card,old=localWish.get(id)||{};return{id,cardId:card,language:lang,name:r.card_name||old.name||'Carta',image:r.image_url||old.image||'',priceEur:old.priceEur,priceUpdatedAt:old.priceUpdatedAt,firstPriceEur:old.firstPriceEur,referencePriceEur:old.referencePriceEur,lowestPriceEur:old.lowestPriceEur}});
  saveCollection();writeStore(BINDER_KEY,binders);writeStore(WISHLIST_KEY,wishlist);renderStats();renderCollection();renderBinders();renderWishlist();
 }
 async function acceptSession(session){
@@ -452,6 +469,139 @@ document.getElementById('modal-content').addEventListener('click',async e=>{
     }catch(err){add.disabled=false;add.textContent='＋ Collezione';alert('Aggiunta non riuscita: '+err.message)}
   }
 });
+// --- andamento valore + avvisi prezzo wishlist ---
+const VALUE_HISTORY_KEY='daqu dex_value_history_v1';
+let valueRange=90;
+function todayKey(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function loadValueHistory(){try{const v=JSON.parse(localStorage.getItem(VALUE_HISTORY_KEY)||'[]');return Array.isArray(v)?v.filter(p=>p&&p.date&&typeof p.totalEur==='number').sort((a,b)=>a.date.localeCompare(b.date)):[]}catch(e){return[]}}
+function upsertSnapshot(history,point){
+  const out=history.filter(p=>p.date!==point.date);out.push(point);
+  return out.sort((a,b)=>a.date.localeCompare(b.date)).slice(-365);
+}
+function recordValueSnapshot(){
+  const priced=collection.filter(i=>typeof i.priceEur==='number').length;
+  if(!priced)return false;
+  const point={date:todayKey(),totalEur:Math.round(totalValue()*100)/100,cards:totalQuantity()};
+  try{localStorage.setItem(VALUE_HISTORY_KEY,JSON.stringify(upsertSnapshot(loadValueHistory(),point)))}catch(e){return false}
+  const box=document.getElementById('value-history');if(box)box.outerHTML=valueHistoryHTML();
+  return true;
+}
+function variationFrom(history,days){
+  if(history.length<2)return null;
+  const latest=history[history.length-1];
+  const target=new Date(latest.date+'T12:00:00');target.setDate(target.getDate()-days);
+  const targetKey=todayKey(target);
+  const past=[...history].reverse().find(p=>p.date<=targetKey&&p.date!==latest.date);
+  const base=past||history[0];
+  if(base.date===latest.date)return null;
+  const delta=latest.totalEur-base.totalEur;
+  return{base,latest,delta,percent:base.totalEur?delta/base.totalEur*100:0,exact:!!past};
+}
+function fmtDelta(v){
+  if(!v)return '<b>—</b>';
+  const cls=v.delta>0?'up':v.delta<0?'down':'';
+  const sign=v.delta>0?'+':'';
+  return '<b class="'+cls+'">'+sign+fmtEur(v.delta)+' ('+sign+v.percent.toFixed(1).replace('.',',')+'%)</b>'
+    +'<span>'+(v.exact?'rispetto al valore di allora':'dal primo rilevamento del '+v.base.date.split('-').reverse().join('/'))+'</span>';
+}
+function valueHistoryHTML(){
+  const history=loadValueHistory();
+  const priced=collection.filter(i=>typeof i.priceEur==='number').length;
+  if(!collection.length&&!history.length)return'';
+  const rangeBtns=[30,90,0].map(d=>'<button type="button" data-value-range="'+d+'" class="'+(valueRange===d?'active':'')+'">'+(d?d+' gg':'Tutto')+'</button>').join('');
+  let body='';
+  if(!history.length){
+    body='<p class="subtle" style="margin-top:10px">'+(priced?'Lo storico parte da oggi: il primo valore verrà registrato all’aggiornamento dei prezzi.':'Prezzi non ancora disponibili: lo storico partirà dal primo valore calcolabile.')+'</p>';
+  }else if(history.length===1){
+    body='<div class="value-now" style="margin-top:8px">'+fmtEur(history[0].totalEur)+'</div>'
+      +'<p class="subtle" style="margin-top:8px">Lo storico parte da oggi: torna domani per vedere l’andamento. Non inventiamo valori passati.</p>';
+  }else{
+    const latest=history[history.length-1];
+    const cutoff=valueRange?(()=>{const d=new Date(latest.date+'T12:00:00');d.setDate(d.getDate()-valueRange);return todayKey(d)})():'';
+    let points=valueRange?history.filter(p=>p.date>=cutoff):history;
+    if(points.length<2)points=history.slice(-2);
+    const W=640,H=300,P=28;
+    const vals=points.map(p=>p.totalEur),min=Math.min(...vals),max=Math.max(...vals),span=(max-min)||Math.max(1,max*0.05);
+    const xy=points.map((p,i)=>[P+i*(W-2*P)/Math.max(1,points.length-1),H-P-((p.totalEur-min)/span)*(H-2*P)]);
+    const line=xy.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+    const area=P+','+(H-P)+' '+line+' '+(W-P)+','+(H-P);
+    const fmtDate=s=>s.split('-').reverse().slice(0,2).join('/');
+    body='<div class="value-now" style="margin-top:8px">'+fmtEur(latest.totalEur)+'</div>'
+      +'<svg class="value-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Grafico andamento valore collezione">'
+      +'<polygon points="'+area+'" fill="#ffda4522"></polygon>'
+      +'<polyline points="'+line+'" fill="none" stroke="#ffda45" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"></polyline>'
+      +xy.map((p,i)=>'<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(i===xy.length-1?8:5)+'" fill="#17191d" stroke="#ffda45" stroke-width="4"><title>'+fmtDate(points[i].date)+' · '+fmtEur(points[i].totalEur)+'</title></circle>').join('')
+      +'</svg>'
+      +'<div style="display:flex;justify-content:space-between" class="subtle"><span>'+fmtDate(points[0].date)+' · '+fmtEur(points[0].totalEur)+'</span><span>'+fmtDate(latest.date)+' · '+fmtEur(latest.totalEur)+'</span></div>'
+      +'<div class="value-deltas"><div class="value-delta">Ultimi 7 giorni'+fmtDelta(variationFrom(history,7))+'</div>'
+      +'<div class="value-delta">Ultimi 30 giorni'+fmtDelta(variationFrom(history,30))+'</div></div>'
+      +'<p class="subtle" style="margin-top:9px">Storico reale registrato da questa app dal '+history[0].date.split('-').reverse().join('/')+': nessun valore passato inventato.</p>';
+  }
+  return '<div class="value-box" id="value-history"><div class="value-head"><div><div class="stat-label">Andamento valore collezione</div></div>'
+    +(history.length>1?'<div class="value-range">'+rangeBtns+'</div>':'')+'</div>'+body+'</div>';
+}
+function isPriceDrop(reference,price){
+  return typeof reference==='number'&&typeof price==='number'&&reference>0
+    &&(reference-price)>=0.5&&((reference-price)/reference)>=0.05;
+}
+function wishAlert(w){return isPriceDrop(w.referencePriceEur,w.priceEur)}
+function wishlistAlertsHTML(){
+  const alerts=wishlist.filter(wishAlert);
+  if(!alerts.length)return'';
+  return '<div class="price-alert"><h3>📉 Calo di prezzo in lista desideri</h3>'
+    +alerts.map(w=>'<div class="price-alert-row"><span>📉 <b>'+escapeHTML(w.name)+'</b> è scesa a <b>'+fmtEur(w.priceEur)+'</b> (prima '+fmtEur(w.referencePriceEur)+')</span>'
+      +'<button type="button" data-wish-alert-seen="'+escapeHTML(w.id)+'">Visto</button></div>').join('')+'</div>';
+}
+function markWishAlertSeen(id){
+  const w=wishlist.find(x=>x.id===id);if(!w)return;
+  w.referencePriceEur=w.priceEur;
+  if(typeof w.priceEur==='number')w.lowestPriceEur=Math.min(w.lowestPriceEur??w.priceEur,w.priceEur);
+  writeStore(WISHLIST_KEY,wishlist);renderWishlist();renderStats();
+}
+let wishPriceRefreshing=false,_wishPriceTimer=null;
+async function refreshWishlistPrices(force=false){
+  if(wishPriceRefreshing||!wishlist.length)return;wishPriceRefreshing=true;let changed=false;
+  const stale=Date.now()-12*3600*1000;
+  for(const w of wishlist){
+    if(!force&&w.priceUpdatedAt&&Date.parse(w.priceUpdatedAt)>stale)continue;
+    try{
+      const d=await fetchCardDetail(w.language||'it',w.cardId);
+      const price=pickPrice(d,null);
+      if(price!== (w.priceEur??null)){w.priceEur=price;changed=true}
+      w.priceUpdatedAt=new Date().toISOString();
+      if(typeof price==='number'){
+        if(typeof w.firstPriceEur!=='number'){w.firstPriceEur=price;changed=true}
+        if(typeof w.referencePriceEur!=='number'){w.referencePriceEur=price;changed=true}
+        else if(price>w.referencePriceEur){w.referencePriceEur=price;changed=true}
+        if(typeof w.lowestPriceEur!=='number'||price<w.lowestPriceEur){w.lowestPriceEur=price;changed=true}
+      }
+    }catch(e){/* offline: riprova al prossimo giro */}
+  }
+  wishPriceRefreshing=false;
+  if(changed){writeStore(WISHLIST_KEY,wishlist);renderWishlist();renderStats()}
+}
+function scheduleWishlistPrices(){clearTimeout(_wishPriceTimer);_wishPriceTimer=setTimeout(()=>refreshWishlistPrices(),700)}
+const _renderWishlist=renderWishlist;
+renderWishlist=function(){
+  const el=document.getElementById('wishlist-list');if(!el){_renderWishlist();return}
+  if(!wishlist.length){_renderWishlist();return}
+  el.innerHTML=wishlist.map(w=>'<article class="card">'+imageMarkup(w.image,w.name)+'<div class="card-name">'+escapeHTML(w.name)+'</div>'
+    +'<div class="card-meta">'+escapeHTML(languageName(w.language))+'</div>'
+    +(typeof w.priceEur==='number'?'<div class="price">'+fmtEur(w.priceEur)+' <small>Cardmarket</small></div>':'<div class="price nd">prezzo in aggiornamento…</div>')
+    +(wishAlert(w)?'<div class="wish-alert">📉 Scesa a <b>'+fmtEur(w.priceEur)+'</b> (prima '+fmtEur(w.referencePriceEur)+')<div class="inline-actions"><button type="button" data-wish-alert-seen="'+escapeHTML(w.id)+'">Segna come visto</button></div></div>':'')
+    +'<div class="inline-actions"><button data-wish-remove="'+escapeHTML(w.id)+'">Rimuovi</button></div></article>').join('');
+  scheduleWishlistPrices();
+};
+document.getElementById('wishlist-list')?.addEventListener('click',e=>{
+  const seen=e.target.closest('[data-wish-alert-seen]');if(seen)markWishAlertSeen(seen.dataset.wishAlertSeen);
+});
+document.getElementById('home-stats')?.addEventListener('click',e=>{
+  const range=e.target.closest('[data-value-range]');
+  if(range){valueRange=Number(range.dataset.valueRange);const box=document.getElementById('value-history');if(box)box.outerHTML=valueHistoryHTML();return}
+  const seen=e.target.closest('[data-wish-alert-seen]');if(seen)markWishAlertSeen(seen.dataset.wishAlertSeen);
+});
+const _refreshPrices=refreshPrices;
+refreshPrices=async function(force=false){await _refreshPrices(force);recordValueSnapshot()};
 // --- statistiche home ---
 const _renderStats=renderStats;
 let _priceTimer=null;
@@ -466,9 +616,9 @@ renderStats=function(){
   el.innerHTML=collection.length?'<div class="stats" style="margin-top:12px">'
     +'<div class="stat"><div class="stat-label">Set diversi</div><div class="stat-value">'+sets.size+'</div></div>'
     +'<div class="stat"><div class="stat-label">Carta più preziosa</div><div class="stat-value" style="font-size:16px">'+escapeHTML(top?top.name:'—')+(top?'<div class="price">'+fmtEur(top.priceEur)+'</div>':'')+'</div></div>'
-    +'</div>'+homeCompletionHTML()+'<div class="stats" style="margin-top:12px"><div class="stat stat-wide"><div class="stat-label">Carte per lingua</div><div class="lang-chips">'
+    +'</div>'+wishlistAlertsHTML()+valueHistoryHTML()+homeCompletionHTML()+'<div class="stats" style="margin-top:12px"><div class="stat stat-wide"><div class="stat-label">Carte per lingua</div><div class="lang-chips">'
     +Object.entries(byLang).map(([l,n])=>'<span>'+escapeHTML(languageName(l))+' <b>'+n+'</b></span>').join('')
-    +'</div>'+(priced<collection.length?'<div class="price nd" style="margin-top:8px">Valore calcolato su '+priced+' di '+collection.length+' voci con prezzo disponibile.</div>':'')+'</div></div>':'';
+    +'</div>'+(priced<collection.length?'<div class="price nd" style="margin-top:8px">Valore calcolato su '+priced+' di '+collection.length+' voci con prezzo disponibile.</div>':'')+'</div></div>':wishlistAlertsHTML()+valueHistoryHTML();
 };
 // --- collezione raggruppata per set ---
 const collapsedSets=new Set();
@@ -522,7 +672,7 @@ openCardInfo=async function(lang,id,name){
 };
 // --- export / import ---
 document.getElementById('export-json')?.addEventListener('click',()=>{
-  const data={app:'DaQuiDex',exportedAt:new Date().toISOString(),collection,binders,wishlist};
+  const data={app:'DaQuiDex',exportedAt:new Date().toISOString(),collection,binders,wishlist,valueHistory:loadValueHistory()};
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   a.download='daquidex-collezione.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 });
@@ -533,8 +683,9 @@ document.getElementById('import-json')?.addEventListener('change',async e=>{
     if(!Array.isArray(data.collection))throw Error('formato non valido');
     if(!confirm('Importare '+data.collection.length+' voci? La collezione attuale su questo dispositivo verrà sostituita.'))return;
     collection=data.collection;binders=Array.isArray(data.binders)?data.binders:binders;wishlist=Array.isArray(data.wishlist)?data.wishlist:wishlist;
+    if(Array.isArray(data.valueHistory))try{localStorage.setItem(VALUE_HISTORY_KEY,JSON.stringify(data.valueHistory.slice(-365)))}catch(e){}
     saveCollection();writeStore(BINDER_KEY,binders);writeStore(WISHLIST_KEY,wishlist);
-    renderStats();renderCollection();renderBinders();renderWishlist();refreshPrices();
+    renderStats();renderCollection();renderBinders();renderWishlist();refreshPrices();refreshWishlistPrices();
     alert('Collezione importata.');
   }catch(err){alert('Import non riuscito: '+err.message)}
   e.target.value='';
@@ -654,7 +805,7 @@ document.getElementById('scan-results')?.addEventListener('click',async e=>{
   }catch(err){scanStatus('Aggiunta non riuscita: '+err.message);el.style.opacity=''}
 });
 // avvio: statistiche + prezzi in background
-renderStats();renderCollection();setTimeout(()=>refreshPrices(),600);
-setInterval(()=>refreshPrices(),30*60*1000);
+renderStats();renderCollection();renderWishlist();setTimeout(()=>refreshPrices(),600);setTimeout(()=>refreshWishlistPrices(),900);
+setInterval(()=>{refreshPrices();refreshWishlistPrices()},30*60*1000);
 </script>
 </body></html>
