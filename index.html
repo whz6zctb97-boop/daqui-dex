@@ -208,14 +208,63 @@ button:active,label.big-btn:active{transform:scale(.975)}
 .footer{margin-top:36px;font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:#7d8592}
 @media(min-width:560px){.image-wrap{height:212px}.hero h1{font-size:42px}.results,.cards{gap:15px}}
 @media(max-width:380px){.hero{padding:25px 19px 20px}.hero h1{font-size:31px}.stat-value{font-size:27px}.image-wrap{height:162px}.nav button{font-size:8.8px}}
+
+/* --- Espansioni --- */
+.exp-controls{display:flex;gap:8px;align-items:stretch;margin:14px 0 10px}
+.exp-controls .search{flex:1;margin:0}
+.exp-toggle{display:flex;border:1px solid #333945;border-radius:14px;overflow:hidden}
+.exp-toggle button{background:transparent;color:#969ea9;border:0;padding:0 14px;font-size:17px;min-height:48px}
+.exp-toggle button.active{background:var(--yellow);color:#17130a}
+.exp-chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.exp-chips button{background:#1d2026;color:#c8cdd5;border:1px solid #333945;border-radius:999px;padding:9px 14px;font-weight:700;font-size:13px;min-height:40px}
+.exp-chips button.active{background:var(--yellow);color:#17130a;border-color:var(--yellow)}
+.exp-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.exp-serie{background:linear-gradient(180deg,#1e2129,#191c22);border:1px solid #2c313c;border-radius:20px;margin-bottom:14px;overflow:hidden}
+.exp-serie-head{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:transparent;border:0;color:var(--text,#f4f1e8);padding:16px;text-align:left;min-height:56px}
+.exp-serie-head strong{font-size:18px;letter-spacing:-.3px}
+.exp-serie-head small{display:block;color:#969ea9;font-weight:600;margin-top:2px}
+.exp-serie-head .chev{color:var(--yellow);font-size:18px}
+.exp-row{width:100%;display:flex;align-items:center;gap:12px;background:transparent;border:0;border-top:1px solid #262b35;color:inherit;padding:12px 16px;text-align:left;min-height:64px}
+.exp-row:active{background:rgba(255,210,63,.06)}
+.exp-symbol{position:relative;flex:0 0 46px;width:46px;height:46px;border-radius:12px;background:#262a33;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:12px;color:var(--yellow);overflow:hidden}
+.exp-symbol img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:5px;background:#f4f1e8}
+.exp-main{flex:1;min-width:0}
+.exp-name{font-weight:800;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exp-bar{height:6px;border-radius:3px;background:#2c313c;margin-top:7px;overflow:hidden}
+.exp-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,#b04df0,var(--yellow))}
+.exp-fill.complete{background:#39d98a}
+.exp-nums{text-align:right;flex:0 0 auto}
+.exp-pct{font-weight:900;color:var(--yellow);font-size:15px}
+.exp-pct.complete{color:#39d98a}
+.exp-count{color:#969ea9;font-size:12.5px;font-weight:600}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px}
+.exp-tile{background:#22262f;border:1px solid #2c313c;border-radius:16px;color:inherit;padding:14px;text-align:left;min-height:120px}
+.exp-tile .exp-symbol{margin-bottom:9px}
+.exp-tile .exp-name{white-space:normal;font-size:14.5px}
+.exp-back{background:transparent;border:0;color:var(--yellow);font-weight:800;font-size:15px;padding:8px 0;min-height:44px}
+.exp-detail-head{display:flex;gap:14px;align-items:center;margin:8px 0 4px}
+.exp-detail-head img{max-width:130px;max-height:64px;object-fit:contain}
+.exp-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media(min-width:560px){.exp-cards{grid-template-columns:repeat(4,1fr)}}
+.exp-card{background:#1d2026;border:2px solid #2c313c;border-radius:14px;padding:7px;position:relative}
+.exp-card.owned{border-color:var(--yellow)}
+.exp-card.missing img{opacity:.5;filter:grayscale(.6)}
+.exp-card img{width:100%;aspect-ratio:63/88;object-fit:contain;border-radius:8px;background:#262a33}
+.exp-card .exp-card-name{font-size:11.5px;font-weight:700;margin-top:5px;line-height:1.25}
+.exp-card .exp-card-num{font-size:11px;color:#969ea9}
+.exp-badge{position:absolute;top:5px;right:5px;background:var(--yellow);color:#17130a;font-weight:900;font-size:11px;border-radius:999px;padding:2px 7px;z-index:1}
+.exp-card .inline-actions{margin-top:6px}
+.exp-card .inline-actions button{font-size:11px;padding:7px 4px;min-height:36px}
 @media(prefers-reduced-motion:reduce){.view.active{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body><div class="app"><header><div class="brand">DaQui<span>Dex</span><small>Parto da qui · Collezione</small></div><button class="avatar" data-view="profile" aria-label="Profilo">D</button></header><main>
-<section class="view active" id="home"><div class="hero"><div class="eyebrow">La tua collezione Pokémon</div><h1>Ogni carta ha una storia.</h1><p>Raccogli, organizza e tieni sotto controllo la tua collezione, una carta alla volta.</p><button class="scan-cta" data-view="scan">📷 Scansiona una carta</button><button class="ghost-cta" data-view="search">＋ Cerca una carta</button><button class="ghost-cta" data-view="duplicates">🔁 Doppioni e scambi</button></div><div class="head"><h2>Il tuo riepilogo</h2><small>La tua raccolta</small></div><div class="stats"><div class="stat"><div class="stat-label">Carte possedute</div><div class="stat-value accent" id="total-cards">0</div></div><div class="stat"><div class="stat-label">Valore stimato</div><div class="stat-value" id="total-value">— €</div></div></div><div id="home-stats"></div><div class="head"><h2>La tua collezione</h2><small id="home-count">0 carte</small></div><div id="home-collection"></div><div class="footer">DaQuiDex · La tua collezione Pokémon, il suo valore.</div></section>
+<section class="view active" id="home"><div class="hero"><div class="eyebrow">La tua collezione Pokémon</div><h1>Ogni carta ha una storia.</h1><p>Raccogli, organizza e tieni sotto controllo la tua collezione, una carta alla volta.</p><button class="scan-cta" data-view="scan">📷 Scansiona una carta</button><button class="ghost-cta" data-view="search">＋ Cerca una carta</button><button class="ghost-cta" data-view="duplicates">🔁 Doppioni e scambi</button><button class="ghost-cta" data-view="expansions">🗂️ Espansioni</button></div><div class="head"><h2>Il tuo riepilogo</h2><small>La tua raccolta</small></div><div class="stats"><div class="stat"><div class="stat-label">Carte possedute</div><div class="stat-value accent" id="total-cards">0</div></div><div class="stat"><div class="stat-label">Valore stimato</div><div class="stat-value" id="total-value">— €</div></div></div><div id="home-stats"></div><div class="head"><h2>La tua collezione</h2><small id="home-count">0 carte</small></div><div id="home-collection"></div><div class="footer">DaQuiDex · La tua collezione Pokémon, il suo valore.</div></section>
 <section class="view" id="search"><h1 class="page-title">Cerca carte</h1><p class="desc">Cerca il nome in italiano, poi scegli la lingua della carta che possiedi.</p><form id="search-form"><label class="field-label" for="search-input">Nome della carta o del Pokémon</label><input class="search" id="search-input" type="search" placeholder="Es. Charizard, Pikachu…" autocomplete="off" minlength="2" required></form><div class="meta-grid"><div><label class="field-label" for="filter-number">Numero carta</label><input class="search" id="filter-number" type="search" placeholder="Es. 025"></div><div><label class="field-label" for="filter-illustrator">Illustratore</label><input class="search" id="filter-illustrator" type="search" placeholder="Nome illustratore"></div></div><div class="status" id="search-status" aria-live="polite">Scrivi almeno 2 caratteri per iniziare la ricerca in italiano.</div><div class="results" id="search-results"></div></section>
-<section class="view" id="collection"><h1 class="page-title">La mia collezione</h1><p class="desc">Le carte che hai aggiunto alla tua raccolta personale.</p><div class="head"><h2>Le tue carte</h2><small id="collection-count">0 carte</small></div><div class="toolbar"><div><label class="field-label" for="set-filter">Set</label><select class="control" id="set-filter"><option value="">Tutti i set</option></select></div><div><label class="field-label" for="sort-mode">Ordina per</label><select class="control" id="sort-mode"><option value="set">Set</option><option value="name">Nome</option><option value="value">Valore</option></select></div></div><button class="big-btn" data-view="scan">📷 Scansiona e aggiungi</button><button class="big-btn alt" data-view="duplicates">🔁 Doppioni e scambi</button><div id="collection-list"></div><div class="hint" id="collection-storage-hint">La raccolta è salvata su questo dispositivo. Accedi per sincronizzarla online.</div></section>
+<section class="view" id="collection"><h1 class="page-title">La mia collezione</h1><p class="desc">Le carte che hai aggiunto alla tua raccolta personale.</p><div class="head"><h2>Le tue carte</h2><small id="collection-count">0 carte</small></div><div class="toolbar"><div><label class="field-label" for="set-filter">Set</label><select class="control" id="set-filter"><option value="">Tutti i set</option></select></div><div><label class="field-label" for="sort-mode">Ordina per</label><select class="control" id="sort-mode"><option value="set">Set</option><option value="name">Nome</option><option value="value">Valore</option></select></div></div><button class="big-btn" data-view="scan">📷 Scansiona e aggiungi</button><button class="big-btn alt" data-view="duplicates">🔁 Doppioni e scambi</button><button class="big-btn alt" data-view="expansions">🗂️ Espansioni: tutti i set</button><div id="collection-list"></div><div class="hint" id="collection-storage-hint">La raccolta è salvata su questo dispositivo. Accedi per sincronizzarla online.</div></section>
 <section class="view" id="duplicates"><h1 class="page-title">Doppioni e scambi</h1><p class="desc">Le copie extra della tua collezione, pronte da vendere o scambiare.</p><div id="duplicates-summary"></div><label class="field-label" for="trade-filter">Mostra</label><select class="control" id="trade-filter"><option value="">Tutti i doppioni</option><option value="sell">💶 Da vendere</option><option value="trade">🔁 Da scambiare</option><option value="keep">🔒 Tengo</option><option value="unset">Non impostati</option></select><button class="big-btn" id="share-duplicates" type="button">📋 Copia lista doppioni</button><div class="share-note" id="share-note"></div><div class="status" id="duplicates-status" aria-live="polite"></div><div id="duplicates-list"></div><div id="variant-duplicates"></div></section>
+<section class="view" id="expansions"><h1 class="page-title">Espansioni</h1><p class="desc">Tutti i set Pokémon, con i nomi in italiano. Le carte che aggiungi con scan o ricerca finiscono automaticamente nel set giusto: qui vedi quanto ti manca per completarlo. Contano anche le carte in altre lingue dello stesso set.</p><div id="expansions-summary"></div><div class="exp-controls"><input class="search" id="expansions-search" type="search" placeholder="Cerca un'espansione" autocomplete="off" aria-label="Cerca un'espansione"><div class="exp-toggle" role="group" aria-label="Vista lista o griglia"><button type="button" id="exp-layout-list" class="active" aria-label="Vista lista">☰</button><button type="button" id="exp-layout-grid" aria-label="Vista griglia">▦</button></div></div><div class="exp-chips" id="expansions-filters"><button type="button" data-exp-filter="all" class="active">Tutti</button><button type="button" data-exp-filter="started">Iniziati</button><button type="button" data-exp-filter="complete">Completati</button><button type="button" data-exp-filter="todo">Da iniziare</button></div><div class="status" id="expansions-status" aria-live="polite"></div><div id="expansions-list"></div></section>
+<section class="view" id="expansion-detail"><button class="exp-back" type="button" id="exp-detail-back">← Espansioni</button><div id="exp-detail-head"></div><div class="exp-controls"><input class="search" id="exp-detail-search" type="search" placeholder="Cerca una carta nel set" autocomplete="off" aria-label="Cerca una carta nel set"></div><div class="exp-chips" id="exp-detail-filters"><button type="button" data-exp-detail-filter="all" class="active">Tutte</button><button type="button" data-exp-detail-filter="owned">Possedute</button><button type="button" data-exp-detail-filter="missing">Mancanti</button></div><div class="status" id="exp-detail-status" aria-live="polite"></div><div id="exp-detail-cards"></div></section>
 <section class="view" id="scan"><h1 class="page-title">Scansiona una carta</h1><p class="desc">Inquadra la carta: leggo nome e numero, ti mostro i candidati: tocca la carta giusta, scegli la variante (normale, holo, reverse…) ed entra direttamente nella collezione.</p><div class="scan-box"><video id="scan-video" playsinline muted hidden></video><img id="scan-preview" alt="Foto della carta" hidden><label class="big-btn scan-main" for="scan-camera">📷 Scatta foto alla carta</label><input class="file-input" type="file" id="scan-camera" accept="image/*" capture="environment"><label class="big-btn alt" for="scan-file">🖼️ Scegli dalla galleria</label><input class="file-input" type="file" id="scan-file" accept="image/*"><button class="big-btn alt" id="scan-start" type="button">Prova fotocamera live</button><button class="big-btn" id="scan-shoot" type="button" hidden>Scatta e riconosci</button><div class="scan-help">Su iPhone tocca “Scatta foto alla carta”: si apre la fotocamera del telefono.</div><div class="status" id="scan-status" aria-live="polite">Consiglio: carta dritta, luce buona, nome e numero ben visibili.</div></div><div class="head"><h2>Non la riconosce?</h2><small>inserisci a mano</small></div><label class="field-label" for="scan-name">Nome carta</label><input class="search" id="scan-name" placeholder="Es. Pikachu"><label class="field-label" for="scan-number">Numero (es. 025/165 o TG12)</label><input class="search" id="scan-number" placeholder="Es. 025/165"><button class="big-btn alt" id="scan-manual">Cerca candidati</button><div class="head"><h2>Candidati</h2><small>tocca la carta giusta</small></div><div class="results" id="scan-results"></div></section>
 <section class="view" id="binders"><h1 class="page-title">Raccoglitori</h1><p class="desc">Organizza le carte in raccoglitori personali. Le carte già presenti restano nella tua collezione.</p><label class="field-label" for="binder-name">Nuovo raccoglitore</label><div class="meta-grid"><input class="search" id="binder-name" maxlength="40" placeholder="Es. Set base, Pikachu…"><button class="primary" id="create-binder" style="margin-top:0">＋ Crea</button></div><div id="binder-list" class="feature-list"></div></section>
 <section class="view" id="wishlist"><h1 class="page-title">Lista desideri</h1><p class="desc">Tieni da parte le carte che vuoi cercare o acquistare.</p><div class="hint">Aggiungi una carta dai risultati della ricerca con il pulsante “☆ Desideri”.</div><div id="wishlist-list" class="cards"></div></section>
@@ -225,7 +274,7 @@ button:active,label.big-btn:active{transform:scale(.975)}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 'use strict';
-const STORAGE_KEY='daqu dex_collection_v1',API='https://api.tcgdex.net/v2',views=['home','collection','search','scan','binders','wishlist','profile','duplicates'];let collection=loadCollection(),searchTimer=null,searchSequence=0;const detailCache=new Map();const BINDER_KEY='daqu dex_binders_v1',WISHLIST_KEY='daqu dex_wishlist_v1';let binders=readStore(BINDER_KEY,[]),wishlist=readStore(WISHLIST_KEY,[]).map(w=>{const x={...w};x.language=x.language||'it';x.cardId=String(x.cardId||x.id||'').replace(/^[^:]+::/,'');x.id=x.language+'::'+x.cardId;return x;});
+const STORAGE_KEY='daqu dex_collection_v1',API='https://api.tcgdex.net/v2',views=['home','collection','search','scan','binders','wishlist','profile','duplicates','expansions','expansion-detail'];let collection=loadCollection(),searchTimer=null,searchSequence=0;const detailCache=new Map();const BINDER_KEY='daqu dex_binders_v1',WISHLIST_KEY='daqu dex_wishlist_v1';let binders=readStore(BINDER_KEY,[]),wishlist=readStore(WISHLIST_KEY,[]).map(w=>{const x={...w};x.language=x.language||'it';x.cardId=String(x.cardId||x.id||'').replace(/^[^:]+::/,'');x.id=x.language+'::'+x.cardId;return x;});
 function readStore(key,fallback){try{const v=JSON.parse(localStorage.getItem(key)||'null');return Array.isArray(v)?v:fallback}catch(e){return fallback}}function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));if(key===BINDER_KEY||key===WISHLIST_KEY)scheduleCloudSync();return true}catch(e){alert('Spazio di salvataggio non disponibile. Libera spazio nel browser e riprova.');return false}}function languageName(l){return({'it':'Italiano','en':'Inglese','ja':'Giapponese','zh-tw':'Cinese tradizionale','zh-cn':'Cinese semplificato'})[l]||l||'Lingua non specificata'}function openModal(title,html){document.getElementById('modal-title').textContent=title;document.getElementById('modal-content').innerHTML=html;document.getElementById('card-modal').classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>document.getElementById('modal-close')?.focus(),30)}function closeModal(){document.getElementById('card-modal').classList.remove('open');document.body.style.overflow=''}document.getElementById('modal-close').onclick=closeModal;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});document.getElementById('card-modal').addEventListener('click',e=>{if(e.target.id==='card-modal')closeModal()});
 function loadCollection(){try{const rawText=localStorage.getItem(STORAGE_KEY)||'[]';let raw;try{raw=JSON.parse(rawText)}catch(e){try{localStorage.setItem('daqu dex_corrupt_backup_v1',rawText)}catch(_){}return[]}if(!Array.isArray(raw))return[];return raw.filter(x=>x&&typeof x==='object'&&x.id!=null).map(x=>{const i={...x};i.id=String(i.id);i.name=String(i.name||'Carta senza nome');i.image=String(i.image||'');i.meta=String(i.meta||'');i.quantity=Math.max(1,Math.floor(Number(i.quantity)||1));if(!i.cardId)i.cardId=i.id;if(!i.language)i.language='it';if(!i.variantKey)i.variantKey='legacy';if(!i.variantLabel)i.variantLabel='Variante non specificata (dato precedente)';if(!i.entryKey)i.entryKey=makeEntryKey(i.language,i.cardId,i.variantKey);return i})}catch(e){console.error('Lettura raccolta non riuscita',e);return[]}}
 function saveCollection(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(collection));scheduleCloudSync();return true}catch(e){console.error(e);alert('Non riesco a salvare la raccolta. Lo spazio del browser potrebbe essere esaurito.');return false}}
@@ -234,7 +283,7 @@ function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
 function cardImage(card){if(!card||!card.image)return'';const b=String(card.image).replace(/\/$/,'');return/\.(png|jpe?g|webp)(\?.*)?$/i.test(b)?b:b+'/high.webp'}
 function imageMarkup(url,name){const base=String(url||'').replace(/\/(?:high|low)\.(?:webp|png|jpe?g)(?:\?.*)?$/i,'');const fallback='<div class="image-fallback" hidden><span>🃏</span><span>Immagine non disponibile<br>La carta resta nella raccolta</span></div>';if(!base)return'<div class="image-wrap">'+fallback+'</div>';return'<div class="image-wrap"><img src="'+escapeHTML(url)+'" data-image-base="'+escapeHTML(base)+'" data-image-attempt="0" alt="'+escapeHTML(name)+'" loading="lazy" referrerpolicy="no-referrer" onerror="window.handleCardImageError(this)">'+fallback+'</div>'}
 window.handleCardImageError=function(img){const base=img.dataset.imageBase||'',alternatives=['/high.png','/low.webp','/low.png'],n=Number(img.dataset.imageAttempt||0);if(n<alternatives.length){img.dataset.imageAttempt=String(n+1);img.src=base+alternatives[n];return}img.hidden=true;const f=img.parentElement.querySelector('.image-fallback');if(f)f.hidden=false};
-function showView(name){if(!views.includes(name))return;if(name!=='scan'&&typeof stopCamera==='function')stopCamera();document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('.nav button').forEach(x=>{const a=x.dataset.view===name;x.classList.toggle('active',a);if(a)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});if(name==='collection')renderCollection();if(name==='binders')renderBinders();if(name==='wishlist')renderWishlist();if(name==='duplicates'&&typeof renderDuplicates==='function')renderDuplicates();window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function showView(name){if(!views.includes(name))return;if(name!=='scan'&&typeof stopCamera==='function')stopCamera();document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('.nav button').forEach(x=>{const a=x.dataset.view===name;x.classList.toggle('active',a);if(a)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});if(name==='collection')renderCollection();if(name==='binders')renderBinders();if(name==='wishlist')renderWishlist();if(name==='duplicates'&&typeof renderDuplicates==='function')renderDuplicates();if(name==='expansions'&&typeof renderExpansions==='function')renderExpansions();window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 function totalQuantity(){return collection.reduce((s,x)=>s+x.quantity,0)}function renderStats(){const n=totalQuantity();document.getElementById('total-cards').textContent=n;document.getElementById('home-count').textContent=n+' carte';document.getElementById('total-value').textContent='— €';const t=document.getElementById('home-collection');if(!n){t.innerHTML='<div class="empty"><div class="empty-icon">🃏</div><h3>La tua avventura inizia qui</h3><p>Aggiungi le tue prime carte per vederle comparire qui.</p><button class="primary" id="home-search">＋ Cerca una carta</button></div>';document.getElementById('home-search').onclick=()=>showView('search');return}t.innerHTML='<div class="cards">'+collection.slice(0,4).map(i=>'<article class="card">'+imageMarkup(i.image,i.name)+'<div class="card-name">'+escapeHTML(i.name)+'</div><div class="card-meta">'+escapeHTML(i.variantLabel)+'<br>Quantità: '+i.quantity+'</div></article>').join('')+'</div><button class="primary" id="open-collection">Apri tutta la collezione</button>';document.getElementById('open-collection').onclick=()=>showView('collection')}
 function renderCollection(){const t=document.getElementById('collection-list');document.getElementById('collection-count').textContent=totalQuantity()+' carte';if(!collection.length){t.innerHTML='<div class="empty"><div class="empty-icon">🃏</div><h3>La tua avventura inizia qui</h3><p>Non hai ancora aggiunto carte. Vai alla ricerca per iniziare a costruire la tua raccolta.</p><button class="primary" data-go-search>＋ Cerca una carta</button></div>';t.querySelector('[data-go-search]').onclick=()=>showView('search');return}t.innerHTML='<div class="cards">'+collection.map(i=>'<article class="card">'+imageMarkup(i.image,i.name)+'<div class="card-name">'+escapeHTML(i.name)+'</div><div class="card-meta">'+escapeHTML(i.meta)+'<br>'+escapeHTML(languageName(i.language))+' · '+escapeHTML(i.variantLabel)+(i.condition?' · '+escapeHTML(i.condition):'')+(i.graded?' · '+escapeHTML(i.gradingCompany||'Gradata')+' '+escapeHTML(i.grade||''):'')+'</div><div class="qty"><button data-action="minus" data-entry="'+escapeHTML(i.entryKey)+'">−</button><span>× '+i.quantity+'</span><button data-action="plus" data-entry="'+escapeHTML(i.entryKey)+'">＋</button></div><div class="inline-actions"><button type="button" data-action="details" data-entry="'+escapeHTML(i.entryKey)+'">Dettagli / modifica</button><button class="secondary" data-action="remove" data-entry="'+escapeHTML(i.entryKey)+'">Rimuovi</button></div></article>').join('')+'</div>'}
 document.getElementById('collection-list').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const i=collection.find(x=>x.entryKey===b.dataset.entry);if(!i)return;if(b.dataset.action==='details'){editCard(i);return}if(b.dataset.action==='plus')i.quantity++;if(b.dataset.action==='minus'){i.quantity--;if(i.quantity<1)collection=collection.filter(x=>x.entryKey!==i.entryKey)}if(b.dataset.action==='remove')collection=collection.filter(x=>x.entryKey!==i.entryKey);if(saveCollection()){renderStats();renderCollection()}});
@@ -251,7 +300,7 @@ const options=languages.map(([code,name])=>'<option value="'+code+'">'+name+'</o
 return '<article class="card" data-card-id="'+escapeHTML(id)+'" data-set-id="'+escapeHTML(c.set?.id||'')+'" data-card-name="'+escapeHTML(c.name||'')+'" data-card-number="'+escapeHTML(c.localId||'')+'" data-card-illustrator="'+escapeHTML(c.illustrator||'')+'">'+imageMarkup(cardImage(c),c.name)+'<div class="card-name">'+escapeHTML(c.name)+'</div><div class="card-meta">'+escapeHTML(cardMeta(c)||'Dettagli non disponibili')+'<br>Ricerca italiana</div><div class="inline-actions"><button type="button" data-wish="'+escapeHTML(id)+'" data-wish-name="'+escapeHTML(c.name)+'" data-wish-image="'+escapeHTML(cardImage(c))+'">☆ Desideri</button><button type="button" data-info="'+escapeHTML(id)+'" data-info-name="'+escapeHTML(c.name)+'">Dettagli</button></div><label class="field-label">Lingua della carta posseduta</label><select class="language-choice" data-card-language>'+options+'</select><button type="button" data-variants="'+escapeHTML(id)+'">Carica varianti</button><div class="variant-panel" data-panel="'+escapeHTML(id)+'" hidden></div></article>';
 }
 async function fetchCardDetail(l,id){const k=l+'::'+id,hit=detailCache.get(k);if(hit&&Date.now()-hit.t<12*3600*1000)return hit.p;const p=(async()=>{const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),15000);try{const r=await fetch(API+'/'+l+'/cards/'+encodeURIComponent(id),{signal:ctrl.signal});if(!r.ok)throw Error('Dettaglio carta non disponibile');return await r.json()}finally{clearTimeout(to)}})();detailCache.set(k,{t:Date.now(),p});try{return await p}catch(e){detailCache.delete(k);throw e}}
-function renderVariantPanel(panel,card,l,variants){const id=String(card.id),meta=cardMeta(card),image=cardImage(card),opts=variants.map(v=>'<option value="'+escapeHTML(v.key)+'">'+escapeHTML(v.label)+(getOwned(l,id,v.key)?' · già in raccolta':'')+'</option>').join(''),warning=variants.some(v=>v.source==='unknown')?'Il catalogo non specifica la finitura per questa carta. Puoi inserirla come variante non specificata.':variants.some(v=>v.source==='simple')?'Il catalogo fornisce solo le finiture generali; eventuali timbri o combinazioni non sono verificabili.':'Le varianti mostrate derivano dai dettagli pubblicati da TCGdex.';panel.innerHTML='<label class="field-label">Variante disponibile</label><select class="control" data-variant-select>'+opts+'</select><div class="variant-note">'+escapeHTML(warning)+'</div><button data-confirm-add>＋ Aggiungi variante</button><div class="variant-note" data-variant-feedback aria-live="polite"></div>';const sel=panel.querySelector('[data-variant-select]'),add=panel.querySelector('[data-confirm-add]'),feedback=panel.querySelector('[data-variant-feedback]');function refresh(){const v=variants.find(x=>x.key===sel.value),owned=v&&getOwned(l,id,v.key),legacy=v&&findLegacy(l,id);add.disabled=!!owned||(!!legacy&&v.key==='unspecified');add.textContent=owned?'Già presente nella raccolta':legacy&&v.key==='unspecified'?'Già presente (versione precedente)':'＋ Aggiungi variante';feedback.textContent=legacy&&v.key!=='unspecified'?'Hai già una registrazione precedente di questa carta senza variante specificata. La nuova versione verrà mantenuta separata.':''}sel.onchange=refresh;refresh();add.onclick=()=>{const v=variants.find(x=>x.key===sel.value);if(!v||getOwned(l,id,v.key)){refresh();return}const entryKey=makeEntryKey(l,id,v.key);collection.push({id:entryKey,entryKey,cardId:id,language:l,variantKey:v.key,variantLabel:v.label,name:String(card.name||'Carta senza nome'),image,meta,quantity:1});if(saveCollection()){renderStats();refresh();feedback.textContent='Carta aggiunta correttamente alla raccolta.';feedback.style.color='var(--yellow)'}}}
+function renderVariantPanel(panel,card,l,variants){const id=String(card.id),meta=cardMeta(card),image=cardImage(card),opts=variants.map(v=>'<option value="'+escapeHTML(v.key)+'">'+escapeHTML(v.label)+(getOwned(l,id,v.key)?' · già in raccolta':'')+'</option>').join(''),warning=variants.some(v=>v.source==='unknown')?'Il catalogo non specifica la finitura per questa carta. Puoi inserirla come variante non specificata.':variants.some(v=>v.source==='simple')?'Il catalogo fornisce solo le finiture generali; eventuali timbri o combinazioni non sono verificabili.':'Le varianti mostrate derivano dai dettagli pubblicati da TCGdex.';panel.innerHTML='<label class="field-label">Variante disponibile</label><select class="control" data-variant-select>'+opts+'</select><div class="variant-note">'+escapeHTML(warning)+'</div><button data-confirm-add>＋ Aggiungi variante</button><div class="variant-note" data-variant-feedback aria-live="polite"></div>';const sel=panel.querySelector('[data-variant-select]'),add=panel.querySelector('[data-confirm-add]'),feedback=panel.querySelector('[data-variant-feedback]');function refresh(){const v=variants.find(x=>x.key===sel.value),owned=v&&getOwned(l,id,v.key),legacy=v&&findLegacy(l,id);add.disabled=!!owned||(!!legacy&&v.key==='unspecified');add.textContent=owned?'Già presente nella raccolta':legacy&&v.key==='unspecified'?'Già presente (versione precedente)':'＋ Aggiungi variante';feedback.textContent=legacy&&v.key!=='unspecified'?'Hai già una registrazione precedente di questa carta senza variante specificata. La nuova versione verrà mantenuta separata.':''}sel.onchange=refresh;refresh();add.onclick=()=>{const v=variants.find(x=>x.key===sel.value);if(!v||getOwned(l,id,v.key)){refresh();return}const entryKey=makeEntryKey(l,id,v.key);collection.push({id:entryKey,entryKey,cardId:id,language:l,variantKey:v.key,variantLabel:v.label,name:String(card.name||'Carta senza nome'),image,meta,quantity:1,setName:card.set?.name||'',setId:card.set?.id||'',localId:String(card.localId||''),priceEur:(typeof pickPrice==='function'?pickPrice(card,v.key):null),priceUpdatedAt:new Date().toISOString()});if(saveCollection()){renderStats();refresh();feedback.textContent='Carta aggiunta correttamente alla raccolta.';feedback.style.color='var(--yellow)'}}}
 async function openVariants(button){
 const id=button.dataset.variants;
 const article=button.closest('.card');
@@ -1172,6 +1221,259 @@ document.getElementById('share-duplicates')?.addEventListener('click',async()=>{
     if(e?.name==='AbortError')return;
     try{await navigator.clipboard.writeText(text);status.textContent='✓ Lista doppioni copiata: incollala dove vuoi (WhatsApp, Instagram, Vinted).'}
     catch(e2){status.textContent='Copia non riuscita su questo browser. Riprova o usa la condivisione del telefono.'}
+  }
+});
+
+
+// --- Espansioni: tutti i set in italiano ---
+const EXP_CACHE_KEY='daqu dex_expansions_v1',EXP_CACHE_TTL=7*24*3600*1000;
+let expansionsData=null,expansionsLoading=false,expFilter='all',expLayout='list',expQuery='',expCollapsed=null;
+let expDetailSetId=null,expDetailFilter='all',expDetailQuery='',expDetailCards=null;
+function expSetIndex(data){
+  const byId=new Map(),byName=new Map();
+  (data||[]).forEach(serie=>(serie.sets||[]).forEach(set=>{byId.set(set.id,{...set,serieId:serie.id,serieName:serie.name});byName.set(String(set.name||'').trim().toLowerCase(),set.id)}));
+  return{byId,byName};
+}
+function deriveSetId(entry,index){
+  if(entry.setId&&index.byId.has(entry.setId))return entry.setId;
+  const cid=String(entry.cardId||'');
+  const cut=cid.lastIndexOf('-');
+  if(cut>0&&index.byId.has(cid.slice(0,cut)))return cid.slice(0,cut);
+  const byName=index.byName.get(entrySetName(entry).trim().toLowerCase());
+  return byName||entry.setId||'';
+}
+function ownedCountsBySet(data,entries){
+  const index=expSetIndex(data),counts=new Map();
+  (entries||[]).forEach(i=>{
+    const sid=deriveSetId(i,index);if(!sid||!index.byId.has(sid))return;
+    if(!counts.has(sid))counts.set(sid,new Set());
+    const key=i.localId?normLocalId(i.localId):String(i.cardId||'').slice(String(i.cardId||'').lastIndexOf('-')+1);
+    if(key)counts.get(sid).add(normLocalId(key));
+  });
+  const out=new Map();
+  counts.forEach((set,sid)=>{const total=index.byId.get(sid).total||0;out.set(sid,total?Math.min(set.size,total):set.size)});
+  return out;
+}
+function backfillSetIds(data){
+  const index=expSetIndex(data);let changed=false;
+  collection.forEach(i=>{
+    const sid=deriveSetId(i,index);
+    if(sid&&index.byId.has(sid)&&i.setId!==sid){i.setId=sid;changed=true}
+    if(sid&&index.byId.has(sid)&&!i.setName){i.setName=index.byId.get(sid).name;changed=true}
+    if(!i.localId&&i.cardId){const cut=String(i.cardId).lastIndexOf('-');if(cut>0){i.localId=String(i.cardId).slice(cut+1);changed=true}}
+  });
+  if(changed)saveCollection();
+  return changed;
+}
+function loadExpansionsCache(){
+  try{const hit=JSON.parse(localStorage.getItem(EXP_CACHE_KEY)||'null');
+    if(hit&&Array.isArray(hit.data)&&hit.data.length)return hit}catch(e){}
+  return null;
+}
+async function fetchExpansions(){
+  const r=await fetch(API+'/it/series');if(!r.ok)throw Error('serie non disponibili');
+  const series=await r.json();
+  const details=await Promise.all(series.map(async serie=>{
+    try{const rr=await fetch(API+'/it/series/'+encodeURIComponent(serie.id));
+      if(!rr.ok)throw Error('serie');const d=await rr.json();
+      return{id:serie.id,name:d.name||serie.name,releaseDate:d.releaseDate||'',sets:(d.sets||[]).map(set=>({id:set.id,name:String(set.name||'').trim(),logo:set.logo||'',symbol:set.symbol||'',total:set.cardCount?.total||0,official:set.cardCount?.official||0}))};
+    }catch(e){return{id:serie.id,name:serie.name,releaseDate:'',sets:[]}}
+  }));
+  return details.filter(serie=>serie.sets.length);
+}
+async function ensureExpansions(){
+  if(expansionsLoading)return;
+  const cache=loadExpansionsCache();
+  if(cache&&!expansionsData)expansionsData=cache.data;
+  if(cache&&Date.now()-cache.savedAt<EXP_CACHE_TTL)return;
+  expansionsLoading=true;
+  try{
+    const data=await fetchExpansions();
+    if(data.length){expansionsData=data;
+      try{localStorage.setItem(EXP_CACHE_KEY,JSON.stringify({savedAt:Date.now(),data}))}catch(e){}
+      backfillSetIds(data);
+    }
+  }catch(e){/* offline: si usa la cache se c'è */}
+  expansionsLoading=false;
+  if(document.getElementById('expansions')?.classList.contains('active'))renderExpansionsList();
+}
+function expPct(owned,total){return total?Math.min(100,owned/total*100):0}
+function expPctLabel(owned,total){
+  if(!total)return'—';
+  const pct=expPct(owned,total);
+  return (owned>=total?'100':Math.min(99.9,pct).toFixed(pct<10&&pct>0?1:0).replace('.',','))+' %';
+}
+function expSymbolHTML(set){
+  const initials=escapeHTML(String(set.name||'?').split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?');
+  const img=set.symbol?'<img src="'+escapeHTML(set.symbol+'.png')+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">':'';
+  return '<span class="exp-symbol" aria-hidden="true">'+initials+img+'</span>';
+}
+function expRowHTML(set,owned){
+  const pct=expPct(owned,set.total),done=set.total&&owned>=set.total;
+  const bar='<div class="exp-bar"><div class="exp-fill'+(done?' complete':'')+'" style="width:'+pct+'%"></div></div>';
+  const nums='<div class="exp-nums"><div class="exp-pct'+(done?' complete':'')+'">'+expPctLabel(owned,set.total)+'</div><div class="exp-count">'+owned+'/'+set.total+'</div></div>';
+  if(expLayout==='grid')return '<button type="button" class="exp-tile" data-exp-open="'+escapeHTML(set.id)+'">'+expSymbolHTML(set)+'<div class="exp-name">'+escapeHTML(set.name)+'</div>'+bar+'<div class="exp-count" style="margin-top:6px">'+expPctLabel(owned,set.total)+' · '+owned+'/'+set.total+'</div></button>';
+  return '<button type="button" class="exp-row" data-exp-open="'+escapeHTML(set.id)+'">'+expSymbolHTML(set)+'<span class="exp-main"><span class="exp-name">'+escapeHTML(set.name)+'</span>'+bar+'</span>'+nums+'</button>';
+}
+function renderExpansions(){ensureExpansions();renderExpansionsList()}
+function renderExpansionsList(){
+  const box=document.getElementById('expansions-list'),status=document.getElementById('expansions-status'),summary=document.getElementById('expansions-summary');
+  if(!box)return;
+  if(!expansionsData){
+    status.textContent=expansionsLoading?'Carico tutti i set Pokémon in italiano…':'';
+    box.innerHTML=expansionsLoading?'':'<div class="empty"><div class="empty-icon">🗂️</div><h3>Set non disponibili</h3><p>Serve una connessione per scaricare la lista dei set la prima volta.</p><button class="primary" id="exp-retry">Riprova</button></div>';
+    document.getElementById('exp-retry')?.addEventListener('click',()=>{ensureExpansions();renderExpansionsList()});
+    return;
+  }
+  backfillSetIds(expansionsData);
+  const counts=ownedCountsBySet(expansionsData,collection);
+  const allSets=expansionsData.flatMap(serie=>serie.sets);
+  const started=allSets.filter(set=>(counts.get(set.id)||0)>0).length;
+  const complete=allSets.filter(set=>set.total&&(counts.get(set.id)||0)>=set.total).length;
+  const uniqueOwned=[...counts.values()].reduce((a,b)=>a+b,0);
+  summary.innerHTML='<div class="exp-summary"><div class="stat"><div class="stat-label">Set iniziati</div><div class="stat-value accent">'+started+'<small style="font-size:14px;color:#969ea9">/'+allSets.length+'</small></div></div><div class="stat"><div class="stat-label">Completati</div><div class="stat-value">'+complete+'</div></div><div class="stat"><div class="stat-label">Carte uniche</div><div class="stat-value">'+uniqueOwned+'</div></div></div>';
+  if(expCollapsed===null)expCollapsed=new Set(expansionsData.slice(0,-2).map(serie=>serie.id));
+  const q=expQuery.trim().toLowerCase();
+  const match=set=>{
+    const owned=counts.get(set.id)||0;
+    if(q&&!set.name.toLowerCase().includes(q))return false;
+    if(expFilter==='started')return owned>0&&owned<set.total;
+    if(expFilter==='complete')return set.total&&owned>=set.total;
+    if(expFilter==='todo')return owned===0;
+    return true;
+  };
+  let shown=0;
+  const html=[...expansionsData].reverse().map(serie=>{
+    const sets=[...serie.sets].reverse().filter(match);
+    if(!sets.length)return'';
+    shown+=sets.length;
+    const closed=!q&&expFilter==='all'&&expCollapsed.has(serie.id);
+    const serieOwned=serie.sets.reduce((sum,set)=>sum+(counts.get(set.id)||0),0);
+    const serieTotal=serie.sets.reduce((sum,set)=>sum+(set.total||0),0);
+    const body=closed?'':(expLayout==='grid'
+      ?'<div class="exp-grid">'+sets.map(set=>expRowHTML(set,counts.get(set.id)||0)).join('')+'</div>'
+      :sets.map(set=>expRowHTML(set,counts.get(set.id)||0)).join(''));
+    return '<div class="exp-serie"><button type="button" class="exp-serie-head" data-exp-serie="'+escapeHTML(serie.id)+'" aria-expanded="'+(!closed)+'"><span><strong>'+escapeHTML(serie.name)+'</strong><small>'+serie.sets.length+' set · '+serieOwned+'/'+serieTotal+' carte</small></span><span class="chev">'+(closed?'▸':'▾')+'</span></button>'+body+'</div>';
+  }).join('');
+  status.textContent=shown?shown+(shown===1?' espansione':' espansioni')+' · nomi e totali dal catalogo italiano TCGdex (totali con carte segrete)':'';
+  box.innerHTML=html||'<div class="empty"><p>Nessuna espansione con questi filtri.</p></div>';
+}
+document.getElementById('expansions-search')?.addEventListener('input',e=>{expQuery=e.target.value;renderExpansionsList()});
+document.getElementById('expansions-filters')?.addEventListener('click',e=>{
+  const b=e.target.closest('[data-exp-filter]');if(!b)return;
+  expFilter=b.dataset.expFilter;
+  document.querySelectorAll('#expansions-filters button').forEach(x=>x.classList.toggle('active',x===b));
+  renderExpansionsList();
+});
+function setExpLayout(layout){
+  expLayout=layout;
+  document.getElementById('exp-layout-list')?.classList.toggle('active',layout==='list');
+  document.getElementById('exp-layout-grid')?.classList.toggle('active',layout==='grid');
+  renderExpansionsList();
+}
+document.getElementById('exp-layout-list')?.addEventListener('click',()=>setExpLayout('list'));
+document.getElementById('exp-layout-grid')?.addEventListener('click',()=>setExpLayout('grid'));
+document.getElementById('expansions-list')?.addEventListener('click',e=>{
+  const open=e.target.closest('[data-exp-open]');
+  if(open){openExpansion(open.dataset.expOpen);return}
+  const head=e.target.closest('[data-exp-serie]');
+  if(head){const id=head.dataset.expSerie;expCollapsed.has(id)?expCollapsed.delete(id):expCollapsed.add(id);renderExpansionsList()}
+});
+// --- dettaglio espansione ---
+function ownedKeysForSet(setId){
+  const index=expansionsData?expSetIndex(expansionsData):{byId:new Map(),byName:new Map()};
+  const keys=new Map();
+  collection.forEach(i=>{
+    if(deriveSetId(i,index)!==setId)return;
+    const key=i.localId?normLocalId(i.localId):normLocalId(String(i.cardId||'').slice(String(i.cardId||'').lastIndexOf('-')+1));
+    if(key)keys.set(key,(keys.get(key)||0)+i.quantity);
+  });
+  return keys;
+}
+async function openExpansion(setId){
+  expDetailSetId=setId;expDetailCards=null;expDetailFilter='all';expDetailQuery='';
+  document.querySelectorAll('#exp-detail-filters button').forEach(x=>x.classList.toggle('active',x.dataset.expDetailFilter==='all'));
+  const search=document.getElementById('exp-detail-search');if(search)search.value='';
+  showView('expansion-detail');
+  renderExpansionDetail();
+  const cached=cachedSetData('it',setId);
+  if(cached&&cached.cards){expDetailCards=cached.cards;renderExpansionDetail();return}
+  try{
+    const r=await fetch(API+'/it/sets/'+encodeURIComponent(setId));
+    if(!r.ok)throw Error('set non trovato');
+    const d=await r.json();
+    const data={name:d.name||'',total:(d.cards||[]).length||d.cardCount?.total||0,officialTotal:d.cardCount?.total||null,official:d.cardCount?.official||null,
+      cards:(d.cards||[]).map(c=>({id:String(c.id),localId:String(c.localId||''),name:String(c.name||''),image:c.image||''}))};
+    setDataCache.set('it::'+setId,data);
+    const store=loadSetCacheStore();store['it::'+setId]={savedAt:Date.now(),data};saveSetCacheStore(store);
+    if(expDetailSetId===setId){expDetailCards=data.cards;renderExpansionDetail()}
+  }catch(err){
+    if(expDetailSetId===setId){expDetailCards=[];renderExpansionDetail()}
+  }
+}
+function renderExpansionDetail(){
+  const head=document.getElementById('exp-detail-head'),box=document.getElementById('exp-detail-cards'),status=document.getElementById('exp-detail-status');
+  if(!head||!expDetailSetId)return;
+  const index=expansionsData?expSetIndex(expansionsData):null;
+  const set=index?.byId.get(expDetailSetId)||{id:expDetailSetId,name:expDetailSetId,total:0,serieName:''};
+  const ownedKeys=ownedKeysForSet(expDetailSetId);
+  const total=set.total||(expDetailCards?expDetailCards.length:0);
+  const owned=Math.min(ownedKeys.size,total||ownedKeys.size);
+  const logo=set.logo?'<img src="'+escapeHTML(set.logo+'.webp')+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':expSymbolHTML(set);
+  head.innerHTML='<div class="exp-detail-head">'+logo+'<div><h1 class="page-title" style="margin:0">'+escapeHTML(set.name)+'</h1><p class="desc" style="margin:2px 0">'+escapeHTML(set.serieName||'')+'</p></div></div>'
+    +'<div class="set-progress"><div class="set-progress-top"><span><b>'+owned+'/'+total+'</b> carte uniche</span><b>'+expPctLabel(owned,total)+'</b></div><div class="exp-bar"><div class="exp-fill'+(total&&owned>=total?' complete':'')+'" style="width:'+expPct(owned,total)+'%"></div></div></div>';
+  if(expDetailCards===null){status.textContent='Carico le carte del set…';box.innerHTML='';return}
+  if(!expDetailCards.length){status.textContent='';box.innerHTML='<div class="empty"><p>Carte del set non disponibili. Controlla la connessione e riprova.</p><button class="primary" id="exp-detail-retry">Riprova</button></div>';
+    document.getElementById('exp-detail-retry')?.addEventListener('click',()=>openExpansion(expDetailSetId));return}
+  const q=expDetailQuery.trim().toLowerCase();
+  const rows=expDetailCards.filter(card=>{
+    const isOwned=ownedKeys.has(normLocalId(card.localId));
+    if(expDetailFilter==='owned'&&!isOwned)return false;
+    if(expDetailFilter==='missing'&&isOwned)return false;
+    if(q&&!card.name.toLowerCase().includes(q)&&!card.localId.toLowerCase().includes(q))return false;
+    return true;
+  });
+  status.textContent=rows.length+' carte mostrate · evidenziate quelle che hai già (qualsiasi lingua)';
+  box.innerHTML=rows.length?'<div class="exp-cards">'+rows.map(card=>{
+    const qty=ownedKeys.get(normLocalId(card.localId))||0;
+    const wished=wishlist.some(w=>w.id==='it::'+card.id);
+    const img=card.image?'<img src="'+escapeHTML(card.image+'/low.webp')+'" alt="'+escapeHTML(card.name)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility=\'hidden\'">':'<img alt="" style="visibility:hidden">';
+    return '<article class="exp-card '+(qty?'owned':'missing')+'">'+(qty?'<span class="exp-badge">✓ ×'+qty+'</span>':'')+img
+      +'<div class="exp-card-name">'+escapeHTML(card.name)+'</div><div class="exp-card-num">N. '+escapeHTML(card.localId)+'</div>'
+      +'<div class="inline-actions"><button type="button" data-exp-add="'+escapeHTML(card.id)+'">＋ Collezione</button>'
+      +'<button type="button" class="alt" data-exp-wish="'+escapeHTML(card.id)+'" data-exp-name="'+escapeHTML(card.name)+'" data-exp-image="'+escapeHTML(card.image?cardImage(card):'')+'">'+(wished?'✓ Desideri':'☆ Desideri')+'</button></div></article>';
+  }).join('')+'</div>':'<div class="empty"><p>Nessuna carta con questi filtri.</p></div>';
+}
+document.getElementById('exp-detail-back')?.addEventListener('click',()=>showView('expansions'));
+document.getElementById('exp-detail-search')?.addEventListener('input',e=>{expDetailQuery=e.target.value;renderExpansionDetail()});
+document.getElementById('exp-detail-filters')?.addEventListener('click',e=>{
+  const b=e.target.closest('[data-exp-detail-filter]');if(!b)return;
+  expDetailFilter=b.dataset.expDetailFilter;
+  document.querySelectorAll('#exp-detail-filters button').forEach(x=>x.classList.toggle('active',x===b));
+  renderExpansionDetail();
+});
+document.getElementById('exp-detail-cards')?.addEventListener('click',async e=>{
+  const wish=e.target.closest('[data-exp-wish]');
+  if(wish){
+    const id=wish.dataset.expWish,wishId='it::'+id;
+    if(!wishlist.some(w=>w.id===wishId)){wishlist.push({id:wishId,cardId:id,language:'it',name:wish.dataset.expName,image:wish.dataset.expImage,setId:expDetailSetId});writeStore(WISHLIST_KEY,wishlist);renderWishlist()}
+    wish.textContent='✓ Desideri';return;
+  }
+  const add=e.target.closest('[data-exp-add]');
+  if(add){
+    const id=add.dataset.expAdd;
+    add.disabled=true;add.textContent='Aggiungo…';
+    try{
+      const d=await fetchCardDetail('it',id);
+      const variant=extractVariants(d)[0],entryKey=makeEntryKey('it',id,variant.key);
+      const existing=collection.find(x=>x.entryKey===entryKey);
+      if(existing)existing.quantity++;
+      else collection.push({id:entryKey,entryKey,cardId:id,language:'it',variantKey:variant.key,variantLabel:variant.label,
+        name:String(d.name||'Carta senza nome'),image:cardImage(d),meta:cardMeta(d),quantity:1,
+        setName:d.set?.name||'',setId:d.set?.id||expDetailSetId,localId:String(d.localId||''),
+        priceEur:pickPrice(d,variant.key),priceUpdatedAt:new Date().toISOString()});
+      if(saveCollection()){renderStats();renderCollection();renderExpansionDetail()}
+    }catch(err){add.disabled=false;add.textContent='＋ Collezione';alert('Aggiunta non riuscita: '+err.message)}
   }
 });
 
