@@ -8,6 +8,13 @@
 /* Funzioni aggiuntive DaQuiDex */
 .nav{grid-template-columns:repeat(6,1fr)}.nav button{font-size:10px}.feature-list{display:grid;gap:10px;margin-top:14px}.feature-item{padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}.feature-item strong{display:block;margin-bottom:5px}.feature-item p{margin:0;color:var(--muted);font-size:12px;line-height:1.45}.inline-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.inline-actions button{flex:1;min-width:90px;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--raised);color:var(--text);font-size:11px}.inline-actions button.primary-action{background:var(--yellow);color:#17191d;border-color:var(--yellow);font-weight:800}.modal-backdrop{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;padding:15px;background:#0009}.modal-backdrop.open{display:flex}.modal{width:min(100%,560px);max-height:85dvh;overflow:auto;padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--bg);box-shadow:0 15px 50px #0008}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.modal-head h2{margin:0;font-size:19px}.modal-close{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--text)}.modal .control{margin-bottom:7px}.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.subtle{color:var(--muted);font-size:12px;line-height:1.45}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:var(--raised);color:var(--muted);font-size:10px;margin:3px 3px 0 0}
 #auth-panel .inline-actions button{flex:1}#auth-panel button{min-height:38px}#auth-import{margin-top:10px;width:100%}#auth-status{margin:8px 0 12px}
+
+.subtle.error,.status.error{color:#ff8a8a}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.qty button,.modal-close{min-width:44px;min-height:44px}
+select.control,select.trade-select{font-size:16px}
+.footer{color:#9aa3b2}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <style>
 :root{--violet:#8b5cf6;--magenta:#d946ef}
@@ -89,27 +96,26 @@ label.big-btn{cursor:pointer;text-align:center;box-sizing:border-box;-webkit-tap
 <section class="view" id="binders"><h1 class="page-title">Raccoglitori</h1><p class="desc">Organizza le carte in raccoglitori personali. Le carte già presenti restano nella tua collezione.</p><label class="field-label" for="binder-name">Nuovo raccoglitore</label><div class="meta-grid"><input class="search" id="binder-name" maxlength="40" placeholder="Es. Set base, Pikachu…"><button class="primary" id="create-binder" style="margin-top:0">＋ Crea</button></div><div id="binder-list" class="feature-list"></div></section>
 <section class="view" id="wishlist"><h1 class="page-title">Lista desideri</h1><p class="desc">Tieni da parte le carte che vuoi cercare o acquistare.</p><div class="hint">Aggiungi una carta dai risultati della ricerca con il pulsante “☆ Desideri”.</div><div id="wishlist-list" class="cards"></div></section>
 <section class="view" id="profile"><h1 class="page-title">Profilo</h1><p class="desc">Informazioni sul progetto.</p><div class="hint"><strong>DaQuiDex</strong><br>Catalogo personale con ricerca in italiano e scelta del catalogo della carta posseduta: italiano, inglese, giapponese, cinese tradizionale e cinese semplificato. Per le lingue diverse dall’italiano è richiesta una ricerca nel catalogo scelto, perché gli identificativi delle carte non sono sempre condivisi tra cataloghi.<br><br>Le carte provengono dal catalogo TCGdex. Le varianti mostrate dipendono dai dati effettivamente pubblicati dal catalogo: non vengono create combinazioni non verificate.<br><br>I prezzi arrivano da Cardmarket tramite TCGdex (prezzo trend in euro, aggiornato in background). Se un prezzo non è disponibile viene indicato come “prezzo n/d”, senza stime inventate.</div><div class="hint" id="auth-panel"><strong>Account DaQuiDex</strong><p class="subtle" id="auth-status" aria-live="polite">Controllo della sessione…</p><label class="field-label" for="auth-email">Email</label><input class="control" id="auth-email" type="email" autocomplete="email" placeholder="nome@email.com"><label class="field-label" for="auth-password">Password</label><input class="control" id="auth-password" type="password" autocomplete="current-password" minlength="8" placeholder="Almeno 8 caratteri"><div class="inline-actions"><button type="button" class="primary-action" id="auth-signup">Crea account</button><button type="button" id="auth-login">Accedi</button></div><div class="inline-actions"><button type="button" id="auth-reset">Password dimenticata?</button><button type="button" id="auth-update-password" hidden>Aggiorna password</button><button type="button" id="auth-logout" hidden>Esci</button></div><button type="button" class="small-button" id="auth-import" hidden>Importa la raccolta locale nel cloud</button></div><div class="hint"><strong>Backup collezione</strong><br>Esporta o importa la tua collezione in formato JSON.<div class="inline-actions"><button type="button" id="export-json">⬇️ Esporta JSON</button><button type="button" id="import-json-btn">⬆️ Importa JSON</button></div><input type="file" id="import-json" accept="application/json,.json" hidden></div><div class="hint" id="storage-info">Senza accesso, i dati restano su questo dispositivo. Con l'accesso, la raccolta viene sincronizzata con il tuo account.</div></section></main></div>
-<nav class="bottom"><div class="nav"><button class="active" data-view="home" aria-current="page"><span>⌂</span>Home</button><button data-view="collection"><span>▤</span>Carte</button><button data-view="search"><span>⌕</span>Cerca</button><button data-view="binders"><span>▣</span>Binder</button><button data-view="wishlist"><span>☆</span>Desideri</button><button data-view="profile"><span>⚙</span>Profilo</button></div></nav>
+<nav class="bottom"><div class="nav"><button class="active" data-view="home" aria-current="page"><span>⌂</span>Home</button><button data-view="collection"><span>▤</span>Carte</button><button data-view="search"><span>⌕</span>Cerca</button><button data-view="binders"><span>▣</span>Raccoglitori</button><button data-view="wishlist"><span>☆</span>Desideri</button><button data-view="profile"><span>⚙</span>Profilo</button></div></nav>
 <div class="modal-backdrop" id="card-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal"><div class="modal-head"><h2 id="modal-title">Dettagli carta</h2><button class="modal-close" id="modal-close" aria-label="Chiudi">✕</button></div><div id="modal-content"></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-(function(){'use strict';
+'use strict';
 const STORAGE_KEY='daqu dex_collection_v1',API='https://api.tcgdex.net/v2',views=['home','collection','search','scan','binders','wishlist','profile','duplicates'];let collection=loadCollection(),searchTimer=null,searchSequence=0;const detailCache=new Map();const BINDER_KEY='daqu dex_binders_v1',WISHLIST_KEY='daqu dex_wishlist_v1';let binders=readStore(BINDER_KEY,[]),wishlist=readStore(WISHLIST_KEY,[]).map(w=>{const x={...w};x.language=x.language||'it';x.cardId=String(x.cardId||x.id||'').replace(/^[^:]+::/,'');x.id=x.language+'::'+x.cardId;return x;});
-function readStore(key,fallback){try{const v=JSON.parse(localStorage.getItem(key)||'null');return Array.isArray(v)?v:fallback}catch(e){return fallback}}function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));if(key===BINDER_KEY||key===WISHLIST_KEY)scheduleCloudSync();return true}catch(e){alert('Spazio di salvataggio non disponibile. Libera spazio nel browser e riprova.');return false}}function languageName(l){return({'it':'Italiano','en':'Inglese','ja':'Giapponese','zh-tw':'Cinese tradizionale','zh-cn':'Cinese semplificato'})[l]||l||'Lingua non specificata'}function openModal(title,html){document.getElementById('modal-title').textContent=title;document.getElementById('modal-content').innerHTML=html;document.getElementById('card-modal').classList.add('open')}function closeModal(){document.getElementById('card-modal').classList.remove('open')}document.getElementById('modal-close').onclick=closeModal;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});document.getElementById('card-modal').addEventListener('click',e=>{if(e.target.id==='card-modal')closeModal()});
-function loadCollection(){try{const raw=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');if(!Array.isArray(raw))return[];return raw.filter(x=>x&&typeof x==='object'&&x.id!=null).map(x=>{const i={...x};i.id=String(i.id);i.name=String(i.name||'Carta senza nome');i.image=String(i.image||'');i.meta=String(i.meta||'');i.quantity=Math.max(1,Math.floor(Number(i.quantity)||1));if(!i.cardId)i.cardId=i.id;if(!i.language)i.language='it';if(!i.variantKey)i.variantKey='legacy';if(!i.variantLabel)i.variantLabel='Variante non specificata (dato precedente)';if(!i.entryKey)i.entryKey=makeEntryKey(i.language,i.cardId,i.variantKey);return i})}catch(e){console.error('Lettura raccolta non riuscita',e);return[]}}
+function readStore(key,fallback){try{const v=JSON.parse(localStorage.getItem(key)||'null');return Array.isArray(v)?v:fallback}catch(e){return fallback}}function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));if(key===BINDER_KEY||key===WISHLIST_KEY)scheduleCloudSync();return true}catch(e){alert('Spazio di salvataggio non disponibile. Libera spazio nel browser e riprova.');return false}}function languageName(l){return({'it':'Italiano','en':'Inglese','ja':'Giapponese','zh-tw':'Cinese tradizionale','zh-cn':'Cinese semplificato'})[l]||l||'Lingua non specificata'}function openModal(title,html){document.getElementById('modal-title').textContent=title;document.getElementById('modal-content').innerHTML=html;document.getElementById('card-modal').classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>document.getElementById('modal-close')?.focus(),30)}function closeModal(){document.getElementById('card-modal').classList.remove('open');document.body.style.overflow=''}document.getElementById('modal-close').onclick=closeModal;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});document.getElementById('card-modal').addEventListener('click',e=>{if(e.target.id==='card-modal')closeModal()});
+function loadCollection(){try{const rawText=localStorage.getItem(STORAGE_KEY)||'[]';let raw;try{raw=JSON.parse(rawText)}catch(e){try{localStorage.setItem('daqu dex_corrupt_backup_v1',rawText)}catch(_){}return[]}if(!Array.isArray(raw))return[];return raw.filter(x=>x&&typeof x==='object'&&x.id!=null).map(x=>{const i={...x};i.id=String(i.id);i.name=String(i.name||'Carta senza nome');i.image=String(i.image||'');i.meta=String(i.meta||'');i.quantity=Math.max(1,Math.floor(Number(i.quantity)||1));if(!i.cardId)i.cardId=i.id;if(!i.language)i.language='it';if(!i.variantKey)i.variantKey='legacy';if(!i.variantLabel)i.variantLabel='Variante non specificata (dato precedente)';if(!i.entryKey)i.entryKey=makeEntryKey(i.language,i.cardId,i.variantKey);return i})}catch(e){console.error('Lettura raccolta non riuscita',e);return[]}}
 function saveCollection(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(collection));scheduleCloudSync();return true}catch(e){console.error(e);alert('Non riesco a salvare la raccolta. Lo spazio del browser potrebbe essere esaurito.');return false}}
-function languageName(l){return({'it':'Italiano','en':'Inglese','ja':'Giapponese','zh-tw':'Cinese tradizionale','zh-cn':'Cinese semplificato'})[l]||l}
 function makeEntryKey(l,id,v){return[l,id,v].map(x=>encodeURIComponent(String(x))).join('::')}
 function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function cardImage(card){if(!card||!card.image)return'';const b=String(card.image).replace(/\/$/,'');return/\.(png|jpe?g|webp)(\?.*)?$/i.test(b)?b:b+'/high.webp'}
 function imageMarkup(url,name){const base=String(url||'').replace(/\/(?:high|low)\.(?:webp|png|jpe?g)(?:\?.*)?$/i,'');const fallback='<div class="image-fallback" hidden><span>🃏</span><span>Immagine non disponibile<br>La carta resta nella raccolta</span></div>';if(!base)return'<div class="image-wrap">'+fallback+'</div>';return'<div class="image-wrap"><img src="'+escapeHTML(url)+'" data-image-base="'+escapeHTML(base)+'" data-image-attempt="0" alt="'+escapeHTML(name)+'" loading="lazy" referrerpolicy="no-referrer" onerror="window.handleCardImageError(this)">'+fallback+'</div>'}
 window.handleCardImageError=function(img){const base=img.dataset.imageBase||'',alternatives=['/high.png','/low.webp','/low.png'],n=Number(img.dataset.imageAttempt||0);if(n<alternatives.length){img.dataset.imageAttempt=String(n+1);img.src=base+alternatives[n];return}img.hidden=true;const f=img.parentElement.querySelector('.image-fallback');if(f)f.hidden=false};
-function showView(name){if(!views.includes(name))return;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('.nav button').forEach(x=>{const a=x.dataset.view===name;x.classList.toggle('active',a);if(a)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});if(name==='collection')renderCollection();if(name==='binders')renderBinders();if(name==='wishlist')renderWishlist();if(name==='duplicates'&&typeof renderDuplicates==='function')renderDuplicates();window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function showView(name){if(!views.includes(name))return;if(name!=='scan'&&typeof stopCamera==='function')stopCamera();document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('.nav button').forEach(x=>{const a=x.dataset.view===name;x.classList.toggle('active',a);if(a)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});if(name==='collection')renderCollection();if(name==='binders')renderBinders();if(name==='wishlist')renderWishlist();if(name==='duplicates'&&typeof renderDuplicates==='function')renderDuplicates();window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 function totalQuantity(){return collection.reduce((s,x)=>s+x.quantity,0)}function renderStats(){const n=totalQuantity();document.getElementById('total-cards').textContent=n;document.getElementById('home-count').textContent=n+' carte';document.getElementById('total-value').textContent='— €';const t=document.getElementById('home-collection');if(!n){t.innerHTML='<div class="empty"><div class="empty-icon">🃏</div><h3>La tua avventura inizia qui</h3><p>Aggiungi le tue prime carte per vederle comparire qui.</p><button class="primary" id="home-search">＋ Cerca una carta</button></div>';document.getElementById('home-search').onclick=()=>showView('search');return}t.innerHTML='<div class="cards">'+collection.slice(0,4).map(i=>'<article class="card">'+imageMarkup(i.image,i.name)+'<div class="card-name">'+escapeHTML(i.name)+'</div><div class="card-meta">'+escapeHTML(i.variantLabel)+'<br>Quantità: '+i.quantity+'</div></article>').join('')+'</div><button class="primary" id="open-collection">Apri tutta la collezione</button>';document.getElementById('open-collection').onclick=()=>showView('collection')}
 function renderCollection(){const t=document.getElementById('collection-list');document.getElementById('collection-count').textContent=totalQuantity()+' carte';if(!collection.length){t.innerHTML='<div class="empty"><div class="empty-icon">🃏</div><h3>La tua avventura inizia qui</h3><p>Non hai ancora aggiunto carte. Vai alla ricerca per iniziare a costruire la tua raccolta.</p><button class="primary" data-go-search>＋ Cerca una carta</button></div>';t.querySelector('[data-go-search]').onclick=()=>showView('search');return}t.innerHTML='<div class="cards">'+collection.map(i=>'<article class="card">'+imageMarkup(i.image,i.name)+'<div class="card-name">'+escapeHTML(i.name)+'</div><div class="card-meta">'+escapeHTML(i.meta)+'<br>'+escapeHTML(languageName(i.language))+' · '+escapeHTML(i.variantLabel)+(i.condition?' · '+escapeHTML(i.condition):'')+(i.graded?' · '+escapeHTML(i.gradingCompany||'Gradata')+' '+escapeHTML(i.grade||''):'')+'</div><div class="qty"><button data-action="minus" data-entry="'+escapeHTML(i.entryKey)+'">−</button><span>× '+i.quantity+'</span><button data-action="plus" data-entry="'+escapeHTML(i.entryKey)+'">＋</button></div><div class="inline-actions"><button type="button" data-action="details" data-entry="'+escapeHTML(i.entryKey)+'">Dettagli / modifica</button><button class="secondary" data-action="remove" data-entry="'+escapeHTML(i.entryKey)+'">Rimuovi</button></div></article>').join('')+'</div>'}
 document.getElementById('collection-list').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const i=collection.find(x=>x.entryKey===b.dataset.entry);if(!i)return;if(b.dataset.action==='details'){editCard(i);return}if(b.dataset.action==='plus')i.quantity++;if(b.dataset.action==='minus'){i.quantity--;if(i.quantity<1)collection=collection.filter(x=>x.entryKey!==i.entryKey)}if(b.dataset.action==='remove')collection=collection.filter(x=>x.entryKey!==i.entryKey);if(saveCollection()){renderStats();renderCollection()}});
-function renderBinders(){const el=document.getElementById('binder-list');if(!binders.length){el.innerHTML='<div class="empty"><div class="empty-icon">📚</div><h3>Nessun raccoglitore</h3><p>Crea il primo raccoglitore per organizzare le carte.</p></div>';return}el.innerHTML=binders.map(b=>{const count=collection.filter(c=>c.binderId===b.id).reduce((n,c)=>n+c.quantity,0);return '<div class="feature-item"><strong>📚 '+escapeHTML(b.name)+'</strong><p>'+count+' copie assegnate</p><div class="inline-actions"><button data-binder-open="'+escapeHTML(b.id)+'">Mostra carte</button><button data-binder-delete="'+escapeHTML(b.id)+'">Elimina raccoglitore</button></div><div id="binder-cards-'+escapeHTML(b.id)+'"></div></div>'}).join('')}function renderWishlist(){const el=document.getElementById('wishlist-list');if(!wishlist.length){el.innerHTML='<div class="empty"><div class="empty-icon">☆</div><h3>Lista ancora vuota</h3><p>Durante la ricerca salva qui le carte che vorresti trovare.</p></div>';return}el.innerHTML=wishlist.map(w=>'<article class="card">'+imageMarkup(w.image,w.name)+'<div class="card-name">'+escapeHTML(w.name)+'</div><div class="card-meta">'+escapeHTML(languageName(w.language))+'</div><div class="inline-actions"><button data-wish-remove="'+escapeHTML(w.id)+'">Rimuovi</button></div></article>').join('')}function createBinder(){const input=document.getElementById('binder-name'),name=input.value.trim();if(!name){input.focus();return}if(binders.some(b=>b.name.toLowerCase()===name.toLowerCase())){alert('Esiste già un raccoglitore con questo nome.');return}binders.push({id:'binder-'+Date.now(),name});if(writeStore(BINDER_KEY,binders)){input.value='';renderBinders()}}document.getElementById('create-binder').addEventListener('click',createBinder);document.getElementById('binder-list').addEventListener('click',e=>{const del=e.target.closest('[data-binder-delete]'),show=e.target.closest('[data-binder-open]');if(del){const id=del.dataset.binderDelete;if(!confirm('Eliminare il raccoglitore? Le carte resteranno nella collezione.'))return;binders=binders.filter(b=>b.id!==id);collection.forEach(c=>{if(c.binderId===id)delete c.binderId});writeStore(BINDER_KEY,binders);saveCollection();renderBinders();return}if(show){const id=show.dataset.binderOpen,box=document.getElementById('binder-cards-'+id),items=collection.filter(c=>c.binderId===id);box.innerHTML=items.length?items.map(c=>'<p class="subtle">'+escapeHTML(c.name)+' × '+c.quantity+'</p>').join(''):'<p class="subtle">Nessuna carta assegnata. Apri i dettagli di una carta nella collezione per assegnarla.</p>'}});document.getElementById('wishlist-list').addEventListener('click',e=>{const b=e.target.closest('[data-wish-remove]');if(!b)return;wishlist=wishlist.filter(w=>w.id!==b.dataset.wishRemove);writeStore(WISHLIST_KEY,wishlist);renderWishlist()});document.getElementById('search-results').addEventListener('click',e=>{const w=e.target.closest('[data-wish]');if(w){const id=w.dataset.wish;const article=w.closest('.card'),language=article?.querySelector('[data-card-language]')?.value||'it',cardId=String(id),wishId=language+'::'+cardId;if(!wishlist.some(x=>x.id===wishId)){wishlist.push({id:wishId,cardId,language,name:w.dataset.wishName,image:w.dataset.wishImage});writeStore(WISHLIST_KEY,wishlist);renderWishlist();w.textContent='✓ Salvata'}else w.textContent='✓ Già nei desideri';return}const info=e.target.closest('[data-info]');if(info){const id=info.dataset.info;const article=info.closest('.card');const lang=article.querySelector('[data-card-language]').value;openCardInfo(lang,id,info.dataset.infoName);return}});
-async function openCardInfo(lang,id,name){openModal('Dettagli carta','<p class="subtle">Caricamento dei dati ufficiali del catalogo…</p>');try{const d=await fetchCardDetail(lang,id);const setName=d.set?.name||'Set non specificato';const illustrator=d.illustrator||'Non indicato nel catalogo';const html='<div class="subtle">'+escapeHTML(languageName(lang))+'</div><h3>'+escapeHTML(d.name||name)+'</h3><p class="subtle">Set: '+escapeHTML(setName)+'<br>Numero: '+escapeHTML(d.localId||'Non indicato')+'<br>Illustratore: '+escapeHTML(illustrator)+'<br>Rarità: '+escapeHTML(d.rarity||'Non indicata')+'</p><p class="subtle">Le informazioni dipendono dai dati presenti nel catalogo TCGdex.</p>';document.getElementById('modal-content').innerHTML=html}catch(e){document.getElementById('modal-content').innerHTML='<p class="subtle">Dettagli non disponibili in questo momento. Riprova con una connessione attiva.</p>'}}function editCard(card){const binderOptions='<option value="">Nessun raccoglitore</option>'+binders.map(b=>'<option value="'+escapeHTML(b.id)+'" '+(card.binderId===b.id?'selected':'')+'>'+escapeHTML(b.name)+'</option>').join('');openModal('Dettagli e modifica', '<p><strong>'+escapeHTML(card.name)+'</strong></p><label class="field-label">Condizione</label><select class="control" id="edit-condition"><option value="Non specificata">Non specificata</option>'+['Mint','Near Mint','Excellent','Good','Played','Poor'].map(v=>'<option '+(card.condition===v?'selected':'')+'>'+v+'</option>').join('')+'</select><label class="field-label">Raccoglitore</label><select class="control" id="edit-binder">'+binderOptions+'</select><label class="field-label">Note personali</label><textarea class="search" id="edit-notes" rows="3" maxlength="500" placeholder="Aggiungi una nota…">'+escapeHTML(card.notes||'')+'</textarea><label class="field-label">Carta graduata / certificata</label><select class="control" id="edit-graded"><option value="no">No</option><option value="yes" '+(card.graded?'selected':'')+'>Sì</option></select><div id="grade-fields" '+(card.graded?'':'hidden')+'><label class="field-label">Azienda di grading</label><input class="search" id="edit-company" maxlength="30" value="'+escapeHTML(card.gradingCompany||'')+'" placeholder="Es. PSA, CGC, Beckett"><label class="field-label">Voto</label><input class="search" id="edit-grade" maxlength="12" value="'+escapeHTML(card.grade||'')+'" placeholder="Es. 10"></div><button class="primary" id="save-card-meta">Salva modifiche</button>');const graded=document.getElementById('edit-graded');graded.addEventListener('change',()=>document.getElementById('grade-fields').hidden=graded.value!=='yes');document.getElementById('save-card-meta').onclick=()=>{card.condition=document.getElementById('edit-condition').value;card.binderId=document.getElementById('edit-binder').value||'';card.notes=document.getElementById('edit-notes').value.trim();card.graded=graded.value==='yes';card.gradingCompany=card.graded?document.getElementById('edit-company').value.trim():'';card.grade=card.graded?document.getElementById('edit-grade').value.trim():'';if(saveCollection()){closeModal();renderCollection();renderBinders()}}}
+function renderBinders(){const el=document.getElementById('binder-list');if(!binders.length){el.innerHTML='<div class="empty"><div class="empty-icon">📚</div><h3>Nessun raccoglitore</h3><p>Crea il primo raccoglitore per organizzare le carte.</p></div>';return}el.innerHTML=binders.map(b=>{const count=collection.filter(c=>c.binderId===b.id).reduce((n,c)=>n+c.quantity,0);return '<div class="feature-item"><strong>📚 '+escapeHTML(b.name)+'</strong><p>'+count+' copie assegnate</p><div class="inline-actions"><button data-binder-open="'+escapeHTML(b.id)+'">Mostra carte</button><button data-binder-delete="'+escapeHTML(b.id)+'">Elimina raccoglitore</button></div><div id="binder-cards-'+escapeHTML(b.id)+'"></div></div>'}).join('')}function renderWishlist(){const el=document.getElementById('wishlist-list');if(!wishlist.length){el.innerHTML='<div class="empty"><div class="empty-icon">☆</div><h3>Lista ancora vuota</h3><p>Durante la ricerca salva qui le carte che vorresti trovare.</p></div>';return}el.innerHTML=wishlist.map(w=>'<article class="card">'+imageMarkup(w.image,w.name)+'<div class="card-name">'+escapeHTML(w.name)+'</div><div class="card-meta">'+escapeHTML(languageName(w.language))+'</div><div class="inline-actions"><button data-wish-remove="'+escapeHTML(w.id)+'">Rimuovi</button></div></article>').join('')}function createBinder(){const input=document.getElementById('binder-name'),name=input.value.trim();if(!name){input.focus();return}if(binders.some(b=>b.name.toLowerCase()===name.toLowerCase())){alert('Esiste già un raccoglitore con questo nome.');return}binders.push({id:'binder-'+Date.now(),name});if(writeStore(BINDER_KEY,binders)){input.value='';renderBinders()}}document.getElementById('create-binder').addEventListener('click',createBinder);document.getElementById('binder-list').addEventListener('click',e=>{const del=e.target.closest('[data-binder-delete]'),show=e.target.closest('[data-binder-open]');if(del){const id=del.dataset.binderDelete;if(!confirm('Eliminare il raccoglitore? Le carte resteranno nella collezione.'))return;binders=binders.filter(b=>b.id!==id);collection.forEach(c=>{if(c.binderId===id)delete c.binderId});writeStore(BINDER_KEY,binders);saveCollection();renderBinders();return}if(show){const id=show.dataset.binderOpen,box=document.getElementById('binder-cards-'+id),items=collection.filter(c=>c.binderId===id);box.innerHTML=items.length?items.map(c=>'<p class="subtle">'+escapeHTML(c.name)+' × '+c.quantity+'</p>').join(''):'<p class="subtle">Nessuna carta assegnata. Apri i dettagli di una carta nella collezione per assegnarla.</p>'}});document.getElementById('wishlist-list').addEventListener('click',e=>{const b=e.target.closest('[data-wish-remove]');if(!b)return;wishlist=wishlist.filter(w=>w.id!==b.dataset.wishRemove);writeStore(WISHLIST_KEY,wishlist);renderWishlist();renderStats()});document.getElementById('search-results').addEventListener('click',e=>{const w=e.target.closest('[data-wish]');if(w){const id=w.dataset.wish;const article=w.closest('.card'),language='it',cardId=String(id),wishId=language+'::'+cardId;if(!wishlist.some(x=>x.id===wishId)){wishlist.push({id:wishId,cardId,language,name:w.dataset.wishName,image:w.dataset.wishImage});writeStore(WISHLIST_KEY,wishlist);renderWishlist();w.textContent='✓ Salvata'}else w.textContent='✓ Già nei desideri';return}const info=e.target.closest('[data-info]');if(info){const id=info.dataset.info;const article=info.closest('.card');const lang=article.querySelector('[data-card-language]').value;openCardInfo(lang,id,info.dataset.infoName);return}});
+async function openCardInfo(lang,id,name){openModal('Dettagli carta','<p class="subtle">Caricamento dei dati ufficiali del catalogo…</p>');try{const d=await fetchCardDetail(lang,id);const setName=d.set?.name||'Set non specificato';const illustrator=d.illustrator||'Non indicato nel catalogo';const html='<div class="subtle">'+escapeHTML(languageName(lang))+'</div><h3>'+escapeHTML(d.name||name)+'</h3><p class="subtle">Set: '+escapeHTML(setName)+'<br>Numero: '+escapeHTML(d.localId||'Non indicato')+'<br>Illustratore: '+escapeHTML(illustrator)+'<br>Rarità: '+escapeHTML(d.rarity||'Non indicata')+'</p><p class="subtle">Le informazioni dipendono dai dati presenti nel catalogo TCGdex.</p>';document.getElementById('modal-content').innerHTML=html}catch(e){document.getElementById('modal-content').innerHTML='<p class="subtle">Dettagli non disponibili in questo momento. Riprova con una connessione attiva.</p>'}}function editCard(card){const binderOptions='<option value="">Nessun raccoglitore</option>'+binders.map(b=>'<option value="'+escapeHTML(b.id)+'" '+(card.binderId===b.id?'selected':'')+'>'+escapeHTML(b.name)+'</option>').join('');openModal('Dettagli e modifica', '<p><strong>'+escapeHTML(card.name)+'</strong></p><label class="field-label">Condizione</label><select class="control" id="edit-condition"><option value="Non specificata">Non specificata</option>'+[['Mint','Mint (perfetta)'],['Near Mint','Near Mint (quasi perfetta)'],['Excellent','Excellent (ottima)'],['Good','Good (buona)'],['Played','Played (giocata)'],['Poor','Poor (rovinata)']].map(([v,l])=>'<option value="'+v+'" '+(card.condition===v?'selected':'')+'>'+l+'</option>').join('')+'</select><label class="field-label">Raccoglitore</label><select class="control" id="edit-binder">'+binderOptions+'</select><label class="field-label">Note personali</label><textarea class="search" id="edit-notes" rows="3" maxlength="500" placeholder="Aggiungi una nota…">'+escapeHTML(card.notes||'')+'</textarea><label class="field-label">Carta graduata / certificata</label><select class="control" id="edit-graded"><option value="no">No</option><option value="yes" '+(card.graded?'selected':'')+'>Sì</option></select><div id="grade-fields" '+(card.graded?'':'hidden')+'><label class="field-label">Azienda di grading</label><input class="search" id="edit-company" maxlength="30" value="'+escapeHTML(card.gradingCompany||'')+'" placeholder="Es. PSA, CGC, Beckett"><label class="field-label">Voto</label><input class="search" id="edit-grade" maxlength="12" value="'+escapeHTML(card.grade||'')+'" placeholder="Es. 10"></div><button class="primary" id="save-card-meta">Salva modifiche</button>');const graded=document.getElementById('edit-graded');graded.addEventListener('change',()=>document.getElementById('grade-fields').hidden=graded.value!=='yes');document.getElementById('save-card-meta').onclick=()=>{card.condition=document.getElementById('edit-condition').value;card.binderId=document.getElementById('edit-binder').value||'';card.notes=document.getElementById('edit-notes').value.trim();card.graded=graded.value==='yes';card.gradingCompany=card.graded?document.getElementById('edit-company').value.trim():'';card.grade=card.graded?document.getElementById('edit-grade').value.trim():'';if(saveCollection()){closeModal();renderCollection();renderBinders()}}}
 function getSimpleVariants(v){if(!v||typeof v!=='object'||Array.isArray(v))return[];const out=[];for(const type of['normal','holo','reverse','metal','lenticular'])if(v[type]===true)out.push({key:type,label:variantTypeLabel(type),type,source:'simple'});return out}function variantTypeLabel(t){return({normal:'Normale',holo:'Olografica (Holo)',reverse:'Reverse Holo',metal:'Metal',lenticular:'Lenticolare'})[t]||t}
 function normalizeDetailedVariant(v,index){if(!v||typeof v!=='object')return null;const type=String(v.type||v.variant||'').toLowerCase(),subtype=String(v.subtype||'').trim(),size=String(v.size||'').trim(),foil=String(v.foil||'').trim();const rawStamps=v.stamps??v.stamp;const stamps=Array.isArray(rawStamps)?rawStamps.map(s=>typeof s==='string'?s:String(s?.name||s?.type||'')).filter(Boolean):rawStamps?[String(rawStamps)]:[];const bits=[variantTypeLabel(type||'Variante'),subtype,size,foil,stamps.join(', ')].filter(Boolean),id=String(v.variantId||v.id||'').trim(),stable=id||[type,subtype,size,foil,stamps.slice().sort().join('+')].join('|')||('detailed-'+index);return{key:'detail:'+stable,label:bits.join(' · '),type,subtype,size,foil,stamps,source:'detailed'}}
 function extractVariants(d){const a=Array.isArray(d?.variants_detailed)?d.variants_detailed:Array.isArray(d?.variants)?d.variants:null;if(a){const p=a.map(normalizeDetailedVariant).filter(Boolean);if(p.length)return dedupeVariants(p)}const s=getSimpleVariants(d?.variants);return s.length?s:[{key:'unspecified',label:'Variante non specificata',type:'',source:'unknown'}]}function dedupeVariants(a){const seen=new Set();return a.filter(v=>{if(seen.has(v.key))return false;seen.add(v.key);return true})}
@@ -120,7 +126,7 @@ const languages=[['it','Italiano'],['en','Inglese'],['ja','Giapponese'],['zh-tw'
 const options=languages.map(([code,name])=>'<option value="'+code+'">'+name+'</option>').join('');
 return '<article class="card" data-card-id="'+escapeHTML(id)+'" data-set-id="'+escapeHTML(c.set?.id||'')+'" data-card-name="'+escapeHTML(c.name||'')+'" data-card-number="'+escapeHTML(c.localId||'')+'" data-card-illustrator="'+escapeHTML(c.illustrator||'')+'">'+imageMarkup(cardImage(c),c.name)+'<div class="card-name">'+escapeHTML(c.name)+'</div><div class="card-meta">'+escapeHTML(cardMeta(c)||'Dettagli non disponibili')+'<br>Ricerca italiana</div><div class="inline-actions"><button type="button" data-wish="'+escapeHTML(id)+'" data-wish-name="'+escapeHTML(c.name)+'" data-wish-image="'+escapeHTML(cardImage(c))+'">☆ Desideri</button><button type="button" data-info="'+escapeHTML(id)+'" data-info-name="'+escapeHTML(c.name)+'">Dettagli</button></div><label class="field-label">Lingua della carta posseduta</label><select class="language-choice" data-card-language>'+options+'</select><button type="button" data-variants="'+escapeHTML(id)+'">Carica varianti</button><div class="variant-panel" data-panel="'+escapeHTML(id)+'" hidden></div></article>';
 }
-async function fetchCardDetail(l,id){const k=l+'::'+id;if(detailCache.has(k))return detailCache.get(k);const p=(async()=>{const r=await fetch(API+'/'+l+'/cards/'+encodeURIComponent(id));if(!r.ok)throw Error('Dettaglio carta non disponibile');return r.json()})();detailCache.set(k,p);try{return await p}catch(e){detailCache.delete(k);throw e}}
+async function fetchCardDetail(l,id){const k=l+'::'+id,hit=detailCache.get(k);if(hit&&Date.now()-hit.t<12*3600*1000)return hit.p;const p=(async()=>{const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),15000);try{const r=await fetch(API+'/'+l+'/cards/'+encodeURIComponent(id),{signal:ctrl.signal});if(!r.ok)throw Error('Dettaglio carta non disponibile');return await r.json()}finally{clearTimeout(to)}})();detailCache.set(k,{t:Date.now(),p});try{return await p}catch(e){detailCache.delete(k);throw e}}
 function renderVariantPanel(panel,card,l,variants){const id=String(card.id),meta=cardMeta(card),image=cardImage(card),opts=variants.map(v=>'<option value="'+escapeHTML(v.key)+'">'+escapeHTML(v.label)+(getOwned(l,id,v.key)?' · già in raccolta':'')+'</option>').join(''),warning=variants.some(v=>v.source==='unknown')?'Il catalogo non specifica la finitura per questa carta. Puoi inserirla come variante non specificata.':variants.some(v=>v.source==='simple')?'Il catalogo fornisce solo le finiture generali; eventuali timbri o combinazioni non sono verificabili.':'Le varianti mostrate derivano dai dettagli pubblicati da TCGdex.';panel.innerHTML='<label class="field-label">Variante disponibile</label><select class="control" data-variant-select>'+opts+'</select><div class="variant-note">'+escapeHTML(warning)+'</div><button data-confirm-add>＋ Aggiungi variante</button><div class="variant-note" data-variant-feedback aria-live="polite"></div>';const sel=panel.querySelector('[data-variant-select]'),add=panel.querySelector('[data-confirm-add]'),feedback=panel.querySelector('[data-variant-feedback]');function refresh(){const v=variants.find(x=>x.key===sel.value),owned=v&&getOwned(l,id,v.key),legacy=v&&findLegacy(l,id);add.disabled=!!owned||(!!legacy&&v.key==='unspecified');add.textContent=owned?'Già presente nella raccolta':legacy&&v.key==='unspecified'?'Già presente (versione precedente)':'＋ Aggiungi variante';feedback.textContent=legacy&&v.key!=='unspecified'?'Hai già una registrazione precedente di questa carta senza variante specificata. La nuova versione verrà mantenuta separata.':''}sel.onchange=refresh;refresh();add.onclick=()=>{const v=variants.find(x=>x.key===sel.value);if(!v||getOwned(l,id,v.key)){refresh();return}const entryKey=makeEntryKey(l,id,v.key);collection.push({id:entryKey,entryKey,cardId:id,language:l,variantKey:v.key,variantLabel:v.label,name:String(card.name||'Carta senza nome'),image,meta,quantity:1});if(saveCollection()){renderStats();refresh();feedback.textContent='Carta aggiunta correttamente alla raccolta.';feedback.style.color='var(--yellow)'}}}
 async function openVariants(button){
 const id=button.dataset.variants;
@@ -184,18 +190,19 @@ const response=await fetch(API+'/it/cards?name='+encodeURIComponent(term));
 if(!response.ok)throw new Error('Servizio non disponibile ('+response.status+')');
 const data=await response.json();if(sequence!==searchSequence)return;
 if(!Array.isArray(data)||data.length===0){status.textContent='Nessuna carta trovata. Prova con un altro nome.';return}
-status.textContent=data.length+' risultati trovati nel catalogo italiano. Scegli la lingua della carta per caricarne le varianti.';
-results.innerHTML=data.map(card=>renderSearchCard(card)).join('');applySearchFilters();
+status.textContent=data.length+(data.length===1?' risultato trovato':' risultati trovati')+' nel catalogo italiano.'+(data.length>60?' Mostro i primi 60: usa il numero carta per restringere.':' Scegli la lingua della carta per caricarne le varianti.');
+results.innerHTML=data.slice(0,60).map(card=>renderSearchCard(card)).join('');applySearchFilters();
 }catch(error){if(sequence!==searchSequence)return;status.classList.add('error');status.textContent='Non riesco a caricare il catalogo italiano. Controlla la connessione e riprova.';console.error(error)}
 }
 const input=document.getElementById('search-input');input.addEventListener('input',()=>{clearTimeout(searchTimer);const term=input.value.trim();if(term.length<2){searchSequence++;document.getElementById('search-status').textContent='Scrivi almeno 2 caratteri per iniziare la ricerca in italiano.';document.getElementById('search-results').innerHTML='';return}searchTimer=setTimeout(()=>searchCards(term),450)});document.getElementById('search-form').addEventListener('submit',e=>{e.preventDefault();clearTimeout(searchTimer);const term=input.value.trim();if(term.length>=2)searchCards(term)});
 
+window.addEventListener('pagehide',()=>{if(typeof syncCloud==='function'&&cloudReady&&cloudUser)syncCloud()});
 // ACCOUNT E SINCRONIZZAZIONE SUPABASE
 const SUPABASE_URL='https://aajejgsxngaeeejjloql.supabase.co';
 const SUPABASE_KEY='sb_publishable_sXmo5-SesG-YZr3uwIq1ww_feUlbIB4';
-const AUTH_REDIRECT='https://whz6zctb97-boop.github.io/daqu-dex/';
+const AUTH_REDIRECT='https://whz6zctb97-boop.github.io/daqui-dex/';
 const OWNER_KEY='daqu dex_cloud_owner_v1',LAST_USER_KEY='daqu dex_last_user_v1',LEGACY_BACKUP='daqu dex_legacy_backup_v1',BACKUP_PREFIX='daqu dex_user_backup_v1_';
-let sb=null,cloudUser=null,cloudReady=false,cloudApplying=false,cloudImportPending=false,syncTimer=null,handlingUser=null;
+let sb=null,cloudUser=null,cloudReady=false,cloudApplying=false,cloudImportPending=false,syncTimer=null,handlingUser=null,syncInFlight=false,syncQueued=false,sessionGeneration=0;
 
 function cloudStatus(message,error=false){
  const el=document.getElementById('auth-status');if(el){el.textContent=message;el.classList.toggle('error',error)}
@@ -206,7 +213,7 @@ function hasData(x){return !!(x&&((x.collection||[]).length||(x.binders||[]).len
 function saveBackup(key,x){try{localStorage.setItem(key,JSON.stringify(x));return true}catch(e){console.error('Backup non riuscito',e);return false}}
 function loadBackup(key){try{return JSON.parse(localStorage.getItem(key)||'null')}catch(e){return null}}
 function backupKey(uid){return BACKUP_PREFIX+uid}
-function clearLocalData(){collection=[];binders=[];wishlist=[];localStorage.setItem(STORAGE_KEY,'[]');localStorage.setItem(BINDER_KEY,'[]');localStorage.setItem(WISHLIST_KEY,'[]');renderStats();renderCollection();renderBinders();renderWishlist()}
+function clearLocalData(){collection=[];binders=[];wishlist=[];try{localStorage.removeItem('daqu dex_value_history_v1')}catch(e){}localStorage.setItem(STORAGE_KEY,'[]');localStorage.setItem(BINDER_KEY,'[]');localStorage.setItem(WISHLIST_KEY,'[]');renderStats();renderCollection();renderBinders();renderWishlist()}
 function restoreLocal(x){collection=Array.isArray(x.collection)?x.collection:[];binders=Array.isArray(x.binders)?x.binders:[];wishlist=Array.isArray(x.wishlist)?x.wishlist:[];saveCollection();writeStore(BINDER_KEY,binders);writeStore(WISHLIST_KEY,wishlist);renderStats();renderCollection();renderBinders();renderWishlist()}
 function scheduleCloudSync(){if(!cloudReady||!cloudUser||cloudApplying)return;clearTimeout(syncTimer);syncTimer=setTimeout(syncCloud,1300)}
 function authControls(on){['auth-signup','auth-login','auth-reset'].forEach(id=>document.getElementById(id).hidden=on);document.getElementById('auth-update-password').hidden=true;document.getElementById('auth-logout').hidden=!on;document.getElementById('auth-email').disabled=on;document.getElementById('auth-password').disabled=on}
@@ -217,8 +224,11 @@ async function ensureCard(item){
  if(!ins.error)return ins.data.id;
  q=await sb.from('cards').select('id').eq('source',source).eq('external_id',ext).maybeSingle();if(!q.error&&q.data)return q.data.id;throw ins.error;
 }
+async function readAllRows(table,uid,cols='*'){const out=[];for(let from=0;;from+=1000){const r=await sb.from(table).select(cols).eq('user_id',uid).range(from,from+999);if(r.error)throw r.error;out.push(...(r.data||[]));if(!r.data||r.data.length<1000)break}return out}
 async function syncCloud(){
  if(!cloudReady||!cloudUser||cloudApplying)return;
+ if(syncInFlight){syncQueued=true;return}
+ syncInFlight=true;
  const uid=cloudUser.id,local=snapshotLocal();cloudStatus('Sincronizzazione della raccolta in corso…');
  try{
   const br=binders.map(b=>({user_id:uid,name:String(b.name||'Raccoglitore').slice(0,40),external_id:String(b.id)}));
@@ -228,31 +238,33 @@ async function syncCloud(){
   const rows=[];
   for(const x of local.collection){
    const card=await ensureCard(x),binder=binders.find(b=>b.id===x.binderId);
-   rows.push({user_id:uid,card_id:card,quantity:Math.max(1,Math.floor(Number(x.quantity)||1)),condition:x.condition||'Non specificata',purchase_price_eur:null,notes:x.notes||null,entry_key:x.entryKey||makeEntryKey(x.language||'it',x.cardId||x.id,x.variantKey||'legacy'),language:x.language||'it',external_card_id:String(x.cardId||x.id||''),variant_key:x.variantKey||'legacy',variant_label:x.variantLabel||'Variante non specificata',card_name:x.name||'Carta',image_url:x.image||null,card_meta:x.meta||null,binder_id:binder?(bm.get(String(binder.id))||bm.get(String(binder.name))||null):null,is_graded:!!x.graded,grading_company:x.gradingCompany||null,grade:x.grade||null});
+   rows.push({user_id:uid,card_id:card,quantity:Math.max(1,Math.floor(Number(x.quantity)||1)),condition:x.condition||'Non specificata',notes:x.notes||null,entry_key:x.entryKey||makeEntryKey(x.language||'it',x.cardId||x.id,x.variantKey||'legacy'),language:x.language||'it',external_card_id:String(x.cardId||x.id||''),variant_key:x.variantKey||'legacy',variant_label:x.variantLabel||'Variante non specificata',card_name:x.name||'Carta',image_url:x.image||null,card_meta:x.meta||null,binder_id:binder?(bm.get(String(binder.id))||bm.get(String(binder.name))||null):null,is_graded:!!x.graded,grading_company:x.gradingCompany||null,grade:x.grade||null});
   }
   if(rows.length){const r=await sb.from('collection_cards').upsert(rows,{onConflict:'user_id,entry_key'});if(r.error)throw r.error}
-  const wishes=local.wishlist.map(w=>({user_id:uid,language:w.language||'it',external_card_id:String(w.cardId||w.id||'').replace(/^[^:]+::/,''),card_name:w.name||'Carta',image_url:w.image||null,set_name:null,card_number:null}));
+  const wishes=local.wishlist.map(w=>({user_id:uid,language:w.language||'it',external_card_id:String(w.cardId||w.id||'').replace(/^[^:]+::/,''),card_name:w.name||'Carta',image_url:w.image||null}));
   if(wishes.length){const r=await sb.from('collection_wishlist').upsert(wishes,{onConflict:'user_id,language,external_card_id'});if(r.error)throw r.error}
   // Le eliminazioni remote avvengono solo dopo che tutti gli inserimenti/aggiornamenti sono riusciti.
-  const remoteCards=await sb.from('collection_cards').select('id,entry_key').eq('user_id',uid);if(remoteCards.error)throw remoteCards.error;
+  const remoteCards={data:await readAllRows('collection_cards',uid,'id,entry_key')};
   const activeEntries=new Set(rows.map(x=>x.entry_key));
   for(const remote of (remoteCards.data||[])){if(!activeEntries.has(remote.entry_key)){const d=await sb.from('collection_cards').delete().eq('id',remote.id).eq('user_id',uid);if(d.error)throw d.error}}
-  const remoteWishes=await sb.from('collection_wishlist').select('id,language,external_card_id').eq('user_id',uid);if(remoteWishes.error)throw remoteWishes.error;
+  const remoteWishes={data:await readAllRows('collection_wishlist',uid,'id,language,external_card_id')};
   const activeWishes=new Set(wishes.map(x=>x.language+'::'+x.external_card_id));
   for(const remote of (remoteWishes.data||[])){if(!activeWishes.has((remote.language||'it')+'::'+remote.external_card_id)){const d=await sb.from('collection_wishlist').delete().eq('id',remote.id).eq('user_id',uid);if(d.error)throw d.error}}
-  const remoteBinderRows=await sb.from('collection_binders').select('id,external_id').eq('user_id',uid);if(remoteBinderRows.error)throw remoteBinderRows.error;
+  const remoteBinderRows={data:await readAllRows('collection_binders',uid,'id,external_id')};
   const activeBinders=new Set(binders.map(x=>String(x.id)));
   for(const remote of (remoteBinderRows.data||[])){if(!activeBinders.has(String(remote.external_id||''))){const d=await sb.from('collection_binders').delete().eq('id',remote.id).eq('user_id',uid);if(d.error)throw d.error}}
   saveBackup(backupKey(uid),local);cloudStatus('Sincronizzazione completata. La raccolta è aggiornata nel tuo account.');
  }catch(e){console.error('Errore sync',e);cloudStatus('Sincronizzazione non completata: '+(e.message||'errore imprevisto')+'. I dati locali sono rimasti salvati.',true)}
+ finally{syncInFlight=false;if(syncQueued){syncQueued=false;scheduleCloudSync()}}
 }
 async function readCloud(uid){
- const [b,c,w]=await Promise.all([sb.from('collection_binders').select('*').eq('user_id',uid),sb.from('collection_cards').select('*').eq('user_id',uid),sb.from('collection_wishlist').select('*').eq('user_id',uid)]);
- if(b.error)throw b.error;if(c.error)throw c.error;if(w.error)throw w.error;return{binders:b.data||[],collection:c.data||[],wishlist:w.data||[]};
+ const [binders,collection,wishlist]=await Promise.all([readAllRows('collection_binders',uid),readAllRows('collection_cards',uid),readAllRows('collection_wishlist',uid)]);
+ return{binders,collection,wishlist};
 }
 function useCloudData(data){
  const map=new Map();binders=(data.binders||[]).map(b=>{const id=String(b.external_id||b.id);map.set(b.id,id);return{id,name:b.name}});
- collection=(data.collection||[]).map(r=>{const lang=r.language||'it',card=String(r.external_card_id||r.card_id||''),vk=r.variant_key||'legacy',key=r.entry_key||makeEntryKey(lang,card,vk);return{id:key,entryKey:key,cardId:card,language:lang,variantKey:vk,variantLabel:r.variant_label||'Variante non specificata',name:r.card_name||'Carta',image:r.image_url||'',meta:r.card_meta||'',quantity:Math.max(1,Number(r.quantity)||1),condition:r.condition||'Non specificata',notes:r.notes||'',binderId:r.binder_id?(map.get(r.binder_id)||''):'',graded:!!r.is_graded,gradingCompany:r.grading_company||'',grade:r.grade||''}});
+ const localByKey=new Map((collection||[]).map(x=>[x.entryKey,x]));
+ collection=(data.collection||[]).map(r=>{const lang=r.language||'it',card=String(r.external_card_id||r.card_id||''),vk=r.variant_key||'legacy',key=r.entry_key||makeEntryKey(lang,card,vk),old=localByKey.get(key)||{};return{id:key,entryKey:key,cardId:card,language:lang,variantKey:vk,variantLabel:r.variant_label||'Variante non specificata',name:r.card_name||'Carta',image:r.image_url||'',meta:r.card_meta||'',quantity:Math.max(1,Number(r.quantity)||1),condition:r.condition||'Non specificata',notes:r.notes||'',binderId:r.binder_id?(map.get(r.binder_id)||''):'',graded:!!r.is_graded,gradingCompany:r.grading_company||'',grade:r.grade||'',tradeStatus:old.tradeStatus,priceEur:old.priceEur,priceUpdatedAt:old.priceUpdatedAt,setName:old.setName,setId:old.setId,localId:old.localId}});
  const localWish=new Map((wishlist||[]).map(w=>[w.id,w]));
  wishlist=(data.wishlist||[]).map(r=>{const lang=r.language||'it',card=String(r.external_card_id||''),id=lang+'::'+card,old=localWish.get(id)||{};return{id,cardId:card,language:lang,name:r.card_name||old.name||'Carta',image:r.image_url||old.image||'',priceEur:old.priceEur,priceUpdatedAt:old.priceUpdatedAt,firstPriceEur:old.firstPriceEur,referencePriceEur:old.referencePriceEur,lowestPriceEur:old.lowestPriceEur}});
  saveCollection();writeStore(BINDER_KEY,binders);writeStore(WISHLIST_KEY,wishlist);renderStats();renderCollection();renderBinders();renderWishlist();
@@ -260,13 +272,13 @@ function useCloudData(data){
 async function acceptSession(session){
  const user=session?.user||null;
  if(!user){cloudUser=null;cloudReady=false;cloudImportPending=false;authControls(false);cloudStatus('Non hai effettuato l’accesso. I dati presenti su questo dispositivo restano disponibili.');return}
- if(handlingUser===user.id)return;handlingUser=user.id;
+ if(handlingUser===user.id)return;handlingUser=user.id;const gen=++sessionGeneration;
  const oldOwner=localStorage.getItem(OWNER_KEY),before=snapshotLocal(),ownerChanged=!!(oldOwner&&oldOwner!==user.id);
  if(ownerChanged){saveBackup(backupKey(oldOwner),before);clearLocalData()}else if(oldOwner===user.id){saveBackup(backupKey(user.id),before)}
  cloudUser=user;cloudReady=false;cloudImportPending=false;authControls(true);cloudStatus('Accesso effettuato. Caricamento della raccolta dal cloud…');
  try{
-  const remote=await readCloud(user.id),remoteHas=hasData({collection:remote.collection,binders:remote.binders,wishlist:remote.wishlist});
-  if(remoteHas){if(!oldOwner&&hasData(before))saveBackup(LEGACY_BACKUP,before);cloudApplying=true;useCloudData(remote);cloudApplying=false;localStorage.setItem(OWNER_KEY,user.id);cloudReady=true;cloudStatus('Accesso effettuato. Raccolta caricata dal cloud e pronta per la sincronizzazione.');return}
+  const remote=await readCloud(user.id);if(gen!==sessionGeneration)return;const remoteHas=hasData({collection:remote.collection,binders:remote.binders,wishlist:remote.wishlist});
+  if(remoteHas){if(!oldOwner&&hasData(before))saveBackup(LEGACY_BACKUP,before);cloudApplying=true;try{useCloudData(remote)}finally{cloudApplying=false}localStorage.setItem(OWNER_KEY,user.id);cloudReady=true;cloudStatus('Accesso effettuato. Raccolta caricata dal cloud e pronta per la sincronizzazione.');return}
   const lastUser=localStorage.getItem(LAST_USER_KEY),legacyAllowed=!lastUser||lastUser===user.id;const candidate=ownerChanged?(loadBackup(backupKey(user.id))||null):(hasData(before)?before:(loadBackup(backupKey(user.id))||(legacyAllowed?loadBackup(LEGACY_BACKUP):null)));
   if(hasData(candidate)){cloudImportPending=true;document.getElementById('auth-import').hidden=false;cloudStatus('Il cloud è vuoto. Ho trovato una raccolta locale: scegli se importarla nel tuo account.');return}
   localStorage.setItem(OWNER_KEY,user.id);cloudReady=true;cloudStatus('Account pronto. Il cloud è vuoto: puoi iniziare ad aggiungere carte.');
@@ -283,30 +295,30 @@ async function importLocal(){
 async function initAuth(){
  if(!window.supabase?.createClient){authControls(false);cloudStatus('Libreria di accesso non caricata. Controlla la connessione e ricarica.',true);return}
  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
- sb.auth.onAuthStateChange((event,session)=>{Promise.resolve().then(async()=>{await acceptSession(session);if(event==='PASSWORD_RECOVERY'){document.getElementById('auth-update-password').hidden=false;document.getElementById('auth-password').disabled=false;document.getElementById('auth-password').value='';document.getElementById('auth-password').placeholder='Inserisci la nuova password';cloudStatus('Inserisci una nuova password di almeno 8 caratteri e conferma.')}}).catch(e=>{console.error(e);cloudStatus('Errore durante il caricamento dell’account.',true)})});
+ sb.auth.onAuthStateChange((event,session)=>{if(event==='TOKEN_REFRESHED'||event==='USER_UPDATED')return;Promise.resolve().then(async()=>{await acceptSession(session);if(event==='PASSWORD_RECOVERY'){document.getElementById('auth-update-password').hidden=false;document.getElementById('auth-password').disabled=false;document.getElementById('auth-password').value='';document.getElementById('auth-password').placeholder='Inserisci la nuova password';cloudStatus('Inserisci una nuova password di almeno 8 caratteri e conferma.')}}).catch(e=>{console.error(e);cloudStatus('Errore durante il caricamento dell’account.',true)})});
  const {data,error}=await sb.auth.getSession();if(error)throw error;await acceptSession(data.session);
 }
-document.getElementById('auth-signup').addEventListener('click',async()=>{
+document.getElementById('auth-signup').addEventListener('click',async()=>{if(!sb){cloudStatus('Servizio account non caricato: controlla la connessione e ricarica la pagina.',true);return}
  const email=document.getElementById('auth-email').value.trim(),password=document.getElementById('auth-password').value;
  if(!email){cloudStatus('Inserisci il tuo indirizzo email.',true);return}if(password.length<8){cloudStatus('La password deve contenere almeno 8 caratteri.',true);return}
  cloudStatus('Creazione dell’account in corso…');const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:AUTH_REDIRECT}});
  if(error){cloudStatus('Registrazione non riuscita: '+error.message,true);return}
  if(data.session)await acceptSession(data.session);else cloudStatus('Controlla la tua casella email! Ti abbiamo inviato un’email con il link per verificare il tuo account. Se non trovi il messaggio, controlla anche la cartella Spam o Posta indesiderata: a volte le email di verifica finiscono lì. Dopo aver verificato il tuo indirizzo email, potrai accedere a DaQuiDex.');
 });
-document.getElementById('auth-login').addEventListener('click',async()=>{
+document.getElementById('auth-login').addEventListener('click',async()=>{if(!sb){cloudStatus('Servizio account non caricato: controlla la connessione e ricarica la pagina.',true);return}
  const email=document.getElementById('auth-email').value.trim(),password=document.getElementById('auth-password').value;if(!email||!password){cloudStatus('Inserisci email e password.',true);return}
  cloudStatus('Accesso in corso…');const {data,error}=await sb.auth.signInWithPassword({email,password});if(error){cloudStatus('Accesso non riuscito: '+error.message,true);return}await acceptSession(data.session);
 });
-document.getElementById('auth-reset').addEventListener('click',async()=>{
+document.getElementById('auth-reset').addEventListener('click',async()=>{if(!sb){cloudStatus('Servizio account non caricato: controlla la connessione e ricarica la pagina.',true);return}
  const email=document.getElementById('auth-email').value.trim();if(!email){cloudStatus('Inserisci prima il tuo indirizzo email.',true);return}
  cloudStatus('Invio del link di recupero…');const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:AUTH_REDIRECT});if(error)cloudStatus('Invio non riuscito: '+error.message,true);else cloudStatus('Se l’indirizzo è registrato, riceverai un’email per reimpostare la password. Controlla anche Spam o Posta indesiderata.');
 });
-document.getElementById('auth-logout').addEventListener('click',async()=>{
- if(!cloudUser)return;saveBackup(backupKey(cloudUser.id),snapshotLocal());localStorage.setItem(LAST_USER_KEY,cloudUser.id);cloudReady=false;cloudImportPending=false;cloudUser=null;localStorage.removeItem(OWNER_KEY);clearLocalData();document.getElementById('auth-import').hidden=true;
+document.getElementById('auth-logout').addEventListener('click',async()=>{if(!sb){cloudStatus('Servizio account non caricato: controlla la connessione e ricarica la pagina.',true);return}
+ if(!cloudUser)return;clearTimeout(syncTimer);await syncCloud();saveBackup(backupKey(cloudUser.id),snapshotLocal());localStorage.setItem(LAST_USER_KEY,cloudUser.id);cloudReady=false;cloudImportPending=false;cloudUser=null;localStorage.removeItem(OWNER_KEY);clearLocalData();document.getElementById('auth-import').hidden=true;
  const {error}=await sb.auth.signOut();if(error)cloudStatus('Disconnessione non completata: '+error.message,true);else{document.getElementById('auth-email').value='';document.getElementById('auth-password').value='';cloudStatus('Disconnesso. La copia di sicurezza locale del tuo account è stata conservata.')}
 });
 document.getElementById('auth-import').addEventListener('click',importLocal);
-document.getElementById('auth-update-password').addEventListener('click',async()=>{
+document.getElementById('auth-update-password').addEventListener('click',async()=>{if(!sb){cloudStatus('Servizio account non caricato: controlla la connessione e ricarica la pagina.',true);return}
  const password=document.getElementById('auth-password').value;
  if(password.length<8){cloudStatus('La nuova password deve contenere almeno 8 caratteri.',true);return}
  const {error}=await sb.auth.updateUser({password});
@@ -317,9 +329,6 @@ document.getElementById('auth-update-password').addEventListener('click',async()
 // Mantiene intatta la raccolta locale esistente: stessa chiave e stessa struttura compatibile.
 saveCollection();renderStats();renderCollection();renderBinders();renderWishlist();
 initAuth().catch(e=>{console.error('Avvio autenticazione',e);cloudStatus('Avvio account non riuscito. I dati locali sono rimasti disponibili.',true)});
-})();
-</script>
-<script>
 // ===== DaQuiDex miglioramenti: prezzi, scan, set, statistiche, backup =====
 const fmtEur=v=>(v==null||isNaN(v))?'prezzo n/d':new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(v);
 function entrySetName(i){return i.setName||String(i.meta||'').split('·')[0].trim()||'Set non specificato'}
@@ -329,16 +338,25 @@ function priceHTML(i){return typeof i.priceEur==='number'
  ? '<div class="price">'+fmtEur(i.priceEur)+(i.quantity>1?' <small>× '+i.quantity+' = '+fmtEur(entryValue(i))+'</small>':'')+' <small>Cardmarket</small></div>'
  : '<div class="price nd">prezzo n/d</div>'}
 function pickPrice(detail,variantKey){
-  const fromCM=cm=>{if(!cm)return null;for(const k of['trend','avg','low','trend-holo','avg-holo','low-holo']){const v=Number(cm[k]);if(v>0)return v}return null};
+  const vk=String(variantKey||'').toLowerCase();
+  const holoFirst=vk.includes('holo')||vk.includes('reverse');
+  const fromCM=cm=>{if(!cm)return null;const order=holoFirst?['trend-holo','avg-holo','low-holo','trend','avg','low']:['trend','avg','low','trend-holo','avg-holo','low-holo'];for(const k of order){const v=Number(cm[k]);if(v>0&&isFinite(v))return v}return null};
   const vd=Array.isArray(detail.variants_detailed)?detail.variants_detailed:[];
   let match=null;
-  if(variantKey&&String(variantKey).startsWith('detail:')){const vid=String(variantKey).slice(7);match=vd.find(v=>String(v.variantId||v.id||'')===vid)}
-  if(!match&&variantKey)match=vd.find(v=>String(v.type||'').toLowerCase()===String(variantKey).toLowerCase());
+  if(vk.startsWith('detail:')){
+    const vid=String(variantKey).slice(7);
+    match=vd.find(v=>String(v.variantId||v.id||'')===vid)
+      ||vd.find(v=>{const n=normalizeDetailedVariant(v,0);return n&&n.key===String(variantKey)});
+  }
+  if(!match&&variantKey&&!vk.startsWith('detail:')){
+    const byType=vd.filter(v=>String(v.type||'').toLowerCase()===vk);
+    if(byType.length===1)match=byType[0];
+  }
   return fromCM(match?.pricing?.cardmarket) ?? fromCM(detail.pricing?.cardmarket);
 }
 let priceRefreshing=false;
 async function refreshPrices(force=false){
-  if(priceRefreshing||!collection.length)return;priceRefreshing=true;let changed=false;
+  if(priceRefreshing||!collection.length)return false;priceRefreshing=true;let changed=false;
   const stale=Date.now()-12*3600*1000;
   for(const i of collection){
     if(!force&&i.priceUpdatedAt&&Date.parse(i.priceUpdatedAt)>stale&&i.setName)continue;
@@ -352,7 +370,9 @@ async function refreshPrices(force=false){
     }catch(e){/* offline: riprova al prossimo giro */}
   }
   priceRefreshing=false;
-  if(changed){saveCollection();renderStats();if(document.getElementById('collection').classList.contains('active'))renderCollection()}
+  saveCollection();
+  if(changed){renderStats();if(document.getElementById('collection').classList.contains('active'))renderCollection();if(document.getElementById('duplicates')?.classList.contains('active')&&typeof renderDuplicates==='function')renderDuplicates()}
+  return true;
 }
 // --- completamento set ---
 const SET_CACHE_KEY='daqu dex_set_cache_v1',SET_CACHE_TTL=7*24*3600*1000;
@@ -374,21 +394,22 @@ function cachedSetData(lang,setId){
   if(setDataCache.has(key))return setDataCache.get(key);
   const store=loadSetCacheStore(),hit=store[key];
   if(hit&&Date.now()-hit.savedAt<SET_CACHE_TTL){setDataCache.set(key,hit.data);return hit.data}
+  if(hit&&hit.data)return hit.data; /* scaduta ma utile offline; ensureSetData la aggiorna */
   return undefined;
 }
 function ensureSetData(lang,setId){
   if(!setId)return;
   const key=lang+'::'+setId;
-  if(cachedSetData(lang,setId)!==undefined||setDataPending.has(key))return;
+  const _hit=loadSetCacheStore()[key];if(setDataPending.has(key))return;if(_hit&&Date.now()-_hit.savedAt<SET_CACHE_TTL&&setDataCache.has(key))return;
   setDataPending.add(key);
   fetch(API+'/'+lang+'/sets/'+encodeURIComponent(setId)).then(async r=>{
     if(!r.ok)throw Error('set non trovato');
     const d=await r.json();
-    const data={name:d.name||'',total:d.cardCount?.total||(d.cards||[]).length,official:d.cardCount?.official||null,
+    const data={name:d.name||'',total:(d.cards||[]).length||d.cardCount?.total||0,officialTotal:d.cardCount?.total||null,official:d.cardCount?.official||null,
       cards:(d.cards||[]).map(c=>({id:String(c.id),localId:String(c.localId||''),name:String(c.name||''),image:c.image||''}))};
     setDataCache.set(key,data);
     const store=loadSetCacheStore();store[key]={savedAt:Date.now(),data};saveSetCacheStore(store);
-  }).catch(()=>{setDataCache.set(key,null)}).finally(()=>{
+  }).catch(()=>{if(!setDataCache.has(key))setDataCache.set(key,null);setTimeout(()=>{if(setDataCache.get(key)===null)setDataCache.delete(key)},60000)}).finally(()=>{
     setDataPending.delete(key);
     renderStats();
     if(document.getElementById('collection').classList.contains('active'))renderCollection();
@@ -401,7 +422,7 @@ function completionOf(list){
   if(data===undefined){ensureSetData(info.lang,info.setId);return{...info,state:'loading'}}
   if(!data||!data.total)return{...info,state:'unavailable'};
   const ownedInSet=data.cards.filter(c=>info.ownedCard.has(c.id)||info.ownedLocal.has(normLocalId(c.localId))).length;
-  const unique=Math.min(ownedInSet||info.unique,data.total);
+  const unique=Math.min(ownedInSet,data.total);
   return{...info,state:'ok',data,unique,total:data.total,percent:Math.min(100,unique/data.total*100)};
 }
 function completionHTML(list){
@@ -409,7 +430,7 @@ function completionHTML(list){
   if(c.state==='noid')return '<div class="set-progress"><div class="set-progress-top"><span>Completamento set</span><span>totale non disponibile</span></div></div>';
   if(c.state==='loading')return '<div class="set-progress"><div class="set-progress-top"><span>Completamento set</span><span>carico il totale del set…</span></div></div>';
   if(c.state==='unavailable')return '<div class="set-progress"><div class="set-progress-top"><span>Completamento set</span><span>totale non disponibile</span></div></div>';
-  const pct=c.percent>=100?'100':c.percent.toFixed(c.percent<10?1:0).replace('.',',');
+  const pct=c.unique>=c.total?'100':Math.min(99.9,c.percent).toFixed(c.percent<10?1:0).replace('.',',');
   const missing=c.total-c.unique;
   return '<div class="set-progress"><div class="set-progress-top"><span><b>'+c.unique+'/'+c.total+'</b> carte uniche · catalogo '+escapeHTML(languageName(c.lang))+'</span><b>'+pct+'%</b></div>'
     +'<div class="progress-bar" role="progressbar" aria-valuenow="'+Math.round(c.percent)+'" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill'+(c.percent>=100?' complete':'')+'" style="width:'+c.percent+'%"></div></div>'
@@ -430,7 +451,8 @@ function homeCompletionHTML(){
 // --- carte mancanti ---
 let missingContext=null;
 function openMissing(lang,setId){
-  const list=collection.filter(i=>(i.language||'it')===lang&&i.setId===setId);
+  const setName=(collection.find(i=>i.setId===setId&&entrySetName(i))||{}).setName;
+  const list=collection.filter(i=>(i.language||'it')===lang&&(i.setId===setId||(!i.setId&&setName&&entrySetName(i)===setName)));
   const c=completionOf(list.length?list:[{language:lang,setId}]);
   if(c.state!=='ok'){openModal('Carte mancanti','<p class="subtle">Totale del set non disponibile al momento. Riprova con una connessione attiva.</p>');return}
   const missing=c.data.cards.filter(card=>!(c.ownedCard.has(card.id)||c.ownedLocal.has(normLocalId(card.localId))));
@@ -482,14 +504,14 @@ document.getElementById('modal-content').addEventListener('click',async e=>{
 const VALUE_HISTORY_KEY='daqu dex_value_history_v1';
 let valueRange=90;
 function todayKey(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function loadValueHistory(){try{const v=JSON.parse(localStorage.getItem(VALUE_HISTORY_KEY)||'[]');return Array.isArray(v)?v.filter(p=>p&&p.date&&typeof p.totalEur==='number').sort((a,b)=>a.date.localeCompare(b.date)):[]}catch(e){return[]}}
+function loadValueHistory(){try{const v=JSON.parse(localStorage.getItem(VALUE_HISTORY_KEY)||'[]');return Array.isArray(v)?v.filter(p=>p&&/^\d{4}-\d{2}-\d{2}$/.test(p.date)&&typeof p.totalEur==='number'&&isFinite(p.totalEur)).sort((a,b)=>a.date.localeCompare(b.date)):[]}catch(e){return[]}}
 function upsertSnapshot(history,point){
   const out=history.filter(p=>p.date!==point.date);out.push(point);
   return out.sort((a,b)=>a.date.localeCompare(b.date)).slice(-365);
 }
 function recordValueSnapshot(){
   const priced=collection.filter(i=>typeof i.priceEur==='number').length;
-  if(!priced)return false;
+  if(!priced||priced<collection.length*0.7)return false;
   const point={date:todayKey(),totalEur:Math.round(totalValue()*100)/100,cards:totalQuantity()};
   try{localStorage.setItem(VALUE_HISTORY_KEY,JSON.stringify(upsertSnapshot(loadValueHistory(),point)))}catch(e){return false}
   const box=document.getElementById('value-history');if(box)box.outerHTML=valueHistoryHTML();
@@ -504,7 +526,7 @@ function variationFrom(history,days){
   const base=past||history[0];
   if(base.date===latest.date)return null;
   const delta=latest.totalEur-base.totalEur;
-  return{base,latest,delta,percent:base.totalEur?delta/base.totalEur*100:0,exact:!!past};
+  const gapDays=past?Math.abs((new Date(past.date)-target)/86400000):999;return{base,latest,delta,percent:base.totalEur?delta/base.totalEur*100:0,exact:!!past&&gapDays<=2};
 }
 function fmtDelta(v){
   if(!v)return '<b>—</b>';
@@ -587,7 +609,8 @@ async function refreshWishlistPrices(force=false){
     }catch(e){/* offline: riprova al prossimo giro */}
   }
   wishPriceRefreshing=false;
-  if(changed){writeStore(WISHLIST_KEY,wishlist);renderWishlist();renderStats()}
+  writeStore(WISHLIST_KEY,wishlist);
+  if(changed){renderWishlist();renderStats()}
 }
 function scheduleWishlistPrices(){clearTimeout(_wishPriceTimer);_wishPriceTimer=setTimeout(()=>refreshWishlistPrices(),700)}
 const _renderWishlist=renderWishlist;
@@ -596,7 +619,7 @@ renderWishlist=function(){
   if(!wishlist.length){_renderWishlist();return}
   el.innerHTML=wishlist.map(w=>'<article class="card">'+imageMarkup(w.image,w.name)+'<div class="card-name">'+escapeHTML(w.name)+'</div>'
     +'<div class="card-meta">'+escapeHTML(languageName(w.language))+'</div>'
-    +(typeof w.priceEur==='number'?'<div class="price">'+fmtEur(w.priceEur)+' <small>Cardmarket</small></div>':'<div class="price nd">prezzo in aggiornamento…</div>')
+    +(typeof w.priceEur==='number'?'<div class="price">'+fmtEur(w.priceEur)+' <small>Cardmarket</small></div>':'<div class="price nd">'+(w.priceUpdatedAt?'prezzo n/d':'prezzo in aggiornamento…')+'</div>')
     +(wishAlert(w)?'<div class="wish-alert">📉 Scesa a <b>'+fmtEur(w.priceEur)+'</b> (prima '+fmtEur(w.referencePriceEur)+')<div class="inline-actions"><button type="button" data-wish-alert-seen="'+escapeHTML(w.id)+'">Segna come visto</button></div></div>':'')
     +'<div class="inline-actions"><button data-wish-remove="'+escapeHTML(w.id)+'">Rimuovi</button></div></article>').join('');
   scheduleWishlistPrices();
@@ -610,7 +633,7 @@ document.getElementById('home-stats')?.addEventListener('click',e=>{
   const seen=e.target.closest('[data-wish-alert-seen]');if(seen)markWishAlertSeen(seen.dataset.wishAlertSeen);
 });
 const _refreshPrices=refreshPrices;
-refreshPrices=async function(force=false){await _refreshPrices(force);recordValueSnapshot()};
+refreshPrices=async function(force=false){const done=await _refreshPrices(force);if(done)recordValueSnapshot()};
 // --- statistiche home ---
 const _renderStats=renderStats;
 let _priceTimer=null;
@@ -641,11 +664,11 @@ function cardHTML(i){
 }
 renderCollection=function(){
   const t=document.getElementById('collection-list');
-  document.getElementById('collection-count').textContent=totalQuantity()+' carte · '+fmtEur(totalValue());
+  document.getElementById('collection-count').textContent=totalQuantity()+(totalQuantity()===1?' carta':' carte')+' · '+(collection.some(i=>typeof i.priceEur==='number')?fmtEur(totalValue()):'— €');
   const filter=document.getElementById('set-filter'),sort=document.getElementById('sort-mode')?.value||'set';
   if(filter){const cur=filter.value;const names=[...new Set(collection.map(entrySetName))].sort((a,b)=>a.localeCompare(b,'it'));
     filter.innerHTML='<option value="">Tutti i set</option>'+names.map(n=>'<option'+(n===cur?' selected':'')+'>'+escapeHTML(n)+'</option>').join('')}
-  if(!collection.length){t.innerHTML='<div class="empty"><div class="empty-icon">🃏</div><h3>La tua avventura inizia qui</h3><p>Scansiona la prima carta o cercala per iniziare la raccolta.</p></div>';return}
+  if(!collection.length){t.innerHTML='<div class="empty"><div class="empty-icon">🃏</div><h3>La tua avventura inizia qui</h3><p>Scansiona la prima carta o cercala per iniziare la raccolta.</p><button class="primary" data-go-scan>📷 Scansiona una carta</button></div>';t.querySelector('[data-go-scan]').onclick=()=>showView('scan');return}
   let items=[...collection];
   if(filter?.value)items=items.filter(i=>entrySetName(i)===filter.value);
   const byName=(a,b)=>a.name.localeCompare(b.name,'it');
@@ -687,29 +710,45 @@ document.getElementById('export-json')?.addEventListener('click',()=>{
 });
 document.getElementById('import-json-btn')?.addEventListener('click',()=>document.getElementById('import-json').click());
 document.getElementById('import-json')?.addEventListener('change',async e=>{
-  const f=e.target.files[0];if(!f)return;
+  const f=e.target.files[0];e.target.value='';if(!f)return;
   try{const data=JSON.parse(await f.text());
-    if(!Array.isArray(data.collection))throw Error('formato non valido');
-    if(!confirm('Importare '+data.collection.length+' voci? La collezione attuale su questo dispositivo verrà sostituita.'))return;
-    collection=data.collection;binders=Array.isArray(data.binders)?data.binders:binders;wishlist=Array.isArray(data.wishlist)?data.wishlist:wishlist;
-    if(Array.isArray(data.valueHistory))try{localStorage.setItem(VALUE_HISTORY_KEY,JSON.stringify(data.valueHistory.slice(-365)))}catch(e){}
+    if(!Array.isArray(data.collection))throw Error('formato non valido: manca la collezione');
+    const normEntry=x=>{if(!x||typeof x!=='object')return null;const i={...x};
+      i.name=String(i.name||'Carta senza nome');i.image=String(i.image||'');i.meta=String(i.meta||'');
+      i.quantity=Math.max(1,Math.floor(Number(i.quantity)||1));
+      i.language=['it','en','ja','zh-tw','zh-cn'].includes(i.language)?i.language:'it';
+      i.cardId=String(i.cardId||i.id||'');if(!i.cardId)return null;
+      i.variantKey=String(i.variantKey||'legacy');i.variantLabel=String(i.variantLabel||'Variante non specificata');
+      i.entryKey=makeEntryKey(i.language,i.cardId,i.variantKey);i.id=i.entryKey;
+      if(typeof i.priceEur!=='number'||!isFinite(i.priceEur))delete i.priceEur;
+      if(!['sell','trade','keep'].includes(i.tradeStatus))delete i.tradeStatus;
+      return i};
+    const newCollection=data.collection.map(normEntry).filter(Boolean);
+    const seen=new Set();const dedup=newCollection.filter(i=>seen.has(i.entryKey)?false:(seen.add(i.entryKey),true));
+    if(!confirm('Importare '+dedup.length+' voci? La collezione attuale verrà sostituita'+(cloudReady?' e sincronizzata nel cloud':'' )+'. Prima salvo una copia di sicurezza su questo dispositivo.'))return;
+    try{localStorage.setItem('daqu dex_pre_import_backup_v1',JSON.stringify({collection,binders,wishlist,savedAt:new Date().toISOString()}))}catch(err){}
+    collection=dedup;
+    if(Array.isArray(data.binders))binders=data.binders.filter(b=>b&&b.id&&b.name).map(b=>({id:String(b.id),name:String(b.name).slice(0,40)}));
+    if(Array.isArray(data.wishlist))wishlist=data.wishlist.filter(w=>w&&(w.cardId||w.id)).map(w=>{const lang=['it','en','ja','zh-tw','zh-cn'].includes(w.language)?w.language:'it';const cardId=String(w.cardId||w.id).replace(/^[^:]+::/,'');return{...w,id:lang+'::'+cardId,cardId,language:lang,name:String(w.name||'Carta'),image:String(w.image||'')}});
+    if(Array.isArray(data.valueHistory)){const vh=data.valueHistory.filter(p=>p&&/^\d{4}-\d{2}-\d{2}$/.test(p.date)&&typeof p.totalEur==='number'&&isFinite(p.totalEur)).slice(-365);try{localStorage.setItem(VALUE_HISTORY_KEY,JSON.stringify(vh))}catch(err){}}
+    else try{localStorage.removeItem(VALUE_HISTORY_KEY)}catch(err){}
     saveCollection();writeStore(BINDER_KEY,binders);writeStore(WISHLIST_KEY,wishlist);
     renderStats();renderCollection();renderBinders();renderWishlist();refreshPrices();refreshWishlistPrices();
     alert('Collezione importata.');
   }catch(err){alert('Import non riuscito: '+err.message)}
-  e.target.value='';
 });
 // ===== SCAN =====
-let scanStream=null,tesseractPromise=null;
+let scanStream=null,tesseractPromise=null,scanSequence=0,previewURL=null,scanStarting=false;
 const scanStatus=m=>{document.getElementById('scan-status').textContent=m};
 function loadTesseract(){
   if(window.Tesseract)return Promise.resolve();
   if(!tesseractPromise)tesseractPromise=new Promise((res,rej)=>{
     const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
-    sc.onload=res;sc.onerror=()=>rej(Error('OCR non caricato (connessione?)'));document.head.appendChild(sc)});
+    sc.onload=res;sc.onerror=()=>{tesseractPromise=null;rej(Error('OCR non caricato (connessione?)'))};document.head.appendChild(sc)});
   return tesseractPromise;
 }
 document.getElementById('scan-start')?.addEventListener('click',async()=>{
+  if(scanStarting||scanStream)return;scanStarting=true;
   try{
     if(!navigator.mediaDevices?.getUserMedia)throw Object.assign(Error('live non supportata'),{name:'NotSupportedError'});
     scanStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
@@ -721,22 +760,29 @@ document.getElementById('scan-start')?.addEventListener('click',async()=>{
     scanStatus(e?.name==='NotAllowedError'||e?.name==='SecurityError'
       ?'Permesso fotocamera negato. Tocca “📷 Scatta foto alla carta” qui sopra: apre la fotocamera dell’iPhone. Se non si apre, vai in Impostazioni > Safari > Fotocamera e consenti l’accesso.'
       :'La fotocamera live non è disponibile qui. Tocca “📷 Scatta foto alla carta” qui sopra: apre la fotocamera dell’iPhone.');
-  }
+  }finally{scanStarting=false}
 });
 function stopCamera(){scanStream?.getTracks().forEach(t=>t.stop());scanStream=null;
   const v=document.getElementById('scan-video');if(v){v.hidden=true;v.srcObject=null}
   document.getElementById('scan-shoot').hidden=true;document.getElementById('scan-start').hidden=false}
 document.getElementById('scan-shoot')?.addEventListener('click',()=>{
-  const v=document.getElementById('scan-video'),c=document.createElement('canvas');
+  const v=document.getElementById('scan-video');
+  if(!v.videoWidth){scanStatus('Fotocamera non ancora pronta: aspetta un attimo e riprova, oppure usa “Scatta foto alla carta”.');return}
+  const c=document.createElement('canvas');
   c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
-  c.toBlob(b=>{showPreview(URL.createObjectURL(b));stopCamera();recognize(b)},'image/jpeg',0.92);
+  stopCamera();
+  c.toBlob(b=>{if(!b){scanStatus('Foto non riuscita: riprova con “Scatta foto alla carta”.');return}showPreview(URL.createObjectURL(b));recognize(b)},'image/jpeg',0.92);
 });
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCamera()});
 ['scan-camera','scan-file'].forEach(id=>document.getElementById(id)?.addEventListener('change',e=>{
-  const f=e.target.files[0];if(!f)return;stopCamera();showPreview(URL.createObjectURL(f));recognize(f);e.target.value='';
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  if(f.type&&!f.type.startsWith('image/')){scanStatus('Questo file non è una foto. Scegli un’immagine della carta.');return}
+  if(f.size>25*1024*1024){scanStatus('Foto troppo grande: riprova con una foto normale della carta.');return}
+  stopCamera();showPreview(URL.createObjectURL(f));recognize(f);
 }));
-function showPreview(url){const img=document.getElementById('scan-preview');img.src=url;img.hidden=false}
+function showPreview(url){if(previewURL&&previewURL.startsWith('blob:'))URL.revokeObjectURL(previewURL);previewURL=url;const img=document.getElementById('scan-preview');img.src=url;img.hidden=false}
 function parseOCR(text){
-  const numMatch=text.match(/\b([A-Z]{0,3}\d{1,3})\s*\/\s*([A-Z]{0,3}\d{1,3})\b/i)||text.match(/\b(TG|GG|SV|RC)\s?(\d{1,3})\b/i);
+  const numMatch=text.match(/\b([A-Z]{0,3}\d{1,3})\s*\/\s*([A-Z]{0,3}\d{1,3})\b/i)||text.match(/\b(TG|GG|SV|RC|SWSH|SM|XY|BW|DP|HGSS|SVP)\s?(\d{1,3})\b/i);
   let number='';
   if(numMatch)number=(numMatch[1]+(numMatch[2]&&numMatch[0].includes('/')?'/'+numMatch[2]:numMatch[2]||'')).toUpperCase().replace(/\s/g,'');
   const lines=text.split('\n').map(l=>l.replace(/[^A-Za-zÀ-ÿ' .-]/g,' ').replace(/\s+/g,' ').trim())
@@ -746,24 +792,37 @@ function parseOCR(text){
   name=name.split(' ').slice(0,3).join(' ');
   return{name,number};
 }
+async function downscaleImage(blob){
+  try{const bmp=await createImageBitmap(blob);const max=1600,scale=Math.min(1,max/Math.max(bmp.width,bmp.height));
+    if(scale>=1)return blob;
+    const c=document.createElement('canvas');c.width=Math.round(bmp.width*scale);c.height=Math.round(bmp.height*scale);
+    c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(b=>r(b||blob),'image/jpeg',0.9));
+  }catch(e){return blob}
+}
 async function recognize(blob){
+  const seq=++scanSequence;
   scanStatus('Leggo la carta… (la prima volta scarico il motore OCR, ci vuole qualche secondo)');
   try{
     await loadTesseract();
-    const {data}=await Tesseract.recognize(blob,'ita+eng');
+    const img=await downscaleImage(blob);
+    const {data}=await Tesseract.recognize(img,'ita+eng');
+    if(seq!==scanSequence)return;
     const {name,number}=parseOCR(data.text||'');
     document.getElementById('scan-name').value=name;
     document.getElementById('scan-number').value=number;
     if(!name&&!number){scanStatus('Non sono riuscito a leggere la carta. Riprova con più luce o inserisci nome e numero a mano qui sotto.');return}
     scanStatus('Ho letto: “'+(name||'?')+'”'+(number?' · n. '+number:'')+'. Cerco i candidati…');
-    await findCandidates(name,number);
+    await findCandidates(name,number,seq);
   }catch(e){scanStatus('Riconoscimento non riuscito: '+e.message+'. Inserisci nome e numero a mano qui sotto.')}
 }
 document.getElementById('scan-manual')?.addEventListener('click',()=>{
-  findCandidates(document.getElementById('scan-name').value.trim(),document.getElementById('scan-number').value.trim());
+  const n=document.getElementById('scan-name').value.trim(),num=document.getElementById('scan-number').value.trim();
+  if(!n&&!num){scanStatus('Scrivi almeno il nome della carta o il suo numero, poi tocca “Cerca candidati”.');return}
+  findCandidates(n,num,++scanSequence);
 });
 function normNum(n){return String(n||'').toUpperCase().replace(/^0+(?=\d)/,'').replace(/\/.*$/,'')}
-async function findCandidates(name,number){
+async function findCandidates(name,number,seq){
   const box=document.getElementById('scan-results');box.innerHTML='';
   const localId=normNum(number);
   const found=new Map();
@@ -775,17 +834,18 @@ async function findCandidates(name,number){
       if(!r.ok)continue;const data=await r.json();
       (Array.isArray(data)?data:[]).forEach(c=>{const k=lang+'::'+c.id;if(!found.has(k))found.set(k,{...c,_lang:lang})});
     }
-    if(!found.size&&localId){
+    if(localId&&![...found.values()].some(c=>normNum(c.localId)===localId)){
       for(const lang of['it','en']){
         const r=await fetch(API+'/'+lang+'/cards?localId='+encodeURIComponent(localId));
         if(!r.ok)continue;const data=await r.json();
         (Array.isArray(data)?data:[]).forEach(c=>{const k=lang+'::'+c.id;if(!found.has(k))found.set(k,{...c,_lang:lang})});
       }
     }
-  }catch(e){scanStatus('Ricerca non riuscita (connessione?). Riprova.');return}
+  }catch(e){if(seq===undefined||seq===scanSequence)scanStatus('Ricerca non riuscita (connessione?). Riprova.');return}
+  if(seq!==undefined&&seq!==scanSequence)return;
   let list=[...found.values()];
   if(localId){const exact=list.filter(c=>normNum(c.localId)===localId);if(exact.length)list=exact}
-  list=list.slice(0,12);
+  list.sort((a,b)=>(normNum(b.localId)===localId)-(normNum(a.localId)===localId));list=list.slice(0,12);
   if(!list.length){scanStatus('Nessun candidato trovato. Controlla nome/numero o usa la ricerca normale.');return}
   scanStatus('Tocca la carta giusta: viene aggiunta subito alla collezione.');
   box.innerHTML=list.map(c=>'<article class="card candidate" data-scan-add="'+escapeHTML(c._lang)+'::'+escapeHTML(c.id)+'">'
@@ -794,9 +854,10 @@ async function findCandidates(name,number){
     +'<button type="button">＋ Aggiungi alla collezione</button></article>').join('');
 }
 document.getElementById('scan-results')?.addEventListener('click',async e=>{
-  const el=e.target.closest('[data-scan-add]');if(!el)return;
+  const el=e.target.closest('[data-scan-add]');if(!el||el.dataset.busy)return;
+  el.dataset.busy='1';
   const [lang,id]=el.dataset.scanAdd.split('::');
-  el.style.opacity='.55';
+  el.style.opacity='.55';el.querySelector('button')?.setAttribute('disabled','');
   try{
     const d=await fetchCardDetail(lang,id);
     const variant=extractVariants(d)[0];
@@ -811,7 +872,7 @@ document.getElementById('scan-results')?.addEventListener('click',async e=>{
       scanStatus('✓ '+(d.name||'Carta')+' aggiunta alla collezione'+(existing?' (quantità aggiornata)':'')+'. Scansiona la prossima!');
       document.getElementById('scan-results').innerHTML='';document.getElementById('scan-preview').hidden=true;
     }
-  }catch(err){scanStatus('Aggiunta non riuscita: '+err.message);el.style.opacity=''}
+  }catch(err){scanStatus('Aggiunta non riuscita: '+err.message);el.style.opacity='';delete el.dataset.busy;el.querySelector('button')?.removeAttribute('disabled')}
 });
 
 // ===== DOPPIONI E SCAMBI =====
@@ -841,7 +902,7 @@ function variantDuplicateGroups(list){
 }
 function tradeLabel(v){return({sell:'💶 Da vendere',trade:'🔁 Da scambiare',keep:'🔒 Tengo'})[v]||'Non impostato'}
 function shareableDuplicates(list){
-  const d=duplicateEntries(list);
+  const d=duplicateEntries(list).filter(i=>i.tradeStatus!=='keep');
   const marked=d.filter(i=>i.tradeStatus==='sell'||i.tradeStatus==='trade');
   return{items:marked.length?marked:d,onlyMarked:marked.length>0};
 }
@@ -854,7 +915,7 @@ function buildDuplicatesText(list){
       +(i.extraValue!=null?' — circa '+fmtEur(i.extraValue):' — prezzo da concordare')
       +(i.tradeStatus==='sell'?' · da vendere':i.tradeStatus==='trade'?' · da scambiare':''));
   });
-  lines.push('Totale stimato: circa '+fmtEur(total));
+  lines.push(items.some(i=>i.extraValue!=null)?'Totale stimato: circa '+fmtEur(total):'Prezzi da concordare');
   lines.push('PARTO DA QUI · DaQuiDex');
   return lines.join('\n');
 }
@@ -877,7 +938,7 @@ function renderDuplicates(){
   sumEl.innerHTML='<div class="dup-summary">'
     +'<div class="stat"><div class="stat-label">Carte doppie</div><div class="stat-value">'+sum.cards+'</div></div>'
     +'<div class="stat"><div class="stat-label">Copie extra</div><div class="stat-value accent">'+sum.extraCopies+'</div></div>'
-    +'<div class="stat"><div class="stat-label">Valore doppioni</div><div class="stat-value" style="font-size:17px">'+fmtEur(sum.extraValue)+'</div></div></div>'
+    +'<div class="stat"><div class="stat-label">Valore doppioni</div><div class="stat-value" style="font-size:17px">'+(sum.priced?fmtEur(sum.extraValue):'— €')+'</div></div></div>'
     +(sum.cards&&sum.priced<sum.cards?'<div class="price nd">Valore calcolato su '+sum.priced+' di '+sum.cards+' doppioni con prezzo disponibile.</div>':'');
   const filter=document.getElementById('trade-filter')?.value||'';
   let items=duplicateEntries();
@@ -888,7 +949,7 @@ function renderDuplicates(){
   const{onlyMarked}=shareableDuplicates();
   if(noteEl)noteEl.textContent=sum.cards?(onlyMarked
     ?'La lista condivisibile includerà solo le carte marcate “Da vendere” o “Da scambiare”.'
-    :'Nessuna carta marcata: la lista condivisibile includerà tutti i doppioni. Marca le carte qui sotto per selezionarle.'):'';
+    :'La lista condivisibile includerà i doppioni non marcati “Tengo”. Marca le carte qui sotto per selezionarle.'):'';
   const groups=variantDuplicateGroups();
   if(varEl)varEl.innerHTML=groups.length?'<div class="head"><h2>Stessa carta, più varianti o lingue</h2><small>'+groups.length+' gruppi</small></div>'
     +groups.map(g=>'<div class="variant-group"><h3>'+escapeHTML(g.name)+' <small class="subtle">'+escapeHTML(g.setName)+' · N. '+escapeHTML(g.localId)+' · '+g.totalCopies+' copie</small></h3>'
