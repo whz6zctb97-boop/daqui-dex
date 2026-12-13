@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17191d"><meta name="description" content="DaQuiDex: organizza la tua collezione Pokémon."><meta name="daquidex-version" content="2026.12.13.1"><title>DaQuiDex — La tua collezione Pokémon</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17191d"><meta name="description" content="DaQuiDex: organizza la tua collezione Pokémon."><meta name="daquidex-version" content="2026.12.13.2"><title>DaQuiDex — La tua collezione Pokémon</title>
 <style>
 :root{color-scheme:dark;--bg:#17191d;--surface:#22252b;--raised:#2b3038;--line:#3b414c;--yellow:#ffda45;--text:#f7f7f4;--muted:#a5aab4;--danger:#ff8585}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.app{width:min(100%,700px);margin:auto;padding:0 17px calc(100px + env(safe-area-inset-bottom))}header{display:flex;align-items:center;justify-content:space-between;padding:22px 0 18px}.brand{font-size:25px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--yellow)}.avatar{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--yellow);font-size:19px}.view{display:none}.view.active{display:block}.eyebrow{font-size:11px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase;color:var(--yellow)}.hero{position:relative;overflow:hidden;padding:24px;border:1px solid #51482b;border-radius:22px;background:linear-gradient(135deg,#393426,#25272d)}.hero:after{content:"◉";position:absolute;right:-8px;top:-15px;font-size:145px;color:#ffda4510}.hero h1{position:relative;max-width:360px;margin:12px 0 9px;font-size:30px;line-height:1.1;letter-spacing:-.8px}.hero p{position:relative;max-width:350px;margin:0;color:#c4c6cc;font-size:14px;line-height:1.55}.primary{margin-top:17px;padding:13px 17px;border:0;border-radius:12px;background:var(--yellow);color:#17191d;font-weight:850}.head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 13px}.head h2{margin:0;font-size:18px}.head small{color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat{padding:17px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.stat-label{font-size:12px;color:var(--muted)}.stat-value{margin-top:8px;font-size:25px;font-weight:850}.accent{color:var(--yellow)}.page-title{margin:13px 0 7px;font-size:27px;letter-spacing:-.6px}.desc{margin:0 0 19px;color:var(--muted);font-size:14px;line-height:1.5}.search,.control{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text);outline:none}.search:focus,.control:focus{border-color:var(--yellow)}.field-label{display:block;margin:14px 0 7px;color:var(--muted);font-size:12px;font-weight:750}.hint,.status{margin:13px 0;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:13px;line-height:1.5}.status.error{color:var(--danger);border-color:#754747}.results,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}.card{min-width:0;padding:11px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}.image-wrap{position:relative;width:100%;height:180px;border-radius:9px;overflow:hidden;background:#191b20}.card img{display:block;width:100%;height:100%;object-fit:contain;border-radius:9px;background:#191b20}.image-fallback{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px;text-align:center;color:var(--muted);background:linear-gradient(145deg,#292d35,#1c1f25)}.image-fallback[hidden]{display:none}.image-fallback span:first-child{font-size:34px}.image-fallback span:last-child{font-size:11px;line-height:1.35}.card-name{margin:9px 0 4px;font-size:13px;font-weight:800;line-height:1.3}.card-meta{min-height:29px;color:var(--muted);font-size:11px;line-height:1.35}.card button,.qty button{width:100%;margin-top:9px;padding:10px;border:0;border-radius:10px;background:var(--yellow);color:#17191d;font-size:12px;font-weight:850}.card button.secondary{background:#414650;color:#fff}.card .variant-panel{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.language-choice{width:100%;margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-size:12px}.match-row{margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised)}.match-name{font-size:12px;font-weight:750}.match-name span{color:var(--muted);font-weight:400}.match-row button{margin-top:7px}.variant-note{margin:7px 0;color:var(--muted);font-size:11px;line-height:1.4}.qty{display:flex;align-items:center;gap:8px;margin-top:9px}.qty button{width:36px;margin:0;padding:8px}.qty span{flex:1;text-align:center;font-weight:800}.empty{padding:25px 17px;text-align:center;border:1px dashed #4b515d;border-radius:17px;background:var(--surface)}.empty-icon{font-size:35px;margin-bottom:8px}.empty h3{margin:0 0 7px;font-size:16px}.empty p{max-width:350px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.55}.bottom{position:fixed;z-index:5;right:0;bottom:0;left:0;padding:9px 8px calc(9px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#1c1e23f7;backdrop-filter:blur(12px)}.nav{display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,700px);margin:auto}.nav button{padding:5px 2px;border:0;background:none;color:var(--muted);font-size:11px}.nav button span{display:block;margin-bottom:4px;font-size:20px}.nav button.active{color:var(--yellow);font-weight:850}.footer{text-align:center;color:#777e89;font-size:11px;margin:25px 0 0}.small-button{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-size:12px}@media(min-width:560px){.results,.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.image-wrap{height:205px}}
 
@@ -356,9 +356,62 @@ button:active,label.big-btn:active{transform:scale(.975)}
 @media(max-width:360px){.ach-grid{grid-template-columns:1fr 1fr;gap:9px}.ach-badge{padding:13px 11px 11px}}
 @media(prefers-reduced-motion:reduce){.ach-toast,.ach-toast.leaving,.ach-toast-avatar,.ach-confetti i{animation:none!important}.ach-fill{transition:none}}
 </style>
+<style>
+/* --- Sealed + Carte gradate --- */
+.sg-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.sg-summary>div,.sg-graded-summary{padding:17px;border:1px solid #4a4230;border-radius:20px;background:linear-gradient(160deg,#2c2818,#1d2026 68%);box-shadow:var(--shadow-sm)}
+.sg-summary small,.sg-graded-summary small{display:block;color:#9aa1ad;font-size:10.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
+.sg-summary strong{display:block;margin-top:7px;font-size:25px;font-weight:900;letter-spacing:-.7px}
+.sg-gain{color:#7ee2a0}.sg-loss{color:#ff9a9a}
+.sg-cat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.sg-cat{min-height:118px;padding:16px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(165deg,#22262e,#1a1d23);color:var(--text);text-align:center;box-shadow:var(--shadow-sm)}
+.sg-cat.active{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,210,63,.16)}
+.sg-cat-icon{display:flex;align-items:center;justify-content:center;width:58px;height:58px;margin:0 auto 10px;border-radius:17px;background:radial-gradient(70px 50px at 50% 0%,#3a3320,#171a1f);font-size:30px}
+.sg-cat strong{display:block;font-size:15px;line-height:1.25}.sg-cat small{display:block;margin-top:5px;color:var(--muted);font-size:12px}
+.sg-clear{width:100%;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--raised);color:var(--text);font-weight:800}
+.sg-list-title{margin:24px 0 12px;font-size:21px;letter-spacing:-.4px}
+.sg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sg-card{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:19px;background:linear-gradient(165deg,#22262e,#1a1d23);box-shadow:var(--shadow-sm)}
+.sg-thumb{position:relative;display:flex;align-items:center;justify-content:center;height:150px;background:radial-gradient(220px 150px at 50% 0%,#2b3039,#14161a);font-size:58px}
+.sg-thumb img{width:100%;height:100%;object-fit:contain}
+.sg-card-thumb{height:190px}.sg-card-thumb img{filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
+.sg-badges{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.sg-badges b{max-width:150px;padding:5px 9px;border:1px solid #ffffff2b;border-radius:9px;background:rgba(20,22,26,.88);color:#fff;font-size:11px;line-height:1.2;text-align:right}
+.sg-badges b:first-child{background:#f5f4ef;color:#17191d}
+.sg-card-body{padding:12px}.sg-card-body strong{display:block;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.sg-card-body small{display:block;margin-top:4px;color:#9aa1ad;font-size:11.5px;line-height:1.4;overflow-wrap:anywhere}
+.sg-card-body .sg-linked{color:#7ee2a0;font-weight:800}
+.sg-value{margin-top:9px;color:var(--yellow);font-size:16px;font-weight:900}.sg-value small{display:inline;color:var(--muted);font-weight:650}
+.sg-actions{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:11px}
+.sg-actions button{min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:11px;background:var(--raised);color:var(--text);font-size:12px;font-weight:800}
+.sg-qty{display:inline-flex;align-items:center;gap:6px}.sg-qty button{width:40px;padding:8px 0;font-size:16px}
+.sg-form{margin:16px 0;padding:18px;border:1px solid #4a4230;border-radius:22px;background:linear-gradient(165deg,#23272f,#1b1e24);box-shadow:var(--shadow-sm)}
+.sg-form h2{margin:0 0 6px;font-size:21px;letter-spacing:-.4px}
+.sg-form[hidden]{display:none}
+.sg-photo-preview,.sg-preview{margin-top:12px;color:var(--muted);font-size:12.5px;line-height:1.5}
+.sg-photo-preview img{width:130px;height:130px;object-fit:cover;border-radius:16px;display:block;margin-bottom:9px}
+.sg-photo-preview button{padding:9px 12px;border:1px solid var(--line);border-radius:11px;background:var(--raised);color:var(--text);font-weight:800}
+.sg-preview{display:flex;align-items:center;gap:13px}.sg-preview img{width:76px;height:106px;object-fit:contain;border-radius:9px;background:#14161a}
+.sg-search-row{display:flex;gap:9px}.sg-search-row .control{flex:1;min-width:0}
+.sg-search-row button{padding:0 18px;border:0;border-radius:15px;background:var(--yellow);color:#17191d;font-weight:900}
+#graded-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:11px}
+.sg-result{display:flex;align-items:center;gap:10px;min-width:0;padding:9px;border:1px solid var(--line);border-radius:14px;background:#1d2026;color:var(--text);text-align:left}
+.sg-result img{width:42px;height:59px;object-fit:contain;border-radius:6px}.sg-result span{min-width:0}
+.sg-result strong,.sg-result small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sg-result small{color:var(--muted);margin-top:3px}
+.sg-graded-summary{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;min-height:150px}
+.sg-graded-summary strong{display:block;margin-top:7px;font-size:34px;font-weight:900;letter-spacing:-1px}
+.sg-graded-summary p{margin:18px 0 0;color:#b3b9c3;font-size:13px;line-height:1.55}.sg-graded-summary p b{color:var(--text);font-size:16px}
+.sg-graded-summary>img{position:absolute;right:-18px;bottom:-34px;width:118px;transform:rotate(7deg);filter:drop-shadow(0 14px 20px rgba(0,0,0,.5));opacity:.92}
+.sg-company{margin-top:24px}.sg-company-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.sg-company-head h2{margin:0;font-size:21px;letter-spacing:-.4px}.sg-company-head small{color:var(--yellow);font-weight:850;white-space:nowrap}
+.sg-home-stats{margin-top:12px}.sg-stat-btn{text-align:left;color:var(--text);font:inherit;cursor:pointer}
+.sg-stat-btn .stat-value{display:block}.sg-stat-btn small{display:block;margin-top:5px;color:var(--muted);font-size:11.5px;line-height:1.4}
+@media(max-width:380px){.sg-summary,.sg-graded-summary{grid-template-columns:1fr}.sg-graded-summary>img{opacity:.35}.sg-grid{gap:9px}.sg-card-thumb{height:165px}}
+</style>
 </head>
 <body><div class="app"><header><div class="brand">DaQui<span>Dex</span><small>Parto da qui · Collezione</small></div><button class="avatar" data-view="profile" aria-label="Profilo">D</button></header><main>
-<section class="view active" id="home"><div class="hero"><div class="eyebrow">La tua collezione Pokémon</div><h1>Ogni carta ha una storia.</h1><p>Raccogli, organizza e tieni sotto controllo la tua collezione, una carta alla volta.</p><button class="scan-cta" data-view="scan">📷 Scansiona una carta</button><button class="ghost-cta" data-view="search">＋ Cerca una carta</button><button class="ghost-cta" data-view="duplicates">🔁 Doppioni e scambi</button><button class="ghost-cta" data-view="expansions">🗂️ Espansioni<span class="news-badge" data-news-badge hidden>Novità</span></button><button class="ghost-cta" data-view="achievements">🏆 Obiettivi</button></div><button class="pdq-home-card" type="button" data-view="partodaqui"><img id="pdq-home-photo" alt="Foto profilo Instagram di PARTO DA QUI"><span><strong>📸 PARTO DA QUI su Instagram</strong><small>Chi sono, cosa faccio e perché il prossimo acquisto lo giustifichiamo insieme.</small></span><span class="pdq-arrow" aria-hidden="true">›</span></button><div class="head"><h2>Il tuo riepilogo</h2><small>La tua raccolta</small></div><div class="stats"><div class="stat"><div class="stat-label">Carte possedute</div><div class="stat-value accent" id="total-cards">0</div></div><div class="stat"><div class="stat-label">Valore stimato</div><div class="stat-value" id="total-value">— €</div></div></div><div id="home-stats"></div><div class="head"><h2>La tua collezione</h2><small id="home-count">0 carte</small></div><div id="home-collection"></div><div class="footer">DaQuiDex · La tua collezione Pokémon, il suo valore.</div></section>
+<section class="view active" id="home"><div class="hero"><div class="eyebrow">La tua collezione Pokémon</div><h1>Ogni carta ha una storia.</h1><p>Raccogli, organizza e tieni sotto controllo la tua collezione, una carta alla volta.</p><button class="scan-cta" data-view="scan">📷 Scansiona una carta</button><button class="ghost-cta" data-view="search">＋ Cerca una carta</button><button class="ghost-cta" data-view="duplicates">🔁 Doppioni e scambi</button><button class="ghost-cta" data-view="expansions">🗂️ Espansioni<span class="news-badge" data-news-badge hidden>Novità</span></button><button class="ghost-cta" data-view="achievements">🏆 Obiettivi</button><button class="ghost-cta" data-view="sealed">📦 Prodotti sigillati</button><button class="ghost-cta" data-view="graded">🏅 Carte gradate</button></div><button class="pdq-home-card" type="button" data-view="partodaqui"><img id="pdq-home-photo" alt="Foto profilo Instagram di PARTO DA QUI"><span><strong>📸 PARTO DA QUI su Instagram</strong><small>Chi sono, cosa faccio e perché il prossimo acquisto lo giustifichiamo insieme.</small></span><span class="pdq-arrow" aria-hidden="true">›</span></button><div class="head"><h2>Il tuo riepilogo</h2><small>La tua raccolta</small></div><div class="stats"><div class="stat"><div class="stat-label">Carte possedute</div><div class="stat-value accent" id="total-cards">0</div></div><div class="stat"><div class="stat-label">Valore stimato</div><div class="stat-value" id="total-value">— €</div></div></div><div id="home-stats"></div><div class="head"><h2>La tua collezione</h2><small id="home-count">0 carte</small></div><div id="home-collection"></div><div class="footer">DaQuiDex · La tua collezione Pokémon, il suo valore.</div></section>
 <section class="view" id="search"><h1 class="page-title">Cerca carte</h1><p class="desc">Cerca il nome in italiano, poi scegli la lingua della carta che possiedi.</p><form id="search-form"><label class="field-label" for="search-input">Nome della carta o del Pokémon</label><input class="search" id="search-input" type="search" placeholder="Es. Charizard, Pikachu…" autocomplete="off" minlength="2" required></form><div class="meta-grid"><div><label class="field-label" for="filter-number">Numero carta</label><input class="search" id="filter-number" type="search" placeholder="Es. 025"></div></div><div class="status" id="search-status" aria-live="polite">Scrivi almeno 2 caratteri per iniziare la ricerca in italiano.</div><div class="results" id="search-results"></div></section>
 <section class="view" id="collection"><h1 class="page-title">La mia collezione</h1><p class="desc">Le carte che hai aggiunto alla tua raccolta personale.</p><div class="head"><h2>Le tue carte</h2><small id="collection-count">0 carte</small></div><div class="toolbar"><div><label class="field-label" for="set-filter">Set</label><select class="control" id="set-filter"><option value="">Tutti i set</option></select></div><div><label class="field-label" for="sort-mode">Ordina per</label><select class="control" id="sort-mode"><option value="set">Set</option><option value="name">Nome</option><option value="value">Valore</option></select></div></div><button class="big-btn" data-view="scan">📷 Scansiona e aggiungi</button><button class="big-btn alt" data-view="duplicates">🔁 Doppioni e scambi</button><button class="big-btn alt" data-view="expansions">🗂️ Espansioni: tutti i set<span class="news-badge" data-news-badge hidden>Novità</span></button><div id="collection-list"></div><div class="hint" id="collection-storage-hint">La raccolta è salvata su questo dispositivo. Accedi per sincronizzarla online.</div></section>
 <section class="view" id="duplicates"><h1 class="page-title">Doppioni e scambi</h1><p class="desc">Le copie extra della tua collezione, pronte da vendere o scambiare.</p><div id="duplicates-summary"></div><label class="field-label" for="trade-filter">Mostra</label><select class="control" id="trade-filter"><option value="">Tutti i doppioni</option><option value="sell">💶 Da vendere</option><option value="trade">🔁 Da scambiare</option><option value="keep">🔒 Tengo</option><option value="unset">Non impostati</option></select><button class="big-btn" id="share-duplicates" type="button">📋 Copia lista doppioni</button><div class="share-note" id="share-note"></div><div class="status" id="duplicates-status" aria-live="polite"></div><div id="duplicates-list"></div><div id="variant-duplicates"></div></section>
@@ -367,13 +420,14 @@ button:active,label.big-btn:active{transform:scale(.975)}
 <section class="view" id="scan"><h1 class="page-title">Scansiona una carta</h1><p class="desc">Inquadra la carta: leggo nome e numero, ti mostro i candidati: tocca la carta giusta, scegli la variante (normale, holo, reverse…) ed entra direttamente nella collezione.</p><div class="scan-box"><video id="scan-video" playsinline muted hidden></video><img id="scan-preview" alt="Foto della carta" hidden><label class="big-btn scan-main" for="scan-camera">📷 Scatta foto alla carta</label><input class="file-input" type="file" id="scan-camera" accept="image/*" capture="environment"><label class="big-btn alt" for="scan-file">🖼️ Scegli dalla galleria</label><input class="file-input" type="file" id="scan-file" accept="image/*"><button class="big-btn alt" id="scan-start" type="button">Prova fotocamera live</button><button class="big-btn" id="scan-shoot" type="button" hidden>Scatta e riconosci</button><div class="scan-help">Tocca “Scatta foto alla carta”: si apre la fotocamera del telefono.</div><div class="status" id="scan-status" aria-live="polite">Consiglio: carta dritta, luce buona, nome e numero ben visibili.</div></div><div class="head"><h2>Non la riconosce?</h2><small>inserisci a mano</small></div><label class="field-label" for="scan-name">Nome carta</label><input class="search" id="scan-name" placeholder="Es. Pikachu"><label class="field-label" for="scan-number">Numero (es. 025/165 o TG12)</label><input class="search" id="scan-number" placeholder="Es. 025/165"><button class="big-btn alt" id="scan-manual">Cerca candidati</button><div class="head"><h2>Candidati</h2><small>tocca la carta giusta</small></div><div class="results" id="scan-results"></div></section>
 <section class="view" id="binders"><h1 class="page-title">Raccoglitori</h1><p class="desc">Organizza le carte in raccoglitori personali. Le carte già presenti restano nella tua collezione.</p><label class="field-label" for="binder-name">Nuovo raccoglitore</label><div class="meta-grid"><input class="search" id="binder-name" maxlength="40" placeholder="Es. Set base, Pikachu…"><button class="primary" id="create-binder" style="margin-top:0">＋ Crea</button></div><div id="binder-list" class="feature-list"></div></section>
 <section class="view" id="wishlist"><h1 class="page-title">Lista desideri</h1><p class="desc">Tieni da parte le carte che vuoi cercare o acquistare.</p><div class="hint">Aggiungi una carta dai risultati della ricerca con il pulsante “☆ Desideri”.</div><div id="wishlist-list" class="cards"></div></section>
-<section class="view" id="profile"><h1 class="page-title">Profilo</h1><p class="desc">Informazioni sul progetto.</p><button class="pdq-profile-btn" type="button" data-view="partodaqui">📸 PARTO DA QUI · @partodaqui.it su Instagram ›</button><button class="pdq-profile-btn" type="button" data-view="achievements">🏆 Obiettivi e distintivi ›</button><div class="hint news-settings"><label class="news-toggle" for="notify-new-sets"><span><strong>🔔 Avvisami dei nuovi set</strong><small>DaQuiDex controlla da solo, in background, se escono nuovi set Pokémon e te lo segnala con un badge e un avviso discreto. Controllo al massimo ogni 6 ore.</small></span><input type="checkbox" id="notify-new-sets" checked><span class="news-switch" aria-hidden="true"></span></label><p class="subtle" id="news-last-check" aria-live="polite"></p></div><div class="hint"><strong>DaQuiDex</strong><br>Catalogo personale con ricerca in italiano e scelta del catalogo della carta posseduta: italiano, inglese, giapponese, cinese tradizionale e cinese semplificato. Per le lingue diverse dall’italiano è richiesta una ricerca nel catalogo scelto, perché gli identificativi delle carte non sono sempre condivisi tra cataloghi.<br><br>Le carte provengono dal catalogo TCGdex. Le varianti mostrate dipendono dai dati effettivamente pubblicati dal catalogo: non vengono create combinazioni non verificate.<br><br>I prezzi arrivano da Cardmarket tramite TCGdex (prezzo trend in euro, aggiornato in background). Se un prezzo non è disponibile viene indicato come “prezzo n/d”, senza stime inventate.</div><div class="hint" id="auth-panel"><strong>Account DaQuiDex</strong><p class="subtle" id="auth-status" aria-live="polite">Controllo della sessione…</p><label class="field-label" for="auth-email">Email</label><input class="control" id="auth-email" type="email" autocomplete="email" placeholder="nome@email.com"><label class="field-label" for="auth-password">Password</label><input class="control" id="auth-password" type="password" autocomplete="current-password" minlength="8" placeholder="Almeno 8 caratteri"><div class="inline-actions"><button type="button" class="primary-action" id="auth-signup">Crea account</button><button type="button" id="auth-login">Accedi</button></div><div class="inline-actions"><button type="button" id="auth-reset">Password dimenticata?</button><button type="button" id="auth-update-password" hidden>Aggiorna password</button><button type="button" id="auth-logout" hidden>Esci</button></div><button type="button" class="small-button" id="auth-import" hidden>Importa la raccolta locale nel cloud</button></div><div class="hint"><strong>Backup collezione</strong><br>Esporta o importa la tua collezione in formato JSON.<div class="inline-actions"><button type="button" id="export-json">⬇️ Esporta JSON</button><button type="button" id="import-json-btn">⬆️ Importa JSON</button></div><input type="file" id="import-json" accept="application/json,.json" hidden></div><div class="hint" id="storage-info">Senza accesso, i dati restano su questo dispositivo. Con l'accesso, la raccolta viene sincronizzata con il tuo account.</div></section><section class="view" id="partodaqui"><button class="pdq-back" type="button" data-view="home">← Indietro</button><div class="pdq-hero"><a class="pdq-photo" href="https://www.instagram.com/partodaqui.it/" target="_blank" rel="noopener" aria-label="Apri il profilo Instagram @partodaqui.it"><img id="pdq-photo" src="data:image/jpeg;base64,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" alt="Foto profilo Instagram di PARTO DA QUI" width="240" height="240"></a><div class="pdq-eyebrow">Il creatore di DaQuiDex</div><h1 class="pdq-name">PARTO DA QUI</h1><a class="pdq-handle" href="https://www.instagram.com/partodaqui.it/" target="_blank" rel="noopener">@partodaqui.it</a><p class="pdq-bio">Sono Emanuele, ho 33 anni e vengo da Brescia. Non sono un influencer: sono un ragazzo normalissimo, come tutti, con voglia di condividere le mie esperienze. Collezionismo Pokémon, compravendita di prodotti, vlog su quello che faccio e la mia passione per la fotografia. Tra unboxing, negozi “solo per guardare”, doppioni da scambiare e prodotti da provare, qui si ride e si colleziona. Seguimi: tanto il prossimo acquisto lo giustifichiamo insieme.</p><div class="pdq-chips"><span>Collezionismo Pokémon</span><span>Compravendita</span><span>Vlog</span><span>Fotografia</span><span>Brescia</span></div><a class="pdq-follow" href="https://www.instagram.com/partodaqui.it/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>Seguimi su Instagram</a><button class="pdq-share" id="pdq-share" type="button">🔗 Condividi DaQuiDex</button><p class="pdq-note" id="pdq-share-status" aria-live="polite">Hai ricevuto DaQuiDex da un amico? Benvenuto: qui sopra trovi chi sono, e con un tocco puoi seguirmi su Instagram.</p></div></section><section class="view" id="achievements"><button class="pdq-back" type="button" data-view="home">← Indietro</button><h1 class="page-title">🏆 Obiettivi</h1><p class="desc">Distintivi da sbloccare collezionando: carte, scan, set completati e piccole imprese da vero collezionista.</p><div id="achievements-content"></div></section></main></div>
+<section class="view" id="profile"><h1 class="page-title">Profilo</h1><p class="desc">Informazioni sul progetto.</p><button class="pdq-profile-btn" type="button" data-view="partodaqui">📸 PARTO DA QUI · @partodaqui.it su Instagram ›</button><button class="pdq-profile-btn" type="button" data-view="achievements">🏆 Obiettivi e distintivi ›</button><button class="pdq-profile-btn" type="button" data-view="sealed">📦 Prodotti sigillati ›</button><button class="pdq-profile-btn" type="button" data-view="graded">🏅 Carte gradate ›</button><div class="hint news-settings"><label class="news-toggle" for="notify-new-sets"><span><strong>🔔 Avvisami dei nuovi set</strong><small>DaQuiDex controlla da solo, in background, se escono nuovi set Pokémon e te lo segnala con un badge e un avviso discreto. Controllo al massimo ogni 6 ore.</small></span><input type="checkbox" id="notify-new-sets" checked><span class="news-switch" aria-hidden="true"></span></label><p class="subtle" id="news-last-check" aria-live="polite"></p></div><div class="hint"><strong>DaQuiDex</strong><br>Catalogo personale con ricerca in italiano e scelta del catalogo della carta posseduta: italiano, inglese, giapponese, cinese tradizionale e cinese semplificato. Per le lingue diverse dall’italiano è richiesta una ricerca nel catalogo scelto, perché gli identificativi delle carte non sono sempre condivisi tra cataloghi.<br><br>Le carte provengono dal catalogo TCGdex. Le varianti mostrate dipendono dai dati effettivamente pubblicati dal catalogo: non vengono create combinazioni non verificate.<br><br>I prezzi arrivano da Cardmarket tramite TCGdex (prezzo trend in euro, aggiornato in background). Se un prezzo non è disponibile viene indicato come “prezzo n/d”, senza stime inventate.</div><div class="hint" id="auth-panel"><strong>Account DaQuiDex</strong><p class="subtle" id="auth-status" aria-live="polite">Controllo della sessione…</p><label class="field-label" for="auth-email">Email</label><input class="control" id="auth-email" type="email" autocomplete="email" placeholder="nome@email.com"><label class="field-label" for="auth-password">Password</label><input class="control" id="auth-password" type="password" autocomplete="current-password" minlength="8" placeholder="Almeno 8 caratteri"><div class="inline-actions"><button type="button" class="primary-action" id="auth-signup">Crea account</button><button type="button" id="auth-login">Accedi</button></div><div class="inline-actions"><button type="button" id="auth-reset">Password dimenticata?</button><button type="button" id="auth-update-password" hidden>Aggiorna password</button><button type="button" id="auth-logout" hidden>Esci</button></div><button type="button" class="small-button" id="auth-import" hidden>Importa la raccolta locale nel cloud</button></div><div class="hint"><strong>Backup collezione</strong><br>Esporta o importa la tua collezione in formato JSON.<div class="inline-actions"><button type="button" id="export-json">⬇️ Esporta JSON</button><button type="button" id="import-json-btn">⬆️ Importa JSON</button></div><input type="file" id="import-json" accept="application/json,.json" hidden></div><div class="hint" id="storage-info">Senza accesso, i dati restano su questo dispositivo. Con l'accesso, la raccolta viene sincronizzata con il tuo account.</div></section><section class="view" id="partodaqui"><button class="pdq-back" type="button" data-view="home">← Indietro</button><div class="pdq-hero"><a class="pdq-photo" href="https://www.instagram.com/partodaqui.it/" target="_blank" rel="noopener" aria-label="Apri il profilo Instagram @partodaqui.it"><img id="pdq-photo" src="data:image/jpeg;base64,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" alt="Foto profilo Instagram di PARTO DA QUI" width="240" height="240"></a><div class="pdq-eyebrow">Il creatore di DaQuiDex</div><h1 class="pdq-name">PARTO DA QUI</h1><a class="pdq-handle" href="https://www.instagram.com/partodaqui.it/" target="_blank" rel="noopener">@partodaqui.it</a><p class="pdq-bio">Sono Emanuele, ho 33 anni e vengo da Brescia. Non sono un influencer: sono un ragazzo normalissimo, come tutti, con voglia di condividere le mie esperienze. Collezionismo Pokémon, compravendita di prodotti, vlog su quello che faccio e la mia passione per la fotografia. Tra unboxing, negozi “solo per guardare”, doppioni da scambiare e prodotti da provare, qui si ride e si colleziona. Seguimi: tanto il prossimo acquisto lo giustifichiamo insieme.</p><div class="pdq-chips"><span>Collezionismo Pokémon</span><span>Compravendita</span><span>Vlog</span><span>Fotografia</span><span>Brescia</span></div><a class="pdq-follow" href="https://www.instagram.com/partodaqui.it/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>Seguimi su Instagram</a><button class="pdq-share" id="pdq-share" type="button">🔗 Condividi DaQuiDex</button><p class="pdq-note" id="pdq-share-status" aria-live="polite">Hai ricevuto DaQuiDex da un amico? Benvenuto: qui sopra trovi chi sono, e con un tocco puoi seguirmi su Instagram.</p></div></section><section class="view" id="achievements"><button class="pdq-back" type="button" data-view="home">← Indietro</button><h1 class="page-title">🏆 Obiettivi</h1><p class="desc">Distintivi da sbloccare collezionando: carte, scan, set completati e piccole imprese da vero collezionista.</p><div id="achievements-content"></div></section><section class="view" id="sealed"><button class="pdq-back" type="button" data-view="home">← Indietro</button><h1 class="page-title">📦 Prodotti sigillati</h1><p class="desc">La tua collezione sealed: ETB, UPC, display, buste e box da tenere sigillati. I prodotti si inseriscono manualmente, perché non esiste un catalogo sealed completo e affidabile; i nuovi set invece arrivano da soli in Espansioni.</p><div class="toolbar"><div><label class="field-label" for="sealed-search">Cerca un prodotto</label><input class="search" id="sealed-search" type="search" placeholder="Es. ETB, UPC, nome set…" autocomplete="off"></div><div><label class="field-label" for="sealed-sort">Ordina per</label><select class="control" id="sealed-sort"><option value="value">Valore</option><option value="name">Nome</option><option value="date">Data acquisto</option></select></div></div><button class="big-btn" type="button" id="sealed-add">＋ Aggiungi prodotto sealed</button><div class="sg-form" id="sealed-form" hidden><h2 id="sealed-form-title">Aggiungi prodotto sealed</h2><label class="field-label" for="sealed-name">Nome prodotto *</label><input class="control" id="sealed-name" placeholder="Es. Elite Trainer Box 151"><div class="meta-grid"><div><label class="field-label" for="sealed-category">Categoria</label><select class="control" id="sealed-category"><option value="booster">Booster / Busta</option><option value="booster-box">Booster box / Display</option><option value="booster-bundle">Booster bundle</option><option value="etb" selected>Elite Trainer Box (ETB)</option><option value="upc">Ultra Premium Collection (UPC)</option><option value="tripack">Tripack</option><option value="duopack">Duopack</option><option value="blister">Blister</option><option value="build-battle">Build &amp; Battle</option><option value="collection-box">Collection box</option><option value="tinbox">Tinbox</option><option value="mini-tin">Mini Tin</option><option value="deck">Deck / Mazzi</option><option value="fun-pack">Fun Pack</option><option value="altro">Altro</option></select></div><div><label class="field-label" for="sealed-language">Lingua</label><select class="control" id="sealed-language"><option>Italiano</option><option>Inglese</option><option>Giapponese</option><option>Cinese</option><option>Altro</option></select></div></div><label class="field-label" for="sealed-set">Espansione / set</label><input class="control" id="sealed-set" list="sealed-set-list" placeholder="Scegli dai set o scrivi liberamente"><datalist id="sealed-set-list"></datalist><div class="meta-grid"><div><label class="field-label" for="sealed-qty">Quantità</label><input class="control" id="sealed-qty" type="number" min="1" max="9999" step="1" value="1"></div><div><label class="field-label" for="sealed-date">Data acquisto</label><input class="control" id="sealed-date" type="date"></div><div><label class="field-label" for="sealed-purchase">Prezzo acquisto € (a pezzo)</label><input class="control" id="sealed-purchase" type="number" min="0" step="0.01" placeholder="Es. 54,99"></div><div><label class="field-label" for="sealed-value">Valore stimato € (a pezzo)</label><input class="control" id="sealed-value" type="number" min="0" step="0.01" placeholder="Es. 79,99"></div></div><label class="field-label" for="sealed-note">Nota</label><input class="control" id="sealed-note" placeholder="Es. preso in negozio a Brescia"><label class="field-label" for="sealed-photo">Foto dal telefono (facoltativa)</label><input class="control" id="sealed-photo" type="file" accept="image/*"><div class="sg-photo-preview" id="sealed-photo-preview"></div><div class="inline-actions"><button type="button" class="primary-action" id="sealed-save">Salva prodotto</button><button type="button" id="sealed-cancel">Annulla</button></div></div><div id="sealed-content"></div><div class="hint">I numeri nelle categorie sono i prodotti posseduti da te, non un catalogo inventato. Dati salvati su questo dispositivo e inclusi nel backup JSON.</div></section><section class="view" id="graded"><button class="pdq-back" type="button" data-view="home">← Indietro</button><h1 class="page-title">🏅 Carte gradate</h1><p class="desc">Le tue carte in teca, divise per casa di gradazione. Sezione separata dalla collezione base: non falsa conteggi dei set né completamenti.</p><label class="field-label" for="graded-search-filter">Cerca carta o casa</label><input class="search" id="graded-search-filter" type="search" placeholder="Es. Roaring Moon, AiGrading, PSA…" autocomplete="off"><button class="big-btn" type="button" id="graded-add">＋ Aggiungi carta gradata</button><div class="sg-form" id="graded-form" hidden><h2 id="graded-form-title">Aggiungi carta gradata</h2><label class="field-label" for="graded-search">Cerca nel catalogo</label><div class="sg-search-row"><input class="control" id="graded-search" type="search" placeholder="Es. Roaring Moon ex" autocomplete="off"><button type="button" id="graded-search-btn">Cerca</button></div><div id="graded-results"></div><label class="field-label" for="graded-from-collection">Oppure scegli dalla collezione</label><select class="control" id="graded-from-collection"></select><div class="sg-preview" id="graded-preview"></div><div class="meta-grid"><div><label class="field-label" for="graded-name">Nome carta *</label><input class="control" id="graded-name" placeholder="Es. Roaring Moon ex"></div><div><label class="field-label" for="graded-number">Numero</label><input class="control" id="graded-number" placeholder="Es. 251/182"></div></div><label class="field-label" for="graded-set">Set / espansione</label><input class="control" id="graded-set" placeholder="Es. Paradosso Temporale"><div class="meta-grid"><div><label class="field-label" for="graded-company">Casa di gradazione</label><select class="control" id="graded-company"><option>PSA</option><option>Beckett / BGS</option><option>CGC</option><option>SGC</option><option selected>AiGrading</option><option>Graad</option><option>TAG</option><option>ACE</option><option>PCA</option><option>Altra</option></select></div><div><label class="field-label" for="graded-grade">Voto</label><select class="control" id="graded-grade"><option>10</option><option selected>9.5</option><option>9</option><option>8.5</option><option>8</option><option>7.5</option><option>7</option><option>6.5</option><option>6</option><option>5.5</option><option>5</option><option>4.5</option><option>4</option><option>3.5</option><option>3</option><option>2.5</option><option>2</option><option>1.5</option><option>1</option></select></div></div><div id="graded-company-other-wrap" hidden><label class="field-label" for="graded-company-other">Nome casa</label><input class="control" id="graded-company-other" placeholder="Scrivi la casa di gradazione"></div><label class="field-label" for="graded-label">Etichetta voto</label><input class="control" id="graded-label" placeholder="Es. MINT+, GEM MINT, Black Label, Pristine"><div class="meta-grid"><div><label class="field-label" for="graded-language">Lingua</label><select class="control" id="graded-language"><option value="it">🇮🇹 Italiano</option><option value="en">🇬🇧 Inglese</option><option value="ja">🇯🇵 Giapponese</option><option value="zh-tw">🇹🇼 Cinese tradizionale</option><option value="zh-cn">🇨🇳 Cinese semplificato</option></select></div><div><label class="field-label" for="graded-variant">Variante</label><input class="control" id="graded-variant" value="Standard"></div><div><label class="field-label" for="graded-cert">Numero certificato</label><input class="control" id="graded-cert" placeholder="Facoltativo"></div><div><label class="field-label" for="graded-qty">Copie</label><input class="control" id="graded-qty" type="number" min="1" max="9999" step="1" value="1"></div><div><label class="field-label" for="graded-purchase">Prezzo acquisto €</label><input class="control" id="graded-purchase" type="number" min="0" step="0.01"></div><div><label class="field-label" for="graded-date">Data</label><input class="control" id="graded-date" type="date"></div><div><label class="field-label" for="graded-value">Valore stimato €</label><input class="control" id="graded-value" type="number" min="0" step="0.01"></div><div><label class="field-label" for="graded-note">Nota</label><input class="control" id="graded-note" placeholder="Facoltativa"></div></div><div class="inline-actions"><button type="button" class="primary-action" id="graded-save">Salva carta gradata</button><button type="button" id="graded-cancel">Annulla</button></div></div><div id="graded-content"></div><div class="hint">Dati salvati su questo dispositivo e inclusi nel backup JSON. Il valore è quello che inserisci tu: nessuna stima inventata.</div></section>
+</main></div>
 <div id="ach-toast-root" aria-live="polite"></div><nav class="bottom"><div class="nav"><button class="active" data-view="home" aria-current="page"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg></span>Home</button><button data-view="collection"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6"/></svg></span>Carte</button><button data-view="search"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg></span>Cerca</button><button data-view="binders"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4v16H5zM11 4h4v16h-4zM17.5 5l3.8 1-4 15.4-3.8-1z"/></svg></span>Raccoglitori</button><button data-view="wishlist"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.3 4.8 5.2.7-3.8 3.6.9 5.2L12 15.8l-4.6 2.5.9-5.2L4.5 9.5l5.2-.7z"/></svg></span>Desideri</button><button data-view="profile"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg></span>Profilo</button></div></nav>
 <div class="modal-backdrop" id="card-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal"><div class="modal-head"><h2 id="modal-title">Dettagli carta</h2><button class="modal-close" id="modal-close" aria-label="Chiudi">✕</button></div><div id="modal-content"></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 'use strict';
-const STORAGE_KEY='daqu dex_collection_v1',API='https://api.tcgdex.net/v2',views=['home','collection','search','scan','binders','wishlist','profile','duplicates','expansions','expansion-detail','partodaqui','achievements'];let collection=loadCollection(),searchTimer=null,searchSequence=0;const detailCache=new Map();const BINDER_KEY='daqu dex_binders_v1',WISHLIST_KEY='daqu dex_wishlist_v1';let binders=readStore(BINDER_KEY,[]),wishlist=readStore(WISHLIST_KEY,[]).map(w=>{const x={...w};x.language=x.language||'it';x.cardId=String(x.cardId||x.id||'').replace(/^[^:]+::/,'');x.id=x.language+'::'+x.cardId;return x;});
+const STORAGE_KEY='daqu dex_collection_v1',API='https://api.tcgdex.net/v2',views=['home','collection','search','scan','binders','wishlist','profile','duplicates','expansions','expansion-detail','partodaqui','achievements','sealed','graded'];let collection=loadCollection(),searchTimer=null,searchSequence=0;const detailCache=new Map();const BINDER_KEY='daqu dex_binders_v1',WISHLIST_KEY='daqu dex_wishlist_v1';let binders=readStore(BINDER_KEY,[]),wishlist=readStore(WISHLIST_KEY,[]).map(w=>{const x={...w};x.language=x.language||'it';x.cardId=String(x.cardId||x.id||'').replace(/^[^:]+::/,'');x.id=x.language+'::'+x.cardId;return x;});
 function readStore(key,fallback){try{const v=JSON.parse(localStorage.getItem(key)||'null');return Array.isArray(v)?v:fallback}catch(e){return fallback}}function writeStore(key,value){try{localStorage.setItem(key,JSON.stringify(value));if(key===BINDER_KEY||key===WISHLIST_KEY)scheduleCloudSync();return true}catch(e){alert('Spazio di salvataggio non disponibile. Libera spazio nel browser e riprova.');return false}}function languageName(l){return({'it':'Italiano','en':'Inglese','ja':'Giapponese','zh-tw':'Cinese tradizionale','zh-cn':'Cinese semplificato'})[l]||l||'Lingua non specificata'}function openModal(title,html){document.getElementById('modal-title').textContent=title;document.getElementById('modal-content').innerHTML=html;document.getElementById('card-modal').classList.add('open');document.body.style.overflow='hidden';setTimeout(()=>document.getElementById('modal-close')?.focus(),30)}function closeModal(){document.getElementById('card-modal').classList.remove('open');document.body.style.overflow=''}document.getElementById('modal-close').onclick=closeModal;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});document.getElementById('card-modal').addEventListener('click',e=>{if(e.target.id==='card-modal')closeModal()});
 function loadCollection(){try{const rawText=localStorage.getItem(STORAGE_KEY)||'[]';let raw;try{raw=JSON.parse(rawText)}catch(e){try{localStorage.setItem('daqu dex_corrupt_backup_v1',rawText)}catch(_){}return[]}if(!Array.isArray(raw))return[];return raw.filter(x=>x&&typeof x==='object'&&x.id!=null).map(x=>{const i={...x};i.id=String(i.id);i.name=String(i.name||'Carta senza nome');i.image=String(i.image||'');i.meta=String(i.meta||'');i.quantity=Math.min(9999,Math.max(1,Math.floor(Number(i.quantity)||1)));['setName','setId','localId','notes','condition','binderId'].forEach(k=>{if(i[k]!=null)i[k]=String(i[k]).slice(0,200)});i.name=i.name.slice(0,200);if(!i.cardId)i.cardId=i.id;if(!i.language)i.language='it';if(!i.variantKey)i.variantKey='legacy';if(!i.variantLabel)i.variantLabel='Variante non specificata (dato precedente)';if(!i.entryKey)i.entryKey=makeEntryKey(i.language,i.cardId,i.variantKey);return i})}catch(e){console.error('Lettura raccolta non riuscita',e);return[]}}
 function saveCollection(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(collection));scheduleCloudSync();return true}catch(e){console.error(e);alert('Non riesco a salvare la raccolta. Lo spazio del browser potrebbe essere esaurito.');return false}}
@@ -382,7 +436,7 @@ function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;',
 function cardImage(card){if(!card||!card.image)return'';const b=String(card.image).replace(/\/$/,'');return/\.(png|jpe?g|webp)(\?.*)?$/i.test(b)?b:b+'/high.webp'}
 function imageMarkup(url,name){const base=String(url||'').replace(/\/(?:high|low)\.(?:webp|png|jpe?g)(?:\?.*)?$/i,'');const fallback='<div class="image-fallback" hidden><span>🃏</span><span>Immagine non disponibile<br>La carta resta nella raccolta</span></div>';if(!base)return'<div class="image-wrap">'+fallback+'</div>';return'<div class="image-wrap"><img src="'+escapeHTML(url)+'" data-image-base="'+escapeHTML(base)+'" data-image-attempt="0" alt="'+escapeHTML(name)+'" loading="lazy" referrerpolicy="no-referrer" onerror="window.handleCardImageError(this)">'+fallback+'</div>'}
 window.handleCardImageError=function(img){const base=img.dataset.imageBase||'',alternatives=['/high.png','/low.webp','/low.png'],n=Number(img.dataset.imageAttempt||0);if(n<alternatives.length){img.dataset.imageAttempt=String(n+1);img.src=base+alternatives[n];return}img.hidden=true;const f=img.parentElement.querySelector('.image-fallback');if(f)f.hidden=false};
-function showView(name){if(!views.includes(name))return;if(name!=='scan'&&typeof stopCamera==='function')stopCamera();document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('.nav button').forEach(x=>{const a=x.dataset.view===name;x.classList.toggle('active',a);if(a)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});if(name==='collection')renderCollection();if(name==='binders')renderBinders();if(name==='wishlist')renderWishlist();if(name==='duplicates'&&typeof renderDuplicates==='function')renderDuplicates();if(name==='expansions'){if(typeof renderExpansions==='function')renderExpansions();if(typeof newsMarkSeen==='function')newsMarkSeen()}if(name==='achievements'&&typeof renderAchievements==='function')renderAchievements();window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function showView(name){if(!views.includes(name))return;if(name!=='scan'&&typeof stopCamera==='function')stopCamera();document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('.nav button').forEach(x=>{const a=x.dataset.view===name;x.classList.toggle('active',a);if(a)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});if(name==='collection')renderCollection();if(name==='binders')renderBinders();if(name==='wishlist')renderWishlist();if(name==='duplicates'&&typeof renderDuplicates==='function')renderDuplicates();if(name==='expansions'){if(typeof renderExpansions==='function')renderExpansions();if(typeof newsMarkSeen==='function')newsMarkSeen()}if(name==='achievements'&&typeof renderAchievements==='function')renderAchievements();if(name==='sealed'&&typeof renderSealed==='function')renderSealed();if(name==='graded'&&typeof renderGraded==='function')renderGraded();window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
 function totalQuantity(){return collection.reduce((s,x)=>s+x.quantity,0)}function renderStats(){const n=totalQuantity();document.getElementById('total-cards').textContent=n;document.getElementById('home-count').textContent=n+' carte';document.getElementById('total-value').textContent='— €';const t=document.getElementById('home-collection');if(!n){t.innerHTML='<div class="empty"><div class="empty-icon">🃏</div><h3>La tua avventura inizia qui</h3><p>Aggiungi le tue prime carte per vederle comparire qui.</p><button class="primary" id="home-search">＋ Cerca una carta</button></div>';document.getElementById('home-search').onclick=()=>showView('search');return}t.innerHTML='<div class="cards">'+collection.slice(0,4).map(i=>'<article class="card">'+imageMarkup(i.image,i.name)+'<div class="card-name">'+escapeHTML(i.name)+'</div><div class="card-meta">'+escapeHTML(i.variantLabel)+'<br>Quantità: '+i.quantity+'</div></article>').join('')+'</div><button class="primary" id="open-collection">Apri tutta la collezione</button>';document.getElementById('open-collection').onclick=()=>showView('collection')}
 function renderCollection(){const t=document.getElementById('collection-list');document.getElementById('collection-count').textContent=totalQuantity()+' carte';if(!collection.length){t.innerHTML='<div class="empty"><div class="empty-icon">🃏</div><h3>La tua avventura inizia qui</h3><p>Non hai ancora aggiunto carte. Vai alla ricerca per iniziare a costruire la tua raccolta.</p><button class="primary" data-go-search>＋ Cerca una carta</button></div>';t.querySelector('[data-go-search]').onclick=()=>showView('search');return}t.innerHTML='<div class="cards">'+collection.map(i=>'<article class="card">'+imageMarkup(i.image,i.name)+'<div class="card-name">'+escapeHTML(i.name)+'</div><div class="card-meta">'+escapeHTML(i.meta)+'<br>'+escapeHTML(languageName(i.language))+' · '+escapeHTML(i.variantLabel)+(i.condition?' · '+escapeHTML(i.condition):'')+(i.graded?' · '+escapeHTML(i.gradingCompany||'Gradata')+' '+escapeHTML(i.grade||''):'')+'</div><div class="qty"><button data-action="minus" data-entry="'+escapeHTML(i.entryKey)+'">−</button><span>× '+i.quantity+'</span><button data-action="plus" data-entry="'+escapeHTML(i.entryKey)+'">＋</button></div><div class="inline-actions"><button type="button" data-action="details" data-entry="'+escapeHTML(i.entryKey)+'">Dettagli / modifica</button><button class="secondary" data-action="remove" data-entry="'+escapeHTML(i.entryKey)+'">Rimuovi</button></div></article>').join('')+'</div>'}
 document.getElementById('collection-list').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const i=collection.find(x=>x.entryKey===b.dataset.entry);if(!i)return;if(b.dataset.action==='details'){editCard(i);return}if(b.dataset.action==='plus')i.quantity++;if(b.dataset.action==='minus'){i.quantity--;if(i.quantity<1)collection=collection.filter(x=>x.entryKey!==i.entryKey)}if(b.dataset.action==='remove')collection=collection.filter(x=>x.entryKey!==i.entryKey);if(saveCollection()){renderStats();renderCollection()}});
@@ -1021,7 +1075,7 @@ openCardInfo=async function(lang,id,name){
 };
 // --- export / import ---
 document.getElementById('export-json')?.addEventListener('click',()=>{
-  const data={app:'DaQuiDex',exportedAt:new Date().toISOString(),collection,binders,wishlist,valueHistory:loadValueHistory()};
+  const data={app:'DaQuiDex',exportedAt:new Date().toISOString(),collection,binders,wishlist,valueHistory:loadValueHistory(),sealed:sgSealedItems(),graded:sgGradedItems()};
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
   a.download='daquidex-collezione.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 });
@@ -1045,14 +1099,15 @@ document.getElementById('import-json')?.addEventListener('change',async e=>{
     if(dedup.length>10000){alert('Import non riuscito: troppe voci (massimo 10.000).');return}
     if(!dedup.length&&!confirm('Attenzione: questo file contiene una collezione vuota. Importandolo cancellerai la collezione attuale'+(cloudReady?' anche dal cloud':'')+'. Continuare?'))return;
     if(!confirm('Importare '+dedup.length+' voci? La collezione attuale verrà sostituita'+(cloudReady?' e sincronizzata nel cloud':'' )+'. Prima salvo una copia di sicurezza su questo dispositivo.'))return;
-    try{localStorage.setItem('daqu dex_pre_import_backup_v1',JSON.stringify({collection,binders,wishlist,valueHistory:loadValueHistory(),savedAt:new Date().toISOString()}))}catch(err){alert('Import annullato: non riesco a salvare la copia di sicurezza su questo dispositivo.');return}
+    try{localStorage.setItem('daqu dex_pre_import_backup_v1',JSON.stringify({collection,binders,wishlist,valueHistory:loadValueHistory(),sealed:sgSealedItems(),graded:sgGradedItems(),savedAt:new Date().toISOString()}))}catch(err){alert('Import annullato: non riesco a salvare la copia di sicurezza su questo dispositivo.');return}
     collection=dedup;
     if(Array.isArray(data.binders))binders=[...new Map(data.binders.filter(b=>b&&b.id&&b.name).map(b=>[String(b.id),{id:String(b.id),name:String(b.name).slice(0,40)}])).values()];
     if(Array.isArray(data.wishlist))wishlist=data.wishlist.filter(w=>w&&(w.cardId||w.id)).map(w=>{const lang=['it','en','ja','zh-tw','zh-cn'].includes(w.language)?w.language:'it';const cardId=String(w.cardId||w.id).replace(/^[^:]+::/,'');return{...w,id:lang+'::'+cardId,cardId,language:lang,name:String(w.name||'Carta'),image:String(w.image||'')}});
     if(Array.isArray(data.valueHistory)){const vhMap=new Map();data.valueHistory.forEach(p=>{if(p&&/^\d{4}-\d{2}-\d{2}$/.test(p.date)&&p.date<=todayKey()&&typeof p.totalEur==='number'&&isFinite(p.totalEur)&&p.totalEur>=0)vhMap.set(p.date,p)});const vh=[...vhMap.values()].sort((a,b)=>a.date.localeCompare(b.date)).slice(-365);try{localStorage.setItem(VALUE_HISTORY_KEY,JSON.stringify(vh))}catch(err){}}
     /* valueHistory assente: mantieni lo storico attuale */
-    const savedOk=saveCollection()&&writeStore(BINDER_KEY,binders)&&writeStore(WISHLIST_KEY,wishlist);
-    renderStats();renderCollection();renderBinders();renderWishlist();refreshPrices();refreshWishlistPrices();
+    let sgSaved=true;if(Array.isArray(data.sealed))sgSaved=sgSave(SG_SEALED_KEY,sgNormalizeSealed(data.sealed))&&sgSaved;if(Array.isArray(data.graded))sgSaved=sgSave(SG_GRADED_KEY,sgNormalizeGraded(data.graded))&&sgSaved;
+    const savedOk=saveCollection()&&writeStore(BINDER_KEY,binders)&&writeStore(WISHLIST_KEY,wishlist)&&sgSaved;
+    renderStats();renderCollection();renderBinders();renderWishlist();if(typeof renderSealed==='function')renderSealed();if(typeof renderGraded==='function')renderGraded();if(typeof checkAchievements==='function')checkAchievements({silent:true});refreshPrices();refreshWishlistPrices();
     alert(savedOk?'Collezione importata.':'Import parzialmente riuscito: salvataggio locale non completato, controlla lo spazio del browser.');
   }catch(err){alert('Import non riuscito: '+err.message)}
 });
@@ -1593,7 +1648,7 @@ function appUpdateChanged(baseline,current){
 }
 /* NEWS-PURE-END */
 const NEWS_KEY='daqu dex_news_v1',NEWS_SETTINGS_KEY='daqu dex_settings_v1';
-const APP_VERSION='2026.12.13.1';
+const APP_VERSION='2026.12.13.2';
 /* Prodotti sigillati (box, ETB, buste): nessuna fonte gratuita affidabile trovata.
    Struttura pronta: quando ci sarà una fonte stabile, i prodotti andranno qui
    come {name,date,note} e compariranno nella sezione Novità senza altre modifiche. */
@@ -2289,6 +2344,436 @@ setTimeout(()=>{
     Promise.resolve(ensureExpansions()).then(()=>{checkAchievements({silent:achFirstThisSession});achBootstrapDone=true}).catch(()=>{achBootstrapDone=true});
   }else achBootstrapDone=true;
 },4000);
+
+
+// ===== PRODOTTI SIGILLATI (SEALED) + CARTE GRADATE =====
+const SG_SEALED_KEY='daqu dex_sealed_v1',SG_GRADED_KEY='daqu dex_graded_v1';
+const SG_CATEGORIES=[
+ ['booster','Booster / Busta','✉️'],['booster-box','Booster box / Display','📦'],
+ ['booster-bundle','Booster bundle','🎁'],['etb','Elite Trainer Box (ETB)','🧰'],
+ ['upc','Ultra Premium Collection (UPC)','👑'],['tripack','Tripack','3️⃣'],
+ ['duopack','Duopack','2️⃣'],['blister','Blister','🫧'],
+ ['build-battle','Build & Battle','⚔️'],['collection-box','Collection box','🗃️'],
+ ['tinbox','Tinbox','🥫'],['mini-tin','Mini Tin','🍬'],
+ ['deck','Deck / Mazzi','🃏'],['fun-pack','Fun Pack','🎉'],['altro','Altro','📦']];
+const SG_COMPANIES=['PSA','Beckett / BGS','CGC','SGC','AiGrading','Graad','TAG','ACE','PCA','Altra'];
+let sgSealedFilter='',sgSealedQuery='',sgSealedSort='value',sgSealedEditId=null,sgSealedPhoto='';
+let sgGradedQuery='',sgGradedEditId=null,sgGradedCard={cardId:'',setId:'',image:''};
+function sgStr(v,max){return String(v==null?'':v).slice(0,max||300)}
+function sgNum(v){const n=Number(v);return isFinite(n)&&n>=0?Math.round(n*100)/100:null}
+function sgQty(v){return Math.max(1,Math.min(9999,Math.floor(Number(v)||1)))}
+function sgId(){return 'sg-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9)}
+function sgCatName(id){const c=SG_CATEGORIES.find(x=>x[0]===id);return c?c[1]:'Altro'}
+function sgCatIcon(id){const c=SG_CATEGORIES.find(x=>x[0]===id);return c?c[2]:'📦'}
+function sgNormalizeSealed(list){
+  if(!Array.isArray(list))return[];
+  return list.slice(0,5000).filter(x=>x&&typeof x==='object'&&String(x.name||'').trim()).map(x=>({
+    id:sgStr(x.id||sgId(),80),name:sgStr(x.name,160).trim(),
+    category:SG_CATEGORIES.some(c=>c[0]===x.category)?x.category:'altro',
+    setName:sgStr(x.setName,160),language:sgStr(x.language||'Italiano',40),
+    quantity:sgQty(x.quantity),purchasePrice:sgNum(x.purchasePrice),
+    purchaseDate:/^\d{4}-\d{2}-\d{2}$/.test(x.purchaseDate||'')?x.purchaseDate:'',
+    valueEur:sgNum(x.valueEur),note:sgStr(x.note,500),
+    photo:(typeof x.photo==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(x.photo)&&x.photo.length<950000)?x.photo:''
+  }));
+}
+function sgNormalizeGraded(list){
+  if(!Array.isArray(list))return[];
+  return list.slice(0,5000).filter(x=>x&&typeof x==='object'&&String(x.name||'').trim()).map(x=>{
+    const grade=Math.max(1,Math.min(10,Number(x.grade)||10));
+    return{id:sgStr(x.id||sgId(),80),name:sgStr(x.name,160).trim(),
+      cardId:sgStr(x.cardId,100),setId:sgStr(x.setId,100),setName:sgStr(x.setName,160),
+      localId:sgStr(x.localId,30),image:sgStr(x.image,600),
+      company:sgStr(x.company||'Altra',60),grade:Math.round(grade*2)/2,
+      gradeLabel:sgStr(x.gradeLabel||sgGradeLabel(grade),60),
+      language:['it','en','ja','zh-tw','zh-cn'].includes(x.language)?x.language:'it',
+      variant:sgStr(x.variant||'Standard',80),cert:sgStr(x.cert,80),
+      quantity:sgQty(x.quantity),purchasePrice:sgNum(x.purchasePrice),
+      purchaseDate:/^\d{4}-\d{2}-\d{2}$/.test(x.purchaseDate||'')?x.purchaseDate:'',
+      valueEur:sgNum(x.valueEur),note:sgStr(x.note,500)};
+  });
+}
+function sgGradeLabel(g){
+  g=Number(g);
+  if(g>=10)return'GEM MINT';if(g>=9.5)return'MINT+';if(g>=9)return'MINT';
+  if(g>=8.5)return'NM-MT+';if(g>=8)return'NM-MT';if(g>=7.5)return'NM+';
+  if(g>=7)return'NM';if(g>=6)return'EX-MT';if(g>=5)return'EX';if(g>=4)return'VG-EX';
+  if(g>=3)return'VG';if(g>=2)return'GOOD';return'POOR';
+}
+function sgLoad(key,normalize){
+  try{return normalize(JSON.parse(localStorage.getItem(key)||'[]'))}catch(e){return[]}
+}
+function sgSave(key,items){
+  try{localStorage.setItem(key,JSON.stringify(items));return true}
+  catch(e){alert('Spazio di salvataggio pieno: la foto o i dati sono troppo grandi per questo browser. Riduci le foto o libera spazio e riprova.');return false}
+}
+function sgSealedItems(){return sgLoad(SG_SEALED_KEY,sgNormalizeSealed)}
+function sgGradedItems(){return sgLoad(SG_GRADED_KEY,sgNormalizeGraded)}
+function sgTotals(items){
+  let pieces=0,value=0,cost=0,bothValue=0,bothCost=0,hasValue=false,hasCost=false,hasBoth=false;
+  items.forEach(i=>{pieces+=i.quantity;
+    if(i.valueEur!=null){value+=i.valueEur*i.quantity;hasValue=true}
+    if(i.purchasePrice!=null){cost+=i.purchasePrice*i.quantity;hasCost=true}
+    if(i.valueEur!=null&&i.purchasePrice!=null){bothValue+=i.valueEur*i.quantity;bothCost+=i.purchasePrice*i.quantity;hasBoth=true}});
+  return{pieces,value,cost,hasValue,hasCost,gain:hasBoth?bothValue-bothCost:null};
+}
+function sgDateLabel(d){
+  if(!d)return'';const x=new Date(d+'T12:00:00');
+  return isNaN(x)?d:x.toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'numeric'});
+}
+function sgFlag(lang){return({'it':'🇮🇹','en':'🇬🇧','ja':'🇯🇵','zh-tw':'🇹🇼','zh-cn':'🇨🇳'})[lang]||'🌍'}
+function sgAfterChange(){
+  if(typeof renderStats==='function')renderStats();
+  if(typeof checkAchievements==='function')checkAchievements({userEvent:true});
+}
+/* --- Sealed --- */
+function sgSealedSetOptions(){
+  const dl=document.getElementById('sealed-set-list');if(!dl)return;
+  let data=(typeof expansionsData!=='undefined'&&expansionsData)||null;
+  if(!data&&typeof loadExpansionsCache==='function')data=loadExpansionsCache()?.data||null;
+  const names=new Set();
+  (data||[]).forEach(s=>(s.sets||[]).forEach(set=>{if(set.name)names.add(set.name)}));
+  dl.innerHTML=[...names].sort((a,b)=>a.localeCompare(b,'it')).map(n=>'<option value="'+escapeHTML(n)+'">').join('');
+}
+function renderSealed(){
+  const box=document.getElementById('sealed-content');if(!box)return;
+  sgSealedSetOptions();
+  const items=sgSealedItems(),t=sgTotals(items);
+  const byCat={};items.forEach(i=>{byCat[i.category]=(byCat[i.category]||0)+i.quantity});
+  let html='<div class="sg-summary"><div><small>La mia collezione sealed</small><strong>'+t.pieces+(t.pieces===1?' pezzo':' pezzi')+'</strong></div>'
+    +'<div><small>Valore stimato</small><strong>'+(t.hasValue?fmtEur(t.value):'— €')+'</strong></div>'
+    +'<div><small>Costo totale</small><strong>'+(t.hasCost?fmtEur(t.cost):'— €')+'</strong></div>'
+    +(t.gain!=null?'<div><small>'+(t.gain>=0?'Guadagno':'Perdita')+' stimato</small><strong class="'+(t.gain>=0?'sg-gain':'sg-loss')+'">'+(t.gain>=0?'+':'')+fmtEur(t.gain)+'</strong></div>':'')
+    +'</div>';
+  html+='<div class="sg-cat-grid">'+SG_CATEGORIES.map(c=>
+    '<button type="button" class="sg-cat'+(sgSealedFilter===c[0]?' active':'')+'" data-sg-cat="'+c[0]+'" aria-pressed="'+(sgSealedFilter===c[0])+'">'
+    +'<span class="sg-cat-icon" aria-hidden="true">'+c[2]+'</span><strong>'+escapeHTML(c[1])+'</strong>'
+    +'<small>'+(byCat[c[0]]||0)+' posseduti</small></button>').join('')+'</div>';
+  if(sgSealedFilter)html+='<button type="button" class="sg-clear" data-sg-cat="">✕ Mostra tutte le categorie</button>';
+  let list=items.filter(i=>(!sgSealedFilter||i.category===sgSealedFilter)
+    &&(!sgSealedQuery||(i.name+' '+sgCatName(i.category)+' '+i.setName+' '+i.language).toLowerCase().includes(sgSealedQuery)));
+  list.sort((a,b)=>sgSealedSort==='name'?a.name.localeCompare(b.name,'it')
+    :sgSealedSort==='date'?String(b.purchaseDate||'').localeCompare(String(a.purchaseDate||''))
+    :((b.valueEur||0)*b.quantity)-((a.valueEur||0)*a.quantity));
+  html+='<h2 class="sg-list-title">'+(sgSealedFilter?escapeHTML(sgCatName(sgSealedFilter)):'I tuoi prodotti sigillati')+'</h2>';
+  if(!list.length){
+    html+='<div class="empty"><div class="empty-icon">📦</div><h3>'+(items.length?'Nessun prodotto qui':'Nessun prodotto sealed ancora')+'</h3>'
+      +'<p>'+(items.length?'Prova a cambiare ricerca o categoria.':'Aggiungi il tuo primo ETB, UPC, display o busta sigillata.')+'</p></div>';
+  }else{
+    html+='<div class="sg-grid">'+list.map(i=>
+      '<article class="sg-card"><div class="sg-thumb">'+(i.photo?'<img src="'+i.photo+'" alt="'+escapeHTML(i.name)+'" loading="lazy">'
+        :'<span aria-hidden="true">'+sgCatIcon(i.category)+'</span>')+'</div>'
+      +'<div class="sg-card-body"><strong>'+escapeHTML(i.name)+'</strong>'
+      +'<small>'+escapeHTML(sgCatName(i.category))+(i.setName?' · '+escapeHTML(i.setName):'')+' · '+escapeHTML(i.language)+'</small>'
+      +(i.purchaseDate?'<small>Acquistato il '+escapeHTML(sgDateLabel(i.purchaseDate))+'</small>':'')
+      +(i.note?'<small>'+escapeHTML(i.note)+'</small>':'')
+      +'<div class="sg-value">'+(i.valueEur!=null?fmtEur(i.valueEur*i.quantity)+(i.quantity>1?' <small>('+fmtEur(i.valueEur)+' × '+i.quantity+')</small>':''):'valore n/d')+'</div>'
+      +(i.purchasePrice!=null?'<small>Costo: '+fmtEur(i.purchasePrice*i.quantity)+'</small>':'')
+      +'<div class="sg-actions"><span class="sg-qty"><button type="button" data-sg-sealed-dec="'+i.id+'" aria-label="Diminuisci quantità">−</button><b>×'+i.quantity+'</b><button type="button" data-sg-sealed-inc="'+i.id+'" aria-label="Aumenta quantità">＋</button></span>'
+      +'<button type="button" data-sg-sealed-edit="'+i.id+'">✏️ Modifica</button>'
+      +'<button type="button" data-sg-sealed-del="'+i.id+'" aria-label="Elimina prodotto">🗑️</button></div>'
+      +'</div></article>').join('')+'</div>';
+  }
+  box.innerHTML=html;
+}
+function sgOpenSealedForm(item){
+  sgSealedEditId=item?item.id:null;sgSealedPhoto=item?item.photo:'';
+  const f=document.getElementById('sealed-form');f.hidden=false;
+  document.getElementById('sealed-form-title').textContent=item?'Modifica prodotto sealed':'Aggiungi prodotto sealed';
+  const set=(id,v)=>{document.getElementById(id).value=v==null?'':v};
+  set('sealed-name',item?.name);set('sealed-category',item?.category||'etb');
+  set('sealed-set',item?.setName);set('sealed-language',item?.language||'Italiano');
+  set('sealed-qty',item?.quantity||1);set('sealed-purchase',item?.purchasePrice);
+  set('sealed-date',item?.purchaseDate);set('sealed-value',item?.valueEur);set('sealed-note',item?.note);
+  document.getElementById('sealed-photo').value='';
+  sgSealedPhotoPreview();
+  f.scrollIntoView({behavior:'smooth',block:'start'});
+  document.getElementById('sealed-name').focus({preventScroll:true});
+}
+function sgSealedPhotoPreview(){
+  const p=document.getElementById('sealed-photo-preview');
+  p.innerHTML=sgSealedPhoto?'<img src="'+sgSealedPhoto+'" alt="Anteprima foto prodotto"><button type="button" id="sealed-photo-remove">Rimuovi foto</button>'
+    :'<small>Foto facoltativa: viene ridimensionata e salvata solo su questo dispositivo. Troppe foto possono riempire lo spazio del browser.</small>';
+  document.getElementById('sealed-photo-remove')?.addEventListener('click',()=>{sgSealedPhoto='';sgSealedPhotoPreview()});
+}
+function sgCompressPhoto(file){
+  return new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>{
+      URL.revokeObjectURL(url);
+      let scale=Math.min(1,900/Math.max(img.width,img.height));
+      const make=(s,q)=>{const c=document.createElement('canvas');
+        c.width=Math.max(1,Math.round(img.width*s));c.height=Math.max(1,Math.round(img.height*s));
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)};
+      let out=make(scale,.72);
+      while(out.length>450000&&scale>.2){scale*=.75;out=make(scale,.65)}
+      if(out.length>700000){reject(Error('foto troppo grande anche dopo la compressione'));return}
+      resolve(out);
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('foto non leggibile'))};
+    img.src=url;
+  });
+}
+/* --- Gradate --- */
+function sgBestGraded(items){
+  return [...items].sort((a,b)=>(b.grade-a.grade)||((b.valueEur||0)-(a.valueEur||0)))[0]||null;
+}
+function renderGraded(){
+  const box=document.getElementById('graded-content');if(!box)return;
+  const items=sgGradedItems(),t=sgTotals(items),best=sgBestGraded(items);
+  let html='<div class="sg-graded-summary"><div><small>Carte valutate</small><strong>'+t.pieces+'</strong>'
+    +(best?'<p>Voto migliore<br><b>'+escapeHTML(best.company)+' '+String(best.grade).replace('.',',')+'</b></p>':'<p>Nessuna carta gradata ancora.</p>')
+    +'</div><div><small>Valore totale gradate</small><strong>'+(t.hasValue?fmtEur(t.value):'— €')+'</strong>'
+    +(t.gain!=null?'<p>'+(t.gain>=0?'Guadagno':'Perdita')+' stimato<br><b class="'+(t.gain>=0?'sg-gain':'sg-loss')+'">'+(t.gain>=0?'+':'')+fmtEur(t.gain)+'</b></p>':'')
+    +'</div>'+(best&&best.image?'<img src="'+escapeHTML(best.image)+'" alt="'+escapeHTML(best.name)+'" loading="lazy">':'')+'</div>';
+  const filtered=items.filter(i=>!sgGradedQuery
+    ||(i.name+' '+i.company+' '+i.setName+' '+i.localId).toLowerCase().includes(sgGradedQuery));
+  if(!filtered.length){
+    html+='<div class="empty"><div class="empty-icon">🏅</div><h3>'+(items.length?'Nessuna carta trovata':'Nessuna carta gradata ancora')+'</h3>'
+      +'<p>'+(items.length?'Prova con un altro nome o casa di gradazione.':'Aggiungi la tua prima carta gradata: PSA, AiGrading, CGC e le altre case sono divise in sezioni.')+'</p></div>';
+  }
+  const order=[...SG_COMPANIES.filter(c=>c!=='Altra')];
+  const companies=[...new Set(filtered.map(i=>i.company))]
+    .sort((a,b)=>{const ia=order.indexOf(a),ib=order.indexOf(b);
+      return(ia<0?99:ia)-(ib<0?99:ib)||a.localeCompare(b,'it')});
+  companies.forEach(company=>{
+    const group=filtered.filter(i=>i.company===company),gt=sgTotals(group);
+    html+='<section class="sg-company"><div class="sg-company-head"><h2>'+escapeHTML(company)+'</h2>'
+      +'<small>'+gt.pieces+(gt.pieces===1?' carta':' carte')+(gt.hasValue?' · '+fmtEur(gt.value):'')+'</small></div>'
+      +'<div class="sg-grid">'+group.map(i=>{
+        const inCollection=i.cardId&&collection.some(c=>String(c.cardId)===String(i.cardId));
+        return '<article class="sg-card sg-graded-card"><div class="sg-thumb sg-card-thumb">'
+          +(i.image?'<img src="'+escapeHTML(i.image)+'" alt="'+escapeHTML(i.name)+'" loading="lazy">':'<span aria-hidden="true">🏅</span>')
+          +'<span class="sg-badges"><b>'+escapeHTML(i.company)+'</b><b>'+String(i.grade).replace('.',',')+' '+escapeHTML(i.gradeLabel)+'</b>'
+          +'<b>'+sgFlag(i.language)+' '+escapeHTML(i.variant||'Standard')+'</b></span></div>'
+          +'<div class="sg-card-body"><strong>'+escapeHTML(i.name)+'</strong>'
+          +'<small>'+escapeHTML([i.setName,i.localId].filter(Boolean).join(' · ')||'Set non specificato')+'</small>'
+          +(i.cert?'<small>Certificato: '+escapeHTML(i.cert)+'</small>':'')
+          +(inCollection?'<small class="sg-linked">✓ Anche in collezione</small>':'')
+          +(i.note?'<small>'+escapeHTML(i.note)+'</small>':'')
+          +'<div class="sg-value">'+(i.valueEur!=null?fmtEur(i.valueEur*i.quantity)+(i.quantity>1?' <small>('+fmtEur(i.valueEur)+' × '+i.quantity+')</small>':''):'valore n/d')+'</div>'
+          +(i.purchasePrice!=null||i.purchaseDate?'<small>'+[i.purchasePrice!=null?'Prezzo: '+fmtEur(i.purchasePrice*i.quantity):'',i.purchaseDate?'Data: '+sgDateLabel(i.purchaseDate):''].filter(Boolean).join(' · ')+'</small>':'')
+          +'<div class="sg-actions"><button type="button" data-sg-graded-copy="'+i.id+'">＋ Aggiungi una copia</button>'
+          +(i.quantity>1?'<button type="button" data-sg-graded-dec="'+i.id+'" aria-label="Diminuisci copie">−</button><b>×'+i.quantity+'</b>':'')
+          +'<button type="button" data-sg-graded-edit="'+i.id+'">✏️</button>'
+          +'<button type="button" data-sg-graded-del="'+i.id+'" aria-label="Elimina carta gradata">🗑️</button></div>'
+          +'</div></article>'}).join('')+'</div></section>';
+  });
+  box.innerHTML=html;
+}
+function sgFillCollectionSelect(){
+  const sel=document.getElementById('graded-from-collection');if(!sel)return;
+  sel.innerHTML='<option value="">Scegli una carta dalla collezione…</option>'
+    +collection.map((c,idx)=>'<option value="'+idx+'">'+escapeHTML(c.name)
+      +(c.setName?' · '+escapeHTML(c.setName):'')+(c.localId?' '+escapeHTML(c.localId):'')
+      +' · '+escapeHTML(c.variantLabel||'')+'</option>').join('');
+}
+function sgOpenGradedForm(item){
+  sgGradedEditId=item?item.id:null;
+  sgGradedCard={cardId:item?.cardId||'',setId:item?.setId||'',image:item?.image||''};
+  const f=document.getElementById('graded-form');f.hidden=false;
+  document.getElementById('graded-form-title').textContent=item?'Modifica carta gradata':'Aggiungi carta gradata';
+  const set=(id,v)=>{document.getElementById(id).value=v==null?'':v};
+  set('graded-name',item?.name);set('graded-set',item?.setName);set('graded-number',item?.localId);
+  const known=SG_COMPANIES.includes(item?.company);
+  set('graded-company',item?(known?item.company:'Altra'):'AiGrading');
+  set('graded-company-other',item&&!known?item.company:'');
+  document.getElementById('graded-company-other-wrap').hidden=!(item&&!known);
+  set('graded-grade',item?.grade||9.5);
+  const label=document.getElementById('graded-label');
+  label.value=item?.gradeLabel||sgGradeLabel(item?.grade||9.5);label.dataset.auto=item?'':'1';
+  set('graded-language',item?.language||'it');set('graded-variant',item?.variant||'Standard');
+  set('graded-cert',item?.cert);set('graded-qty',item?.quantity||1);
+  set('graded-purchase',item?.purchasePrice);set('graded-date',item?.purchaseDate);
+  set('graded-value',item?.valueEur);set('graded-note',item?.note);
+  set('graded-search','');document.getElementById('graded-results').innerHTML='';
+  sgFillCollectionSelect();sgGradedPreview();
+  f.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function sgGradedPreview(){
+  const p=document.getElementById('graded-preview');
+  const name=document.getElementById('graded-name').value.trim();
+  p.innerHTML=sgGradedCard.image?'<img src="'+escapeHTML(sgGradedCard.image)+'" alt="'+escapeHTML(name||'Carta gradata')+'"><span>'+escapeHTML(name||'Carta scelta')+'</span>'
+    :'<small>Cerca la carta nel catalogo, sceglila dalla collezione oppure inserisci nome, set e numero a mano.</small>';
+}
+async function sgSearchGraded(){
+  const term=document.getElementById('graded-search').value.trim();
+  const box=document.getElementById('graded-results');
+  if(term.length<2){box.innerHTML='<p class="subtle">Scrivi almeno 2 lettere.</p>';return}
+  box.innerHTML='<p class="subtle">Ricerca nel catalogo italiano…</p>';
+  try{
+    const r=await fetch(API+'/it/cards?name='+encodeURIComponent(term));
+    if(!r.ok)throw Error('catalogo non disponibile');
+    const data=await r.json();
+    if(!Array.isArray(data)||!data.length){box.innerHTML='<p class="subtle">Nessuna carta trovata: puoi inserirla a mano qui sotto.</p>';return}
+    box.innerHTML=data.slice(0,24).map(c=>'<button type="button" class="sg-result" data-sg-pick="'+escapeHTML(c.id)+'">'
+      +(c.image?'<img src="'+escapeHTML(cardImage(c))+'" alt="" loading="lazy">':'<span>🏅</span>')
+      +'<span><strong>'+escapeHTML(c.name||'Carta')+'</strong><small>'+escapeHTML(c.localId||'')+'</small></span></button>').join('');
+    box.querySelectorAll('[data-sg-pick]').forEach(btn=>btn.addEventListener('click',async()=>{
+      btn.disabled=true;
+      try{
+        const d=await fetchCardDetail('it',btn.dataset.sgPick);
+        sgGradedCard={cardId:d.id,setId:d.set?.id||'',image:cardImage(d)};
+        document.getElementById('graded-name').value=d.name||'';
+        document.getElementById('graded-set').value=d.set?.name||'';
+        document.getElementById('graded-number').value=d.localId||'';
+        box.innerHTML='<p class="subtle">✓ Carta scelta dal catalogo.</p>';sgGradedPreview();
+      }catch(e){box.innerHTML='<p class="subtle">Carta non caricabile: inseriscila a mano qui sotto.</p>'}
+    }));
+  }catch(e){box.innerHTML='<p class="subtle">Ricerca non riuscita (connessione?): inserisci la carta a mano qui sotto.</p>'}
+}
+/* --- eventi --- */
+document.getElementById('sealed-add')?.addEventListener('click',()=>sgOpenSealedForm(null));
+document.getElementById('graded-add')?.addEventListener('click',()=>sgOpenGradedForm(null));
+document.getElementById('sealed-search')?.addEventListener('input',e=>{sgSealedQuery=e.target.value.trim().toLowerCase();renderSealed()});
+document.getElementById('sealed-sort')?.addEventListener('change',e=>{sgSealedSort=e.target.value;renderSealed()});
+document.getElementById('graded-search-filter')?.addEventListener('input',e=>{sgGradedQuery=e.target.value.trim().toLowerCase();renderGraded()});
+document.getElementById('sealed-cancel')?.addEventListener('click',()=>{document.getElementById('sealed-form').hidden=true;sgSealedEditId=null});
+document.getElementById('graded-cancel')?.addEventListener('click',()=>{document.getElementById('graded-form').hidden=true;sgGradedEditId=null});
+document.getElementById('sealed-photo')?.addEventListener('change',async e=>{
+  const file=e.target.files[0];if(!file)return;
+  try{sgSealedPhoto=await sgCompressPhoto(file);sgSealedPhotoPreview()}
+  catch(err){alert('Foto non aggiunta: '+err.message+'. Puoi salvare il prodotto senza foto.')}
+});
+document.getElementById('sealed-save')?.addEventListener('click',()=>{
+  const name=document.getElementById('sealed-name').value.trim();
+  if(!name){alert('Scrivi il nome del prodotto sealed.');return}
+  const items=sgSealedItems();
+  const item=sgNormalizeSealed([{id:sgSealedEditId||sgId(),name,
+    category:document.getElementById('sealed-category').value,
+    setName:document.getElementById('sealed-set').value.trim(),
+    language:document.getElementById('sealed-language').value,
+    quantity:document.getElementById('sealed-qty').value,
+    purchasePrice:document.getElementById('sealed-purchase').value===''?null:document.getElementById('sealed-purchase').value,
+    purchaseDate:document.getElementById('sealed-date').value,
+    valueEur:document.getElementById('sealed-value').value===''?null:document.getElementById('sealed-value').value,
+    note:document.getElementById('sealed-note').value.trim(),photo:sgSealedPhoto}])[0];
+  const idx=items.findIndex(i=>i.id===item.id);
+  if(idx>=0)items[idx]=item;else items.unshift(item);
+  if(!sgSave(SG_SEALED_KEY,items))return;
+  document.getElementById('sealed-form').hidden=true;sgSealedEditId=null;
+  renderSealed();sgAfterChange();
+});
+document.getElementById('sealed-content')?.addEventListener('click',e=>{
+  const cat=e.target.closest('[data-sg-cat]');
+  if(cat){sgSealedFilter=cat.dataset.sgCat;renderSealed();
+    document.querySelector('.sg-list-title')?.scrollIntoView({behavior:'smooth'});return}
+  const items=sgSealedItems();
+  const inc=e.target.closest('[data-sg-sealed-inc]'),dec=e.target.closest('[data-sg-sealed-dec]'),
+    edit=e.target.closest('[data-sg-sealed-edit]'),del=e.target.closest('[data-sg-sealed-del]');
+  if(edit){sgOpenSealedForm(items.find(i=>i.id===edit.dataset.sgSealedEdit));return}
+  const id=inc?.dataset.sgSealedInc||dec?.dataset.sgSealedDec||del?.dataset.sgSealedDel;
+  if(!id)return;
+  const item=items.find(i=>i.id===id);if(!item)return;
+  if(inc)item.quantity=sgQty(item.quantity+1);
+  if(dec){if(item.quantity<=1){if(!confirm('Quantità a zero: eliminare “'+item.name+'” dai sealed?'))return;
+      items.splice(items.indexOf(item),1)}else item.quantity--}
+  if(del){if(!confirm('Eliminare “'+item.name+'” dai prodotti sigillati?'))return;
+    items.splice(items.indexOf(item),1)}
+  if(sgSave(SG_SEALED_KEY,items)){renderSealed();sgAfterChange()}
+});
+document.getElementById('graded-company')?.addEventListener('change',e=>{
+  document.getElementById('graded-company-other-wrap').hidden=e.target.value!=='Altra'});
+document.getElementById('graded-grade')?.addEventListener('change',e=>{
+  const label=document.getElementById('graded-label');
+  if(!label.value||label.dataset.auto)label.value=sgGradeLabel(e.target.value)});
+document.getElementById('graded-label')?.addEventListener('input',e=>{e.target.dataset.auto=''});
+document.getElementById('graded-search-btn')?.addEventListener('click',sgSearchGraded);
+document.getElementById('graded-search')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sgSearchGraded()}});
+document.getElementById('graded-from-collection')?.addEventListener('change',e=>{
+  const c=collection[Number(e.target.value)];if(!c)return;
+  sgGradedCard={cardId:c.cardId||'',setId:c.setId||'',image:c.image||''};
+  document.getElementById('graded-name').value=c.name||'';
+  document.getElementById('graded-set').value=c.setName||String(c.meta||'').split('·')[0].trim();
+  document.getElementById('graded-number').value=c.localId||'';
+  document.getElementById('graded-language').value=c.language||'it';
+  document.getElementById('graded-variant').value=c.variantLabel||'Standard';
+  sgGradedPreview();
+});
+document.getElementById('graded-name')?.addEventListener('input',sgGradedPreview);
+document.getElementById('graded-save')?.addEventListener('click',()=>{
+  const name=document.getElementById('graded-name').value.trim();
+  if(!name){alert('Scrivi o scegli il nome della carta gradata.');return}
+  let company=document.getElementById('graded-company').value;
+  if(company==='Altra')company=document.getElementById('graded-company-other').value.trim()||'Altra';
+  const items=sgGradedItems();
+  const item=sgNormalizeGraded([{id:sgGradedEditId||sgId(),name,
+    cardId:sgGradedCard.cardId,setId:sgGradedCard.setId,image:sgGradedCard.image,
+    setName:document.getElementById('graded-set').value.trim(),
+    localId:document.getElementById('graded-number').value.trim(),company,
+    grade:document.getElementById('graded-grade').value,
+    gradeLabel:document.getElementById('graded-label').value.trim(),
+    language:document.getElementById('graded-language').value,
+    variant:document.getElementById('graded-variant').value.trim()||'Standard',
+    cert:document.getElementById('graded-cert').value.trim(),
+    quantity:document.getElementById('graded-qty').value,
+    purchasePrice:document.getElementById('graded-purchase').value===''?null:document.getElementById('graded-purchase').value,
+    purchaseDate:document.getElementById('graded-date').value,
+    valueEur:document.getElementById('graded-value').value===''?null:document.getElementById('graded-value').value,
+    note:document.getElementById('graded-note').value.trim()}])[0];
+  const idx=items.findIndex(i=>i.id===item.id);
+  if(idx>=0)items[idx]=item;else items.unshift(item);
+  if(!sgSave(SG_GRADED_KEY,items))return;
+  document.getElementById('graded-form').hidden=true;sgGradedEditId=null;
+  renderGraded();sgAfterChange();
+});
+document.getElementById('graded-content')?.addEventListener('click',e=>{
+  const items=sgGradedItems();
+  const copy=e.target.closest('[data-sg-graded-copy]'),dec=e.target.closest('[data-sg-graded-dec]'),
+    edit=e.target.closest('[data-sg-graded-edit]'),del=e.target.closest('[data-sg-graded-del]');
+  if(edit){sgOpenGradedForm(items.find(i=>i.id===edit.dataset.sgGradedEdit));return}
+  const id=copy?.dataset.sgGradedCopy||dec?.dataset.sgGradedDec||del?.dataset.sgGradedDel;
+  if(!id)return;
+  const item=items.find(i=>i.id===id);if(!item)return;
+  if(copy)item.quantity=sgQty(item.quantity+1);
+  if(dec)item.quantity=Math.max(1,item.quantity-1);
+  if(del){if(!confirm('Eliminare la carta gradata “'+item.name+'” ('+item.company+' '+item.grade+')?'))return;
+    items.splice(items.indexOf(item),1)}
+  if(sgSave(SG_GRADED_KEY,items)){renderGraded();sgAfterChange()}
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-sg-view]');
+  if(b)showView(b.dataset.sgView);
+});
+/* statistiche home: sealed + gradate */
+const _renderStatsSG=renderStats;
+renderStats=function(){
+  _renderStatsSG();
+  const el=document.getElementById('home-stats');if(!el)return;
+  const sealed=sgSealedItems(),graded=sgGradedItems();
+  const st=sgTotals(sealed),gt=sgTotals(graded),best=sgBestGraded(graded);
+  const div=document.createElement('div');div.className='stats sg-home-stats';
+  div.innerHTML='<button type="button" class="stat sg-stat-btn" data-sg-view="sealed"><span class="stat-label">📦 Prodotti sigillati</span>'
+    +'<span class="stat-value">'+st.pieces+'</span><small>'+(st.hasValue?fmtEur(st.value):'Tocca per aggiungere sealed')+'</small></button>'
+    +'<button type="button" class="stat sg-stat-btn" data-sg-view="graded"><span class="stat-label">🏅 Carte gradate</span>'
+    +'<span class="stat-value">'+gt.pieces+'</span><small>'+(best?'Voto migliore: '+escapeHTML(best.company)+' '+String(best.grade).replace('.',','):'Tocca per aggiungere gradate')+'</small></button>';
+  el.appendChild(div);
+};
+/* obiettivi sealed/gradate, primo calcolo silenzioso */
+if(typeof ACH_CATEGORIES!=='undefined'&&!ACH_CATEGORIES.includes('Sealed e gradate'))ACH_CATEGORIES.push('Sealed e gradate');
+const _achMetricsSG=achMetricsFrom;
+achMetricsFrom=function(input){
+  const m=_achMetricsSG(input);
+  const sealed=sgSealedItems(),graded=sgGradedItems();
+  m.sealed=sealed.reduce((s,i)=>s+i.quantity,0);
+  m.graded=graded.reduce((s,i)=>s+i.quantity,0);
+  m.graded10=graded.filter(i=>i.grade>=10).reduce((s,i)=>s+i.quantity,0);
+  return m;
+};
+const _achDefinitionsSG=achDefinitions;
+achDefinitions=function(m){
+  const list=_achDefinitionsSG(m);
+  const A=(id,icon,name,desc,current,target)=>({id,cat:'Sealed e gradate',icon,name,desc,current,target,unit:''});
+  list.push(
+    A('graded-1','🏅','Prima gradata','Aggiungi la tua prima carta gradata.',m.graded||0,1),
+    A('graded-5','🪙','Cinque in teca','Raggiungi 5 carte gradate.',m.graded||0,5),
+    A('graded-10','💎','Voto dieci!','Possiedi una carta gradata con voto 10.',m.graded10||0,1),
+    A('sealed-1','📦','Primo sealed','Aggiungi il tuo primo prodotto sigillato. Aprirlo? Mai!',m.sealed||0,1),
+    A('sealed-10','🏦','Dieci sigillati','Raggiungi 10 prodotti sealed in collezione.',m.sealed||0,10)
+  );
+  return list;
+};
+checkAchievements({silent:true});
 
 // avvio: statistiche + prezzi in background
 renderStats();renderCollection();renderWishlist();setTimeout(()=>refreshPrices(),600);setTimeout(()=>refreshWishlistPrices(),900);
