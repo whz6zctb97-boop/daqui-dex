@@ -36,6 +36,24 @@ label.big-btn{cursor:pointer;text-align:center;box-sizing:border-box;-webkit-tap
 .lang-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
 .lang-chips span{padding:5px 9px;border:1px solid var(--line);border-radius:999px;font-size:11px;color:var(--muted)}
 .lang-chips b{color:var(--text)}
+.set-progress{padding:0 15px 13px}
+.set-progress-top{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);margin-bottom:7px}
+.set-progress-top b{color:var(--yellow);font-size:14px}
+.progress-bar{height:10px;border-radius:999px;background:#17191d;border:1px solid var(--line);overflow:hidden}
+.progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--yellow),#ffb02e);transition:width .4s}
+.progress-fill.complete{background:linear-gradient(90deg,#34d399,#a3e635)}
+.set-actions{display:flex;gap:8px;margin-top:10px}
+.set-actions button{flex:1;padding:11px;border:1px solid var(--line);border-radius:11px;background:var(--raised);color:var(--text);font-weight:800;font-size:13px}
+.set-actions button:disabled{opacity:.5}
+.missing-list{display:grid;gap:9px;margin-top:12px}
+.missing-row{display:flex;gap:11px;align-items:center;padding:9px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
+.missing-row .image-wrap{width:52px;height:72px;flex:0 0 52px}
+.missing-info{flex:1;min-width:0}
+.missing-info strong{display:block;font-size:13px}
+.missing-info small{color:var(--muted);font-size:11px}
+.missing-btns{display:flex;flex-direction:column;gap:6px}
+.missing-btns button{padding:8px 10px;border:0;border-radius:9px;background:var(--yellow);color:#17191d;font-size:11px;font-weight:850;white-space:nowrap}
+.missing-btns button.alt{background:#414650;color:#fff}
 </style>
 </head>
 <body><div class="app"><header><div class="brand">DaQui<span>Dex</span></div><button class="avatar" data-view="profile" aria-label="Profilo">⚡</button></header><main>
@@ -310,6 +328,130 @@ async function refreshPrices(force=false){
   priceRefreshing=false;
   if(changed){saveCollection();renderStats();if(document.getElementById('collection').classList.contains('active'))renderCollection()}
 }
+// --- completamento set ---
+const SET_CACHE_KEY='daqu dex_set_cache_v1',SET_CACHE_TTL=7*24*3600*1000;
+const setDataCache=new Map(),setDataPending=new Set();
+function loadSetCacheStore(){try{return JSON.parse(localStorage.getItem(SET_CACHE_KEY)||'{}')}catch(e){return{}}}
+function saveSetCacheStore(store){try{localStorage.setItem(SET_CACHE_KEY,JSON.stringify(store))}catch(e){/* cache piena: pazienza */}}
+function normLocalId(v){return String(v||'').toUpperCase().replace(/^0+(?=\d)/,'')}
+function setGroupKey(i){return (i.setId||entrySetName(i))+'|'+(i.language||'it')}
+function groupSetInfo(list){
+  const lang=list[0]?.language||'it';
+  const ids={};list.forEach(i=>{if(i.setId)ids[i.setId]=(ids[i.setId]||0)+1});
+  const setId=Object.entries(ids).sort((a,b)=>b[1]-a[1])[0]?.[0]||'';
+  const ownedLocal=new Set(),ownedCard=new Set();
+  list.forEach(i=>{if(i.localId)ownedLocal.add(normLocalId(i.localId));if(i.cardId)ownedCard.add(String(i.cardId))});
+  return{lang,setId,unique:ownedLocal.size||ownedCard.size,ownedLocal,ownedCard};
+}
+function cachedSetData(lang,setId){
+  const key=lang+'::'+setId;
+  if(setDataCache.has(key))return setDataCache.get(key);
+  const store=loadSetCacheStore(),hit=store[key];
+  if(hit&&Date.now()-hit.savedAt<SET_CACHE_TTL){setDataCache.set(key,hit.data);return hit.data}
+  return undefined;
+}
+function ensureSetData(lang,setId){
+  if(!setId)return;
+  const key=lang+'::'+setId;
+  if(cachedSetData(lang,setId)!==undefined||setDataPending.has(key))return;
+  setDataPending.add(key);
+  fetch(API+'/'+lang+'/sets/'+encodeURIComponent(setId)).then(async r=>{
+    if(!r.ok)throw Error('set non trovato');
+    const d=await r.json();
+    const data={name:d.name||'',total:d.cardCount?.total||(d.cards||[]).length,official:d.cardCount?.official||null,
+      cards:(d.cards||[]).map(c=>({id:String(c.id),localId:String(c.localId||''),name:String(c.name||''),image:c.image||''}))};
+    setDataCache.set(key,data);
+    const store=loadSetCacheStore();store[key]={savedAt:Date.now(),data};saveSetCacheStore(store);
+  }).catch(()=>{setDataCache.set(key,null)}).finally(()=>{
+    setDataPending.delete(key);
+    renderStats();
+    if(document.getElementById('collection').classList.contains('active'))renderCollection();
+  });
+}
+function completionOf(list){
+  const info=groupSetInfo(list);
+  if(!info.setId)return{...info,state:'noid'};
+  const data=cachedSetData(info.lang,info.setId);
+  if(data===undefined){ensureSetData(info.lang,info.setId);return{...info,state:'loading'}}
+  if(!data||!data.total)return{...info,state:'unavailable'};
+  const ownedInSet=data.cards.filter(c=>info.ownedCard.has(c.id)||info.ownedLocal.has(normLocalId(c.localId))).length;
+  const unique=Math.min(ownedInSet||info.unique,data.total);
+  return{...info,state:'ok',data,unique,total:data.total,percent:Math.min(100,unique/data.total*100)};
+}
+function completionHTML(list){
+  const c=completionOf(list);
+  if(c.state==='noid')return '<div class="set-progress"><div class="set-progress-top"><span>Completamento set</span><span>totale non disponibile</span></div></div>';
+  if(c.state==='loading')return '<div class="set-progress"><div class="set-progress-top"><span>Completamento set</span><span>carico il totale del set…</span></div></div>';
+  if(c.state==='unavailable')return '<div class="set-progress"><div class="set-progress-top"><span>Completamento set</span><span>totale non disponibile</span></div></div>';
+  const pct=c.percent>=100?'100':c.percent.toFixed(c.percent<10?1:0).replace('.',',');
+  const missing=c.total-c.unique;
+  return '<div class="set-progress"><div class="set-progress-top"><span><b>'+c.unique+'/'+c.total+'</b> carte uniche · catalogo '+escapeHTML(languageName(c.lang))+'</span><b>'+pct+'%</b></div>'
+    +'<div class="progress-bar" role="progressbar" aria-valuenow="'+Math.round(c.percent)+'" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill'+(c.percent>=100?' complete':'')+'" style="width:'+c.percent+'%"></div></div>'
+    +'<div class="set-actions"><button type="button" data-missing="'+escapeHTML(c.lang)+'::'+escapeHTML(c.setId)+'">🧩 Carte mancanti ('+missing+')</button></div></div>';
+}
+function homeCompletionHTML(){
+  if(!collection.length)return'';
+  const groups=new Map();collection.forEach(i=>{const k=setGroupKey(i);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(i)});
+  const done=[...groups.entries()].map(([k,list])=>({name:entrySetName(list[0]),c:completionOf(list)})).filter(x=>x.c.state==='ok');
+  if(!done.length)return'';
+  const avg=done.reduce((s,x)=>s+x.c.percent,0)/done.length;
+  const near=done.filter(x=>x.c.percent<100).sort((a,b)=>b.c.percent-a.c.percent)[0]||done[0];
+  const fmt=v=>v.toFixed(v<10&&v%1?1:0).replace('.',',')+'%';
+  return '<div class="stats" style="margin-top:12px">'
+    +'<div class="stat"><div class="stat-label">Set più vicino al completamento</div><div class="stat-value" style="font-size:16px">'+escapeHTML(near.name)+'<div class="price">'+near.c.unique+'/'+near.c.total+' · '+fmt(near.c.percent)+'</div></div></div>'
+    +'<div class="stat"><div class="stat-label">Completamento medio set</div><div class="stat-value accent">'+fmt(avg)+'</div><div class="price nd">su '+done.length+' set con totale noto</div></div></div>';
+}
+// --- carte mancanti ---
+let missingContext=null;
+function openMissing(lang,setId){
+  const list=collection.filter(i=>(i.language||'it')===lang&&i.setId===setId);
+  const c=completionOf(list.length?list:[{language:lang,setId}]);
+  if(c.state!=='ok'){openModal('Carte mancanti','<p class="subtle">Totale del set non disponibile al momento. Riprova con una connessione attiva.</p>');return}
+  const missing=c.data.cards.filter(card=>!(c.ownedCard.has(card.id)||c.ownedLocal.has(normLocalId(card.localId))));
+  missingContext={lang,setId,missing};
+  openModal('Mancanti · '+(c.data.name||setId),
+    '<p class="subtle">Hai '+c.unique+' di '+c.total+' carte ('+c.percent.toFixed(0)+'%). Ti mancano '+missing.length+' carte nel catalogo '+escapeHTML(languageName(lang))+'. Aggiungile ai desideri o direttamente alla collezione.</p>'
+    +'<input class="search" id="missing-search" type="search" placeholder="Cerca per nome o numero…" style="margin-top:10px">'
+    +'<div class="missing-list" id="missing-list"></div>');
+  renderMissingList('');
+  document.getElementById('missing-search').addEventListener('input',e=>renderMissingList(e.target.value.trim().toLowerCase()));
+}
+function renderMissingList(term){
+  const box=document.getElementById('missing-list');if(!box||!missingContext)return;
+  const {lang,missing}=missingContext;
+  const rows=missing.filter(c=>!term||c.name.toLowerCase().includes(term)||normLocalId(c.localId).toLowerCase()===term.replace(/^0+(?=\d)/,'')||c.localId.toLowerCase().includes(term));
+  box.innerHTML=rows.length?rows.map(c=>{
+    const wished=wishlist.some(w=>w.id===lang+'::'+c.id);
+    return '<div class="missing-row">'+imageMarkup(c.image?cardImage(c):'',c.name)
+      +'<div class="missing-info"><strong>'+escapeHTML(c.name)+'</strong><small>N. '+escapeHTML(c.localId)+' · '+escapeHTML(languageName(lang))+'</small></div>'
+      +'<div class="missing-btns"><button type="button" data-missing-add="'+escapeHTML(c.id)+'">＋ Collezione</button>'
+      +'<button type="button" class="alt" data-missing-wish="'+escapeHTML(c.id)+'" data-missing-name="'+escapeHTML(c.name)+'" data-missing-image="'+escapeHTML(c.image?cardImage(c):'')+'">'+(wished?'✓ Desideri':'☆ Desideri')+'</button></div></div>';
+  }).join(''):'<p class="subtle">Nessuna carta mancante con questa ricerca. 🎉</p>';
+}
+document.getElementById('modal-content').addEventListener('click',async e=>{
+  const wish=e.target.closest('[data-missing-wish]');
+  if(wish&&missingContext){
+    const lang=missingContext.lang,id=wish.dataset.missingWish,wishId=lang+'::'+id;
+    if(!wishlist.some(w=>w.id===wishId)){wishlist.push({id:wishId,cardId:id,language:lang,name:wish.dataset.missingName,image:wish.dataset.missingImage});writeStore(WISHLIST_KEY,wishlist);renderWishlist()}
+    wish.textContent='✓ Desideri';return;
+  }
+  const add=e.target.closest('[data-missing-add]');
+  if(add&&missingContext){
+    const lang=missingContext.lang,id=add.dataset.missingAdd;
+    add.disabled=true;add.textContent='Aggiungo…';
+    try{
+      const d=await fetchCardDetail(lang,id);
+      const variant=extractVariants(d)[0],entryKey=makeEntryKey(lang,id,variant.key);
+      const existing=collection.find(x=>x.entryKey===entryKey);
+      if(existing)existing.quantity++;
+      else collection.push({id:entryKey,entryKey,cardId:id,language:lang,variantKey:variant.key,variantLabel:variant.label,
+        name:String(d.name||'Carta senza nome'),image:cardImage(d),meta:cardMeta(d),quantity:1,
+        setName:d.set?.name||'',setId:d.set?.id||missingContext.setId,localId:String(d.localId||''),
+        priceEur:pickPrice(d,variant.key),priceUpdatedAt:new Date().toISOString()});
+      if(saveCollection()){renderStats();renderCollection();openMissing(lang,missingContext.setId)}
+    }catch(err){add.disabled=false;add.textContent='＋ Collezione';alert('Aggiunta non riuscita: '+err.message)}
+  }
+});
 // --- statistiche home ---
 const _renderStats=renderStats;
 let _priceTimer=null;
@@ -324,7 +466,7 @@ renderStats=function(){
   el.innerHTML=collection.length?'<div class="stats" style="margin-top:12px">'
     +'<div class="stat"><div class="stat-label">Set diversi</div><div class="stat-value">'+sets.size+'</div></div>'
     +'<div class="stat"><div class="stat-label">Carta più preziosa</div><div class="stat-value" style="font-size:16px">'+escapeHTML(top?top.name:'—')+(top?'<div class="price">'+fmtEur(top.priceEur)+'</div>':'')+'</div></div>'
-    +'<div class="stat stat-wide"><div class="stat-label">Carte per lingua</div><div class="lang-chips">'
+    +'</div>'+homeCompletionHTML()+'<div class="stats" style="margin-top:12px"><div class="stat stat-wide"><div class="stat-label">Carte per lingua</div><div class="lang-chips">'
     +Object.entries(byLang).map(([l,n])=>'<span>'+escapeHTML(languageName(l))+' <b>'+n+'</b></span>').join('')
     +'</div>'+(priced<collection.length?'<div class="price nd" style="margin-top:8px">Valore calcolato su '+priced+' di '+collection.length+' voci con prezzo disponibile.</div>':'')+'</div></div>':'';
 };
@@ -350,14 +492,20 @@ renderCollection=function(){
   const byName=(a,b)=>a.name.localeCompare(b.name,'it');
   if(sort==='name'){items.sort(byName);t.innerHTML='<div class="cards">'+items.map(cardHTML).join('')+'</div>';return}
   if(sort==='value'){items.sort((a,b)=>entryValue(b)-entryValue(a));t.innerHTML='<div class="cards">'+items.map(cardHTML).join('')+'</div>';return}
-  const groups=new Map();items.forEach(i=>{const k=entrySetName(i);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(i)});
-  t.innerHTML=[...groups.entries()].sort((a,b)=>a[0].localeCompare(b[0],'it')).map(([name,list])=>{
-    const n=list.reduce((s,i)=>s+i.quantity,0),v=list.reduce((s,i)=>s+entryValue(i),0),closed=collapsedSets.has(name);
-    return '<div class="set-section"><button class="set-head" data-set-toggle="'+escapeHTML(name)+'"><span><strong>'+escapeHTML(name)+'</strong><small>'+n+' carte · '+list.length+' voci '+(closed?'▸':'▾')+'</small></span><span class="set-value">'+fmtEur(v)+'</span></button>'
+  const groups=new Map();items.forEach(i=>{const k=setGroupKey(i);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(i)});
+  const langsPerSet={};groups.forEach(list=>{const n=entrySetName(list[0]);langsPerSet[n]=(langsPerSet[n]||0)+1});
+  t.innerHTML=[...groups.entries()].sort((a,b)=>entrySetName(a[1][0]).localeCompare(entrySetName(b[1][0]),'it')).map(([key,list])=>{
+    const name=entrySetName(list[0]),lang=list[0].language||'it';
+    const n=list.reduce((s,i)=>s+i.quantity,0),v=list.reduce((s,i)=>s+entryValue(i),0),closed=collapsedSets.has(key);
+    const langNote=langsPerSet[name]>1?' · '+languageName(lang):'';
+    return '<div class="set-section"><button class="set-head" data-set-toggle="'+escapeHTML(key)+'"><span><strong>'+escapeHTML(name)+escapeHTML(langNote)+'</strong><small>'+n+' carte · '+list.length+' voci '+(closed?'▸':'▾')+'</small></span><span class="set-value">'+fmtEur(v)+'</span></button>'
+    +completionHTML(list)
     +'<div class="set-body"'+(closed?' hidden':'')+'><div class="cards">'+list.sort(byName).map(cardHTML).join('')+'</div></div></div>';
   }).join('')||'<div class="empty"><p>Nessuna carta in questo set.</p></div>';
 };
 document.getElementById('collection-list').addEventListener('click',e=>{
+  const miss=e.target.closest('[data-missing]');
+  if(miss){const [lang,setId]=miss.dataset.missing.split('::');openMissing(lang,setId);return}
   const h=e.target.closest('[data-set-toggle]');if(!h)return;
   const name=h.dataset.setToggle;collapsedSets.has(name)?collapsedSets.delete(name):collapsedSets.add(name);renderCollection();
 });
