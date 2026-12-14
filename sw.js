@@ -18,14 +18,13 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.14.25';
+const SW_VERSION = '2026.12.14.26';
 const CACHE_NAME = 'daquidex-shell-' + SW_VERSION;
 
 /* Percorsi relativi allo scope: funzionano sia in locale sia nel
  * sottopercorso di GitHub Pages (es. /daqui-dex/). */
 const INDEX_URL = new URL('./index.html', self.registration.scope).href;
 const APP_SHELL = [
-  './',
   './index.html',
   './manifest.webmanifest',
   './icons/icon-192.png',
@@ -40,12 +39,15 @@ const SHELL_URLS = new Set(
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      /* cache:'reload' evita di precaricare copie vecchie dalla cache HTTP */
-      Promise.allSettled(
-        APP_SHELL.map((path) => cache.add(new Request(path, { cache: 'reload' })))
-      )
-    )
+    caches.open(CACHE_NAME).then(async (cache) => {
+      /* L'index è indispensabile per l'offline: se manca, l'installazione
+       * deve fallire e riprovare, non attivarsi con shell incompleta. */
+      await cache.add(new Request('./index.html', { cache: 'reload' }));
+      await Promise.allSettled(
+        APP_SHELL.filter((path) => path !== './index.html')
+          .map((path) => cache.add(new Request(path, { cache: 'reload' })))
+      );
+    })
     /* Niente skipWaiting forzato qui: la nuova versione si attiva alla
      * chiusura/riapertura dell'app, senza interrompere chi la sta usando.
      * L'index è comunque network-first, quindi i contenuti sono freschi. */
@@ -82,28 +84,33 @@ function offlineFallback() {
     '<h1 style="font-size:22px">Sei offline</h1>' +
     '<p style="color:#a5aab4;line-height:1.55">DaQuiDex non è ancora stata ' +
     'salvata su questo dispositivo. Riconnettiti e aprila una volta: ' +
-    'poi funzionerà anche senza connessione.</p></main></body></html>',
+    'poi l’app e i dati salvati sul dispositivo si apriranno offline. Ricerca, prezzi, login, sincronizzazione e OCR richiedono internet.</p></main></body></html>',
     { status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
   );
 }
 
 /* Navigazione: rete prima (aggiornamenti immediati), cache solo offline. */
-async function handleNavigation(request) {
+async function handleNavigation(request, event) {
   try {
     /* no-cache: rivalida con il server, niente index vecchio dalla
      * cache HTTP di GitHub Pages. Si usa l'URL (non la Request di
      * navigazione, che non può essere ricostruita con opzioni). */
+    const network = fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' });
+    /* Anche se rispondiamo dalla cache per timeout, la rete lenta deve
+     * aggiornare la copia offline per la prossima apertura. */
+    if (event) event.waitUntil(network.then(async (late) => {
+      if (late && late.ok) {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(INDEX_URL, late.clone());
+      }
+    }).catch(() => {}));
     const response = await Promise.race([
-      fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' }),
+      network,
       new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 3500))
     ]);
-    if (response && response.ok) {
-      const copy = response.clone();
-      caches.open(CACHE_NAME)
-        .then((cache) => cache.put(INDEX_URL, copy))
-        .catch(() => {});
-    }
-    return response;
+    if (response && response.ok) return response;
+    const cached = await caches.match(INDEX_URL, { ignoreSearch: true });
+    return cached || response;
   } catch (error) {
     const cached = await caches.match(INDEX_URL, { ignoreSearch: true });
     return cached || offlineFallback();
@@ -154,7 +161,7 @@ self.addEventListener('fetch', (event) => {
   if (request.mode === 'navigate') {
     const scopePath = new URL(self.registration.scope).pathname;
     if (url.pathname === scopePath || url.pathname === scopePath + 'index.html') {
-      event.respondWith(handleNavigation(request));
+      event.respondWith(handleNavigation(request, event));
     }
     return;
   }
