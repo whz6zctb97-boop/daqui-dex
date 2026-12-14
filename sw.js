@@ -18,9 +18,10 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.14.36';
+const SW_VERSION = '2026.12.14.37';
 const CACHE_NAME = 'daquidex-shell-' + SW_VERSION;
-const RUNTIME_CACHE = 'daquidex-runtime-v2';
+const RUNTIME_CACHE = 'daquidex-images-v3';
+const API_CACHE = 'daquidex-api-v3';
 let runtimePuts=0;
 
 /* Percorsi relativi allo scope: funzionano sia in locale sia nel
@@ -109,8 +110,9 @@ async function handleNavigation(request, event) {
      * aggiornare la copia offline per la prossima apertura. */
     if (event) event.waitUntil(network.then(async (late) => {
       if (late && late.ok) {
+        const copy = late.clone();
         const cache = await caches.open(CACHE_NAME);
-        await cache.put(INDEX_URL, late.clone());
+        await cache.put(INDEX_URL, copy);
       }
     }).catch(() => {}));
     const response = await Promise.race([
@@ -171,7 +173,7 @@ async function handlePublicImage(request, event) {
   const response = await fetch(request);
   if (response && response.ok) {
     event.waitUntil(cache.put(request, response.clone())
-      .then(() => trimRuntimeCache(cache, 300)).catch(() => {}));
+      .then(() => trimRuntimeCache(cache, 180)).catch(() => {}));
   }
   return response;
 }
@@ -179,11 +181,11 @@ async function handlePublicImage(request, event) {
 /* Catalogo/prezzi pubblici: rete prima (dati freschi), cache solo se
  * la rete è lenta/offline. Mai usato per account o dati personali. */
 async function handlePublicApi(request, event) {
-  const cache = await caches.open(RUNTIME_CACHE);
+  const cache = await caches.open(API_CACHE);
   const network = fetch(request).then(async (response) => {
     if (response && response.ok) {
       await cache.put(request, response.clone()).catch(() => {});
-      if (++runtimePuts % 20 === 0) trimRuntimeCache(cache, 220).catch(() => {});
+      if (++runtimePuts % 20 === 0) trimRuntimeCache(cache, 160).catch(() => {});
     }
     return response;
   });
