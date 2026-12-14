@@ -18,7 +18,7 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.14.29';
+const SW_VERSION = '2026.12.14.30';
 const CACHE_NAME = 'daquidex-shell-' + SW_VERSION;
 
 /* Percorsi relativi allo scope: funzionano sia in locale sia nel
@@ -172,4 +172,38 @@ self.addEventListener('fetch', (event) => {
       !cleanUrl.endsWith('/')) {
     event.respondWith(handleShellAsset(request, event));
   }
+});
+
+/* Avvisi locali: click notifica e controllo periodico Android (best-effort). */
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil((async () => {
+    const clientsList = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const client of clientsList) { if ('focus' in client) return client.focus(); }
+    return self.clients.openWindow('./index.html');
+  })());
+});
+self.addEventListener('periodicsync', (event) => {
+  if (event.tag !== 'daquidex-daily-check') return;
+  event.waitUntil((async () => {
+    try {
+      const res = await fetch('https://api.tcgdex.net/v2/it/sets');
+      if (!res.ok) return;
+      const sets = await res.json();
+      const ids = (sets || []).map((s) => String(s.id));
+      const cache = await caches.open('daquidex-notif-state');
+      const prevRes = await cache.match('known-sets');
+      const prev = prevRes ? await prevRes.json() : null;
+      await cache.put('known-sets', new Response(JSON.stringify(ids), { headers: { 'Content-Type': 'application/json' } }));
+      if (prev) {
+        const fresh = ids.filter((id) => !prev.includes(id));
+        if (fresh.length && self.registration.showNotification) {
+          await self.registration.showNotification('🗂️ Novità in DaQuiDex', {
+            body: fresh.length + ' nuovi set Pokémon da vedere.',
+            tag: 'daquidex-new-sets', icon: 'icons/icon-192.png'
+          });
+        }
+      }
+    } catch (e) { /* best-effort: nessun errore all'utente */ }
+  })());
 });
