@@ -18,9 +18,10 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.14.33';
+const SW_VERSION = '2026.12.14.34';
 const CACHE_NAME = 'daquidex-shell-' + SW_VERSION;
-const RUNTIME_CACHE = 'daquidex-runtime-v1';
+const RUNTIME_CACHE = 'daquidex-runtime-v2';
+let runtimePuts=0;
 
 /* Percorsi relativi allo scope: funzionano sia in locale sia nel
  * sottopercorso di GitHub Pages (es. /daqui-dex/). */
@@ -62,7 +63,7 @@ self.addEventListener('activate', (event) => {
     caches.keys()
       .then((names) => Promise.all(
         names
-          .filter((name) => name.startsWith('daquidex-shell-') && name !== CACHE_NAME)
+          .filter((name) => (name.startsWith('daquidex-shell-') && name !== CACHE_NAME) || (name.startsWith('daquidex-runtime-') && name !== RUNTIME_CACHE))
           .map((name) => caches.delete(name))
       ))
       .then(() => self.clients.claim())
@@ -163,9 +164,9 @@ async function handlePublicImage(request, event) {
   const cached = await cache.match(request, { ignoreSearch: false });
   if (cached) return cached;
   const response = await fetch(request);
-  if (response && (response.ok || response.type === 'opaque')) {
+  if (response && response.ok) {
     event.waitUntil(cache.put(request, response.clone())
-      .then(() => trimRuntimeCache(cache, 350)).catch(() => {}));
+      .then(() => trimRuntimeCache(cache, 300)).catch(() => {}));
   }
   return response;
 }
@@ -177,7 +178,7 @@ async function handlePublicApi(request, event) {
   const network = fetch(request).then(async (response) => {
     if (response && response.ok) {
       await cache.put(request, response.clone()).catch(() => {});
-      trimRuntimeCache(cache, 500).catch(() => {});
+      if (++runtimePuts % 20 === 0) trimRuntimeCache(cache, 220).catch(() => {});
     }
     return response;
   });
