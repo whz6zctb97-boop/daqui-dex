@@ -6,11 +6,11 @@
  *   versione più recente pubblicata su GitHub Pages; la copia in cache è
  *   solo il fallback offline. Gli aggiornamenti non restano "bloccati".
  * - Icone/manifest: stale-while-revalidate (veloci, si aggiornano da soli).
- * - TUTTO il resto NON viene intercettato né messo in cache: richieste a
- *   Supabase (account, collezione cloud, token), TCGdex/Cardmarket (prezzi,
- *   catalogo, immagini carte), CDN e qualsiasi altra origine vanno dirette
- *   alla rete come prima. Nessun dato personale o sensibile finisce in cache.
- * - Solo richieste GET same-origin dell'app shell vengono gestite.
+ * - Runtime cache SOLO per contenuti pubblici: immagini carte/loghi e GET
+ *   catalogo/prezzi TCGdex/CardDex (rete prima, cache solo fallback).
+ * - Supabase (account, collezione cloud, token), posizione/negozi, CDN JS
+ *   e qualsiasi altra origine NON vengono intercettati. Nessun dato
+ *   personale o sensibile finisce in cache.
  *
  * A ogni nuova versione dell'app aggiornare SW_VERSION insieme alla
  * versione in index.html (meta daquidex-version / APP_VERSION): cambia il
@@ -18,8 +18,9 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.14.30';
+const SW_VERSION = '2026.12.14.31';
 const CACHE_NAME = 'daquidex-shell-' + SW_VERSION;
+const RUNTIME_CACHE = 'daquidex-runtime-v1';
 
 /* Percorsi relativi allo scope: funzionano sia in locale sia nel
  * sottopercorso di GitHub Pages (es. /daqui-dex/). */
@@ -43,8 +44,10 @@ self.addEventListener('install', (event) => {
       /* L'index è indispensabile per l'offline: se manca, l'installazione
        * deve fallire e riprovare, non attivarsi con shell incompleta. */
       await cache.add(new Request('./index.html', { cache: 'reload' }));
+      /* Solo essenziale in installazione: icone grandi si salvano quando
+       * servono (stale-while-revalidate), senza rallentare il primo avvio. */
       await Promise.allSettled(
-        APP_SHELL.filter((path) => path !== './index.html')
+        ['./manifest.webmanifest', './icons/icon-192.png']
           .map((path) => cache.add(new Request(path, { cache: 'reload' })))
       );
     })
@@ -59,7 +62,7 @@ self.addEventListener('activate', (event) => {
     caches.keys()
       .then((names) => Promise.all(
         names
-          .filter((name) => name.startsWith('daquidex-') && name !== CACHE_NAME)
+          .filter((name) => name.startsWith('daquidex-shell-') && name !== CACHE_NAME)
           .map((name) => caches.delete(name))
       ))
       .then(() => self.clients.claim())
@@ -106,7 +109,7 @@ async function handleNavigation(request, event) {
     }).catch(() => {}));
     const response = await Promise.race([
       network,
-      new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 3500))
+      new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 1200))
     ]);
     if (response && response.ok) return response;
     const cached = await caches.match(INDEX_URL, { ignoreSearch: true });
@@ -140,6 +143,60 @@ async function handleShellAsset(request, event) {
   return response || Response.error();
 }
 
+const PUBLIC_IMAGE_HOSTS = new Set([
+  'assets.tcgdex.net',
+  'tcgplayer-cdn.tcgplayer.com',
+  'images.pokemontcg.io'
+]);
+const PUBLIC_API_HOSTS = new Set(['api.tcgdex.net', 'api.carddex.dev']);
+
+async function trimRuntimeCache(cache, maxEntries) {
+  const keys = await cache.keys();
+  if (keys.length <= maxEntries) return;
+  await Promise.all(keys.slice(0, keys.length - maxEntries).map((k) => cache.delete(k)));
+}
+
+/* Immagini pubbliche: cache-first (URL quasi immutabili), niente
+ * riscaricamento a ogni apertura. Limite numerico anti-crescita. */
+async function handlePublicImage(request, event) {
+  const cache = await caches.open(RUNTIME_CACHE);
+  const cached = await cache.match(request, { ignoreSearch: false });
+  if (cached) return cached;
+  const response = await fetch(request);
+  if (response && (response.ok || response.type === 'opaque')) {
+    event.waitUntil(cache.put(request, response.clone())
+      .then(() => trimRuntimeCache(cache, 350)).catch(() => {}));
+  }
+  return response;
+}
+
+/* Catalogo/prezzi pubblici: rete prima (dati freschi), cache solo se
+ * la rete è lenta/offline. Mai usato per account o dati personali. */
+async function handlePublicApi(request, event) {
+  const cache = await caches.open(RUNTIME_CACHE);
+  const network = fetch(request).then(async (response) => {
+    if (response && response.ok) {
+      await cache.put(request, response.clone()).catch(() => {});
+      trimRuntimeCache(cache, 500).catch(() => {});
+    }
+    return response;
+  });
+  try {
+    const response = await Promise.race([
+      network,
+      new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 2500))
+    ]);
+    if (response && response.ok) return response;
+    const cached = await cache.match(request);
+    return cached || response;
+  } catch (error) {
+    event.waitUntil(network.catch(() => {}));
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    throw error;
+  }
+}
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
 
@@ -153,9 +210,17 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  /* Solo same-origin: Supabase, TCGdex, Cardmarket, CDN e immagini
-   * esterne passano dirette alla rete, senza cache. */
-  if (url.origin !== self.location.origin) return;
+  /* Cross-origin: solo immagini/catalogo pubblici noti. Supabase, CDN JS,
+   * mappe/posizione e tutto il resto passano diretti, senza cache. */
+  if (url.origin !== self.location.origin) {
+    if (PUBLIC_IMAGE_HOSTS.has(url.hostname) &&
+        (request.destination === 'image' || /\.(?:webp|png|jpe?g|gif)$/i.test(url.pathname))) {
+      event.respondWith(handlePublicImage(request, event));
+    } else if (PUBLIC_API_HOSTS.has(url.hostname)) {
+      event.respondWith(handlePublicApi(request, event));
+    }
+    return;
+  }
 
   /* Navigazioni verso l'app (root o index.html dello scope). */
   if (request.mode === 'navigate') {

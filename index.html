@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101216"><meta name="description" content="DaQuiDex: organizza la tua collezione Pokémon."><meta name="daquidex-version" content="2026.12.14.30"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DaQuiDex"><meta name="application-name" content="DaQuiDex"><title>DaQuiDex — La tua collezione Pokémon</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101216"><meta name="description" content="DaQuiDex: organizza la tua collezione Pokémon."><meta name="daquidex-version" content="2026.12.14.31"><link rel="manifest" href="manifest.webmanifest"><link rel="preconnect" href="https://api.tcgdex.net" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://assets.tcgdex.net"><link rel="dns-prefetch" href="https://aajejgsxngaeeejjloql.supabase.co"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DaQuiDex"><meta name="application-name" content="DaQuiDex"><title>DaQuiDex — La tua collezione Pokémon</title>
 <style>
 :root{color-scheme:dark;--bg:#17191d;--surface:#22252b;--raised:#2b3038;--line:#3b414c;--yellow:#ffda45;--text:#f7f7f4;--muted:#a5aab4;--danger:#ff8585}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.app{width:min(100%,700px);margin:auto;padding:0 17px calc(100px + env(safe-area-inset-bottom))}header{display:flex;align-items:center;justify-content:space-between;padding:22px 0 18px}.brand{font-size:25px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--yellow)}.avatar{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--yellow);font-size:19px}.view{display:none}.view.active{display:block}.eyebrow{font-size:11px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase;color:var(--yellow)}.hero{position:relative;overflow:hidden;padding:24px;border:1px solid #51482b;border-radius:22px;background:linear-gradient(135deg,#393426,#25272d)}.hero:after{content:"◉";position:absolute;right:-8px;top:-15px;font-size:145px;color:#ffda4510}.hero h1{position:relative;max-width:360px;margin:12px 0 9px;font-size:30px;line-height:1.1;letter-spacing:-.8px}.hero p{position:relative;max-width:350px;margin:0;color:#c4c6cc;font-size:14px;line-height:1.55}.primary{margin-top:17px;padding:13px 17px;border:0;border-radius:12px;background:var(--yellow);color:#17191d;font-weight:850}.head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 13px}.head h2{margin:0;font-size:18px}.head small{color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat{padding:17px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.stat-label{font-size:12px;color:var(--muted)}.stat-value{margin-top:8px;font-size:25px;font-weight:850}.accent{color:var(--yellow)}.page-title{margin:13px 0 7px;font-size:27px;letter-spacing:-.6px}.desc{margin:0 0 19px;color:var(--muted);font-size:14px;line-height:1.5}.search,.control{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text);outline:none}.search:focus,.control:focus{border-color:var(--yellow)}.field-label{display:block;margin:14px 0 7px;color:var(--muted);font-size:12px;font-weight:750}.hint,.status{margin:13px 0;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:13px;line-height:1.5}.status.error{color:var(--danger);border-color:#754747}.results,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}.card{min-width:0;padding:11px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}.image-wrap{position:relative;width:100%;height:180px;border-radius:9px;overflow:hidden;background:#191b20}.card img{display:block;width:100%;height:100%;object-fit:contain;border-radius:9px;background:#191b20}.image-fallback{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px;text-align:center;color:var(--muted);background:linear-gradient(145deg,#292d35,#1c1f25)}.image-fallback[hidden]{display:none}.image-fallback span:first-child{font-size:34px}.image-fallback span:last-child{font-size:11px;line-height:1.35}.card-name{margin:9px 0 4px;font-size:13px;font-weight:800;line-height:1.3}.card-meta{min-height:29px;color:var(--muted);font-size:11px;line-height:1.35}.card button,.qty button{width:100%;margin-top:9px;padding:10px;border:0;border-radius:10px;background:var(--yellow);color:#17191d;font-size:12px;font-weight:850}.card button.secondary{background:#414650;color:#fff}.card .variant-panel{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.language-choice{width:100%;margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-size:12px}.match-row{margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised)}.match-name{font-size:12px;font-weight:750}.match-name span{color:var(--muted);font-weight:400}.match-row button{margin-top:7px}.variant-note{margin:7px 0;color:var(--muted);font-size:11px;line-height:1.4}.qty{display:flex;align-items:center;gap:8px;margin-top:9px}.qty button{width:36px;margin:0;padding:8px}.qty span{flex:1;text-align:center;font-weight:800}.empty{padding:25px 17px;text-align:center;border:1px dashed #4b515d;border-radius:17px;background:var(--surface)}.empty-icon{font-size:35px;margin-bottom:8px}.empty h3{margin:0 0 7px;font-size:16px}.empty p{max-width:350px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.55}.bottom{position:fixed;z-index:5;right:0;bottom:0;left:0;padding:9px 8px calc(9px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#1c1e23f7;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.nav{display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,700px);margin:auto}.nav button{padding:5px 2px;border:0;background:none;color:var(--muted);font-size:11px}.nav button span{display:block;margin-bottom:4px;font-size:20px}.nav button.active{color:var(--yellow);font-weight:850}.footer{text-align:center;color:#777e89;font-size:11px;margin:25px 0 0}.small-button{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-size:12px}@media(min-width:560px){.results,.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.image-wrap{height:205px}}
 
@@ -1338,7 +1338,7 @@ textarea.feedback-message{min-height:128px}
 @media(max-width:380px){.rarity-sym{flex-basis:42px;font-size:19px}.rarity-row{padding:11px 12px}}
 
 
-/* Audit finale 2026.12.14.30: layout iOS/Android, safe-area, touch, overflow */
+/* Audit finale 2026.12.14.31: layout iOS/Android, safe-area, touch, overflow */
 html,body{overflow-x:clip}
 body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 header{padding-top:calc(18px + env(safe-area-inset-top))}
@@ -1445,6 +1445,16 @@ label.big-btn:has(+ .file-input:focus-visible),label:has(> .file-input:focus-vis
 @media(max-width:430px){.hero-tile{min-height:96px}.rel-controls{gap:10px}.shop-grid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
 @media(max-width:360px){.shop-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style id="perf-31">
+/* Prestazioni: il browser salta layout/paint delle card fuori schermo. */
+.card,.exp-card,.sg-card,.rel-row,.shop-card,.ach-card{content-visibility:auto;contain-intrinsic-size:auto 340px}
+.exp-row,.missing-row,.variant-group{content-visibility:auto;contain-intrinsic-size:auto 92px}
+.set-section{content-visibility:auto;contain-intrinsic-size:auto 520px}
+.dq-more{display:block;width:100%;margin:16px 0 4px;padding:14px;border:1px solid rgba(255,218,69,.45);border-radius:14px;background:rgba(255,218,69,.10);color:var(--text);font-weight:850}
+img{decoding:async}
+@media(max-width:700px){.bottom{backdrop-filter:blur(9px) saturate(1.15);-webkit-backdrop-filter:blur(9px) saturate(1.15)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body><script>try{if(/(?:^|[#&?])p=[a-z][0-9]\.[A-Za-z0-9_-]+/.test(location.hash))document.documentElement.classList.add('public-snapshot')}catch(e){}</script><div class="app"><header><div class="brand">DaQui<span>Dex</span><small>Parto da qui · Collezione</small></div><button class="notif-btn" id="notif-open" type="button" aria-label="Centro avvisi">🔔<span class="notif-count" id="notif-count" hidden>0</span></button><button class="avatar" id="header-avatar" type="button" data-view="profile" aria-label="Profilo" title="Profilo"><span id="header-avatar-initials">D</span><img id="header-avatar-photo" alt="" hidden></button></header><main>
 <section class="view active" id="home"><div class="hero"><div class="hero-copy"><div class="eyebrow">La tua collezione Pokémon</div><h1>Ogni carta<br>ha una <em>storia.</em></h1><p>Raccogli, organizza e tieni sotto controllo la tua collezione, una carta alla volta.</p></div><button type="button" class="scan-cta" data-view="scan"><span class="scan-cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h2.2l1.7-2.5h8.2L17.8 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.2" r="3.6"/></svg></span><span class="scan-cta-text"><strong>Scansiona una carta</strong><small>Foto singola, live continuo o fino a 30 scatti</small></span><span class="scan-cta-arrow" aria-hidden="true">›</span></button><div class="hero-grid" aria-label="Accessi rapidi"><button type="button" class="hero-tile" data-view="search"><span class="hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span><span class="hero-tile-text"><strong>Cerca una carta</strong><small>Nome, numero e variante</small></span></button><button type="button" class="hero-tile" data-view="expansions"><span class="hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3.5 12 8.5 4.2 8.5-4.2"/><path d="m3.5 16.2 8.5 4.2 8.5-4.2"/></svg></span><span class="hero-tile-text"><strong>Espansioni</strong><small>Tutti i set e le mancanti</small></span><span class="news-badge hero-news-badge" data-news-badge hidden>Novità</span></button><button type="button" class="hero-tile" data-view="duplicates"><span class="hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3.5 20.5 7 17 10.5"/><path d="M20.5 7H8a4.5 4.5 0 0 0-4.5 4.5"/><path d="m7 20.5-3.5-3.5L7 13.5"/><path d="M3.5 17H16a4.5 4.5 0 0 0 4.5-4.5"/></svg></span><span class="hero-tile-text"><strong>Doppioni e scambi</strong><small id="hero-duplicates-meta">Copie extra da scambiare</small></span></button><button type="button" class="hero-tile" data-view="achievements"><span class="hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4.5a.5.5 0 0 0-.5.5C4 9 5.6 10.6 7.6 11M17 6h2.5a.5.5 0 0 1 .5.5c0 2.5-1.6 4.1-3.6 4.5"/></svg></span><span class="hero-tile-text"><strong>Obiettivi</strong><small id="hero-achievements-meta">Distintivi da sbloccare</small></span></button><button type="button" class="hero-tile" data-view="sealed"><span class="hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5v-7Z"/><path d="m4 8.5 8 4.2 8-4.2M12 12.7V20M8 6.2l8 4.3"/></svg></span><span class="hero-tile-text"><strong>Prodotti sigillati</strong><small id="hero-sealed-meta">ETB, UPC e box</small></span></button><button type="button" class="hero-tile" data-view="graded"><span class="hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="5"/><path d="m9.5 9.8-2-5.8h4l.5 3 .5-3h4l-2 5.8"/><path d="m12 11.2 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5L11 13.2l1-2Z"/></svg></span><span class="hero-tile-text"><strong>Carte gradate</strong><small id="hero-graded-meta">Casa, voto e valore</small></span></button><button type="button" class="hero-tile hero-tile-wide" data-view="advanced-stats"><span class="hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="hero-tile-text"><strong>Statistiche avanzate</strong><small>Carte più preziose, set quasi completi e spesa per completarli</small></span><span class="hero-tile-arrow" aria-hidden="true">›</span></button><button type="button" class="hero-tile hero-tile-wide" data-view="releases"><span class="hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="hero-tile-text"><strong>Uscite Pokémon</strong><small>Set e promo IT · EN · JP · ZH, aggiornati da soli</small></span><span class="news-badge hero-news-badge" data-releases-badge hidden>Novità</span><span class="hero-tile-arrow" aria-hidden="true">›</span></button><button type="button" class="hero-tile hero-tile-wide" data-view="shops"><span class="hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg></span><span class="hero-tile-text"><strong>Negozi Pokémon</strong><small>Città o CAP, in tutto il mondo</small></span><span class="hero-tile-arrow" aria-hidden="true">›</span></button></div></div><button class="pdq-home-card" type="button" data-view="partodaqui"><img id="pdq-home-photo" alt="Foto profilo Instagram di PARTO DA QUI"><span><strong>📸 PARTO DA QUI su Instagram</strong><small>Chi sono, cosa faccio e perché il prossimo acquisto lo giustifichiamo insieme.</small></span><span class="pdq-arrow" aria-hidden="true">›</span></button><div class="head"><h2>Il tuo riepilogo</h2><small>La tua raccolta</small></div><div class="stats"><div class="stat"><div class="stat-label">Carte possedute</div><div class="stat-value accent" id="total-cards">0</div></div><div class="stat"><div class="stat-label">Valore stimato</div><div class="stat-value" id="total-value">— €</div></div></div><div id="home-stats"></div><div class="head"><h2>La tua collezione</h2><small id="home-count">0 carte</small></div><div id="home-collection"></div><div class="footer">DaQuiDex · La tua collezione Pokémon, il suo valore.</div><button class="support-home-link support-open" type="button">💛 Supporta DaQuiDex</button><button class="feedback-home-link" type="button" data-view="feedback">💬 Dicci cosa ne pensi</button><button class="rarity-home-link" type="button" data-view="rarity-guide">⭐ Riconosci rarità e variante</button><button class="legal-home-link" type="button" data-view="legal">Privacy · Termini · App non ufficiale</button></section>
@@ -1535,7 +1545,7 @@ label.big-btn:has(+ .file-input:focus-visible),label:has(> .file-input:focus-vis
 <div class="feedback-actions"><button class="feedback-send" type="submit">✉️ Invia via email</button><div class="feedback-alt-row"><button class="feedback-alt" type="button" id="feedback-copy">📋 Copia feedback</button><button class="feedback-alt" type="button" id="feedback-share">🔗 Condividi</button></div></div>
 <p class="feedback-status" id="feedback-status" aria-live="polite"></p>
 <div class="feedback-draft-row"><span class="feedback-draft-note" id="feedback-draft-note">La bozza resta salvata solo su questo dispositivo finché non la invii o la copi.</span><button class="feedback-clear" type="button" id="feedback-clear">Cancella bozza</button></div>
-</form></div></section><section class="view" id="legal"><button class="pdq-back" type="button" data-back="1">← Indietro</button><p class="legal-eyebrow">Trasparenza, senza giri di parole</p><h1 class="page-title">⚖️ Privacy e Termini</h1><p class="desc">DaQuiDex è gratuita per tutti. Qui trovi, in italiano semplice, come vengono trattati i tuoi dati, le regole d’uso dell’app e la dicitura sull’app non ufficiale Pokémon.</p><p class="legal-updated">Ultimo aggiornamento: 14 dicembre 2026 · Versione app 2026.12.14.30</p><div class="legal-jump"><button type="button" data-legal-target="legal-unofficial">App non ufficiale</button><button type="button" data-legal-target="legal-privacy">Privacy</button><button type="button" data-legal-target="legal-terms">Termini d’uso</button></div>
+</form></div></section><section class="view" id="legal"><button class="pdq-back" type="button" data-back="1">← Indietro</button><p class="legal-eyebrow">Trasparenza, senza giri di parole</p><h1 class="page-title">⚖️ Privacy e Termini</h1><p class="desc">DaQuiDex è gratuita per tutti. Qui trovi, in italiano semplice, come vengono trattati i tuoi dati, le regole d’uso dell’app e la dicitura sull’app non ufficiale Pokémon.</p><p class="legal-updated">Ultimo aggiornamento: 14 dicembre 2026 · Versione app 2026.12.14.31</p><div class="legal-jump"><button type="button" data-legal-target="legal-unofficial">App non ufficiale</button><button type="button" data-legal-target="legal-privacy">Privacy</button><button type="button" data-legal-target="legal-terms">Termini d’uso</button></div>
 <div class="legal-card legal-unofficial" id="legal-unofficial"><h2>⭐ App non ufficiale Pokémon</h2><p><strong>DaQuiDex è un progetto indipendente e non ufficiale.</strong> Non è affiliato, approvato, sponsorizzato o in alcun modo collegato a Nintendo, Creatures Inc., GAME FREAK inc. o The Pokémon Company.</p><p>Pokémon, i nomi dei Pokémon, i nomi dei set e degli altri prodotti, i marchi, le immagini delle carte e gli altri contenuti protetti appartengono ai rispettivi proprietari. In DaQuiDex sono mostrati solo in modo descrittivo, per permetterti di riconoscere, organizzare e tenere sotto controllo la <strong>tua collezione personale</strong>.</p><p>DaQuiDex non vende carte Pokémon e non è un negozio ufficiale: è uno strumento gratuito per collezionisti, creato da Emanuele Raffa nell’ambito del progetto PARTO DA QUI.</p></div>
 <div class="legal-card" id="legal-privacy"><h2>🔒 Privacy</h2>
 <h3>Chi tratta i tuoi dati</h3><p>DaQuiDex è un progetto personale di <strong>Emanuele Raffa</strong> (PARTO DA QUI). Per qualsiasi domanda sulla privacy, o per esercitare i tuoi diritti, puoi scrivere a <a href="mailto:emanueleraffa@icloud.com">emanueleraffa@icloud.com</a>. Non vengono raccolti dati per pubblicità mirata e i tuoi dati non vengono venduti.</p>
@@ -1719,7 +1729,6 @@ label.big-btn:has(+ .file-input:focus-visible),label:has(> .file-input:focus-vis
   </div>
 </div>
 <div class="modal-backdrop" id="card-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal"><div class="modal-head"><h2 id="modal-title">Dettagli carta</h2><button class="modal-close" id="modal-close" aria-label="Chiudi">✕</button></div><div id="modal-content"></div></div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
 <script>
 'use strict';
 const STORAGE_KEY='daqu dex_collection_v1',API='https://api.tcgdex.net/v2',views=['home','collection','search','scan','binders','wishlist','profile','duplicates','expansions','expansion-detail','partodaqui','achievements','sealed','graded','advanced-stats','feedback','legal','rarity-guide','releases','shops'];let collection=loadCollection(),searchTimer=null,searchSequence=0;const detailCache=new Map();const BINDER_KEY='daqu dex_binders_v1',WISHLIST_KEY='daqu dex_wishlist_v1';let binders=readStore(BINDER_KEY,[]).filter(b=>b&&typeof b==='object'&&b.id!=null&&String(b.name||'').trim()).map(b=>({id:String(b.id).slice(0,120),name:String(b.name).slice(0,160)})).filter((b,i,a)=>a.findIndex(x=>x.id===b.id)===i),wishlist=readStore(WISHLIST_KEY,[]).filter(w=>w&&typeof w==='object').map(w=>{const x={...w};x.language=['it','en','ja','zh-tw','zh-cn'].includes(x.language)?x.language:'it';x.cardId=String(x.cardId||x.id||'').replace(/^[^:]+::/,'').slice(0,160);x.id=x.language+'::'+x.cardId;x.name=String(x.name||'Carta').slice(0,200);x.image=String(x.image||'').slice(0,600);return x;}).filter(w=>w.cardId).filter((w,i,a)=>a.findIndex(x=>x.id===w.id)===i);
@@ -1819,13 +1828,20 @@ function runCardImgQueue(){
     })().catch(()=>job.resolve('')).finally(()=>{cardImgRunning--;runCardImgQueue()});
   }
 }
-let cardImgObserverTimer=null;
+let cardImgObserverTimer=null;const cardImgObserverRoots=new Set();
 if(typeof MutationObserver!=='undefined'){
-  new MutationObserver(()=>{clearTimeout(cardImgObserverTimer);cardImgObserverTimer=setTimeout(()=>queueCardImageFallbacks(document),60)})
-    .observe(document.documentElement,{childList:true,subtree:true});
+  new MutationObserver(records=>{
+    for(const r of records)for(const n of r.addedNodes){
+      if(n.nodeType!==1)continue;
+      if(n.matches?.('img[data-fallback-card]')||n.querySelector?.('img[data-fallback-card]'))cardImgObserverRoots.add(n);
+    }
+    if(!cardImgObserverRoots.size)return;
+    clearTimeout(cardImgObserverTimer);
+    cardImgObserverTimer=setTimeout(()=>{const roots=[...cardImgObserverRoots];cardImgObserverRoots.clear();roots.forEach(root=>{if(root.isConnected)queueCardImageFallbacks(root)})},60);
+  }).observe(document.documentElement,{childList:true,subtree:true});
 }
 function queueCardImageFallbacks(root){
-  (root||document).querySelectorAll('img[data-fallback-card]:not([data-fallback-queued])').forEach(img=>{
+  const _root=root||document;const _imgs=_root.matches?.('img[data-fallback-card]:not([data-fallback-queued])')?[_root]:_root.querySelectorAll('img[data-fallback-card]:not([data-fallback-queued])');_imgs.forEach(img=>{img.decoding='async';img.fetchPriority='low';
     const src=img.getAttribute('src');
     if(src&&!img.hidden&&!(img.complete&&img.naturalWidth===0))return;
     img.dataset.fallbackQueued='1';
@@ -1836,9 +1852,9 @@ function queueCardImageFallbacks(root){
     });
   });
 }
-function imageMarkup(url,name,cardId){const base=String(url||'').replace(/\/(?:high|low)\.(?:webp|png|jpe?g)(?:\?.*)?$/i,'');const fallback='<div class="image-fallback"><span>🃏</span><span>Immagine non disponibile</span></div>';const fb=cardId?' data-fallback-card="'+escapeHTML(cardId)+'"':'';if(!base)return'<div class="image-wrap"><img alt="'+escapeHTML(name)+'" loading="lazy" referrerpolicy="no-referrer" hidden'+fb+'>'+fallback+'</div>';return'<div class="image-wrap"><img src="'+escapeHTML(url)+'" data-image-base="'+escapeHTML(base)+'" data-image-attempt="0" alt="'+escapeHTML(name)+'" loading="lazy" referrerpolicy="no-referrer" onerror="window.handleCardImageError(this)"'+fb+'><div class="image-fallback" hidden><span>🃏</span><span>Immagine non disponibile</span></div></div>'}
-window.handleCardImageError=function(img){const base=img.dataset.imageBase||'',n=Number(img.dataset.imageAttempt||0);const isCatalogBase=/assets\.tcgdex\.net/.test(base);const alternatives=isCatalogBase?['/high.png','/low.webp','/low.png']:[];if(n<alternatives.length){img.dataset.imageAttempt=String(n+1);img.src=base+alternatives[n];return}img.hidden=true;const f=img.parentElement.querySelector('.image-fallback');if(f)f.hidden=false;if(img.dataset.fallbackCard&&!img.dataset.fallbackQueued){delete img.dataset.fallbackQueued;queueCardImageFallbacks(img.parentElement)}};
-let previousView='home';function showView(name){if(!views.includes(name))return;const _cur=document.querySelector('.view.active')?.id;if(_cur&&_cur!==name)previousView=_cur;if(name!=='scan'&&typeof stopCamera==='function')stopCamera();document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('.nav button').forEach(x=>{const a=x.dataset.view===name;x.classList.toggle('active',a);if(a)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});if(name==='collection')renderCollection();if(name==='binders')renderBinders();if(name==='wishlist')renderWishlist();if(name==='duplicates'&&typeof renderDuplicates==='function')renderDuplicates();if(name==='expansions'){if(typeof renderExpansions==='function')renderExpansions();if(typeof newsMarkSeen==='function')newsMarkSeen()}if(name==='achievements'&&typeof renderAchievements==='function')renderAchievements();if(name==='sealed'&&typeof renderSealed==='function')renderSealed();if(name==='graded'&&typeof renderGraded==='function')renderGraded();if(name==='advanced-stats'&&typeof renderAdvancedStats==='function')renderAdvancedStats();if(name==='releases'&&typeof renderReleases==='function')renderReleases();queueCardImageFallbacks(document);window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>showView(previousView&&previousView!==document.querySelector('.view.active')?.id?previousView:'home')));
+function imageMarkup(url,name,cardId){const base=String(url||'').replace(/\/(?:high|low)\.(?:webp|png|jpe?g)(?:\?.*)?$/i,'');const srcset=/assets\.tcgdex\.net/.test(base)?' srcset="'+escapeHTML(base+'/low.webp')+' 245w, '+escapeHTML(base+'/high.webp')+' 600w" sizes="(max-width:560px) 44vw, 220px"':'';const fallback='<div class="image-fallback"><span>🃏</span><span>Immagine non disponibile</span></div>';const fb=cardId?' data-fallback-card="'+escapeHTML(cardId)+'"':'';if(!base)return'<div class="image-wrap"><img alt="'+escapeHTML(name)+'" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer" hidden'+fb+'>'+fallback+'</div>';return'<div class="image-wrap"><img src="'+escapeHTML(url)+'"'+srcset+' data-image-base="'+escapeHTML(base)+'" data-image-attempt="0" alt="'+escapeHTML(name)+'" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer" onerror="window.handleCardImageError(this)"'+fb+'><div class="image-fallback" hidden><span>🃏</span><span>Immagine non disponibile</span></div></div>'}
+window.handleCardImageError=function(img){img.removeAttribute('srcset');const base=img.dataset.imageBase||'',n=Number(img.dataset.imageAttempt||0);const isCatalogBase=/assets\.tcgdex\.net/.test(base);const alternatives=isCatalogBase?['/high.png','/low.webp','/low.png']:[];if(n<alternatives.length){img.dataset.imageAttempt=String(n+1);img.src=base+alternatives[n];return}img.hidden=true;const f=img.parentElement.querySelector('.image-fallback');if(f)f.hidden=false;if(img.dataset.fallbackCard&&!img.dataset.fallbackQueued){delete img.dataset.fallbackQueued;queueCardImageFallbacks(img.parentElement)}};
+let previousView='home';function showView(name){if(!views.includes(name))return;const _cur=document.querySelector('.view.active')?.id;if(_cur&&_cur!==name)previousView=_cur;if(name!=='scan'&&typeof stopCamera==='function')stopCamera();document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('.nav button').forEach(x=>{const a=x.dataset.view===name;x.classList.toggle('active',a);if(a)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});if(name==='collection')renderCollection();if(name==='binders')renderBinders();if(name==='wishlist')renderWishlist();if(name==='duplicates'&&typeof renderDuplicates==='function')renderDuplicates();if(name==='expansions'){if(typeof renderExpansions==='function')renderExpansions();if(typeof newsMarkSeen==='function')newsMarkSeen()}if(name==='achievements'&&typeof renderAchievements==='function')renderAchievements();if(name==='sealed'&&typeof renderSealed==='function')renderSealed();if(name==='graded'&&typeof renderGraded==='function')renderGraded();if(name==='advanced-stats'&&typeof renderAdvancedStats==='function')renderAdvancedStats();if(name==='releases'&&typeof renderReleases==='function')renderReleases();queueCardImageFallbacks(document.getElementById(name));window.scrollTo(0,0)}document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>showView(previousView&&previousView!==document.querySelector('.view.active')?.id?previousView:'home')));
 function totalQuantity(){return collection.reduce((s,x)=>s+x.quantity,0)}function renderStats(){const n=totalQuantity();document.getElementById('total-cards').textContent=n;document.getElementById('home-count').textContent=n+' carte';document.getElementById('total-value').textContent='— €';const t=document.getElementById('home-collection');if(!n){t.innerHTML='<div class="empty"><div class="empty-icon">🃏</div><h3>La tua avventura inizia qui</h3><p>Aggiungi le tue prime carte per vederle comparire qui.</p><button class="primary" id="home-search">＋ Cerca una carta</button></div>';document.getElementById('home-search').onclick=()=>showView('search');return}t.innerHTML='<div class="cards">'+collection.slice(0,4).map(i=>'<article class="card">'+imageMarkup(i.image||cardImage(i),i.name,i.cardId)+'<div class="card-name">'+escapeHTML(i.name)+'</div><div class="card-meta">'+escapeHTML(i.variantLabel)+'<br>Quantità: '+i.quantity+'</div></article>').join('')+'</div><button class="primary" id="open-collection">Apri tutta la collezione</button>';document.getElementById('open-collection').onclick=()=>showView('collection')}
 function renderCollection(){const t=document.getElementById('collection-list');document.getElementById('collection-count').textContent=totalQuantity()+' carte';if(!collection.length){t.innerHTML='<div class="empty"><div class="empty-icon">🃏</div><h3>La tua avventura inizia qui</h3><p>Non hai ancora aggiunto carte. Vai alla ricerca per iniziare a costruire la tua raccolta.</p><button class="primary" data-go-search>＋ Cerca una carta</button></div>';t.querySelector('[data-go-search]').onclick=()=>showView('search');return}t.innerHTML='<div class="cards">'+collection.map(i=>'<article class="card">'+imageMarkup(i.image||cardImage(i),i.name,i.cardId)+'<div class="card-name">'+escapeHTML(i.name)+'</div><div class="card-meta">'+escapeHTML(i.meta)+'<br>'+escapeHTML(languageName(i.language))+' · '+escapeHTML(i.variantLabel)+(i.condition?' · '+escapeHTML(i.condition):'')+(i.graded?' · '+escapeHTML(i.gradingCompany||'Gradata')+' '+escapeHTML(i.grade||''):'')+'</div><div class="qty"><button data-action="minus" data-entry="'+escapeHTML(i.entryKey)+'">−</button><span>× '+i.quantity+'</span><button data-action="plus" data-entry="'+escapeHTML(i.entryKey)+'">＋</button></div><div class="inline-actions"><button type="button" data-action="details" data-entry="'+escapeHTML(i.entryKey)+'">Dettagli / modifica</button><button class="secondary" data-action="remove" data-entry="'+escapeHTML(i.entryKey)+'">Rimuovi</button></div></article>').join('')+'</div>'}
 document.getElementById('collection-list').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const i=collection.find(x=>x.entryKey===b.dataset.entry);if(!i)return;if(b.dataset.action==='details'){editCard(i);return}if(b.dataset.action==='plus')i.quantity++;if(b.dataset.action==='minus'){i.quantity--;if(i.quantity<1)collection=collection.filter(x=>x.entryKey!==i.entryKey)}if(b.dataset.action==='remove')collection=collection.filter(x=>x.entryKey!==i.entryKey);if(saveCollection()){renderStats();renderCollection()}});
@@ -1930,7 +1946,7 @@ const SUPABASE_KEY='sb_publishable_sXmo5-SesG-YZr3uwIq1ww_feUlbIB4';
 const AUTH_REDIRECT='https://whz6zctb97-boop.github.io/daqui-dex/';
 const OWNER_KEY='daqu dex_cloud_owner_v1',LAST_USER_KEY='daqu dex_last_user_v1',LEGACY_BACKUP='daqu dex_legacy_backup_v1',BACKUP_PREFIX='daqu dex_user_backup_v1_';
 const AUTH_EMAIL_KEY='daqu dex_auth_email_v1';
-let sb=null,cloudUser=null,cloudReady=false,cloudApplying=false,cloudImportPending=false,syncTimer=null,handlingUser=null,syncInFlight=false,syncQueued=false,sessionGeneration=0,lastAuthRetry=null,authBusy=false;
+let sb=null,supabaseLibPromise=null,authInitPromise=null,cloudUser=null,cloudReady=false,cloudApplying=false,cloudImportPending=false,syncTimer=null,handlingUser=null,syncInFlight=false,syncQueued=false,sessionGeneration=0,lastAuthRetry=null,authBusy=false;
 
 function cloudStatus(message,error=false,retryAction=null){
  const el=document.getElementById('auth-status');if(el){el.textContent=message;el.classList.toggle('error',error)}
@@ -2547,15 +2563,32 @@ async function importLocal(){
  if(!confirm('Importare nel tuo account raccolta, raccoglitori, desideri, prodotti sigillati, carte gradate, obiettivi e storico presenti su questo dispositivo? I dati cloud esistenti non verranno cancellati: verranno uniti.'))return;
  restoreLocal(x);localStorage.setItem(OWNER_KEY,cloudUser.id);cloudImportPending=false;cloudReady=true;document.getElementById('auth-import').hidden=true;await syncCloud();
 }
+function loadSupabaseLib(){
+ if(window.supabase?.createClient)return Promise.resolve(true);
+ if(!supabaseLibPromise)supabaseLibPromise=new Promise(resolve=>{
+  const sc=document.createElement('script');
+  sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0';sc.async=true;
+  sc.onload=()=>resolve(!!window.supabase?.createClient);
+  sc.onerror=()=>{supabaseLibPromise=null;resolve(false)};
+  document.head.appendChild(sc);
+ });
+ return supabaseLibPromise;
+}
+async function ensureAuthReady(){
+ if(sb)return true;
+ if(!authInitPromise)authInitPromise=initAuth().then(()=>!!sb).catch(e=>{if(typeof handleAuthInitError==='function')handleAuthInitError(e);return false}).finally(()=>{if(!sb)authInitPromise=null});
+ return authInitPromise;
+}
 async function initAuth(){
- if(!window.supabase?.createClient){if(typeof setPersonalProfileUser==='function')setPersonalProfileUser(null);authControls(false);cloudStatus('Server account non raggiungibile: il progetto potrebbe essere in pausa o la connessione assente. Riprova tra qualche minuto.',true,()=>location.reload());return}
+ if(sb)return;
+ if(!(await loadSupabaseLib())){if(typeof setPersonalProfileUser==='function')setPersonalProfileUser(null);authControls(false);cloudStatus('Server account non raggiungibile: il progetto potrebbe essere in pausa o la connessione assente. Riprova tra qualche minuto.',true,()=>location.reload());return}
  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  sb.auth.onAuthStateChange((event,session)=>{if(event==='TOKEN_REFRESHED'||event==='USER_UPDATED')return;Promise.resolve().then(async()=>{await acceptSession(session);if(event==='PASSWORD_RECOVERY'){document.getElementById('auth-update-password').hidden=false;document.getElementById('auth-password').disabled=false;document.getElementById('auth-password').value='';document.getElementById('auth-password').placeholder='Inserisci la nuova password';cloudStatus('Inserisci una nuova password di almeno 8 caratteri e conferma.')}}).catch(e=>{console.error(e);cloudStatus('Errore durante il caricamento dell’account.',true)})});
  const {data,error}=await sb.auth.getSession();if(error)throw error;await acceptSession(data.session);
 }
 async function authSignup(){
  if(authBusy)return;rememberAuthEmail();
- if(!sb){cloudStatus('Server account non raggiungibile: il progetto potrebbe essere in pausa o la connessione assente. Riprova tra qualche minuto.',true,authSignup);return}
+ if(!sb&&!(await ensureAuthReady())){cloudStatus('Server account non raggiungibile: il progetto potrebbe essere in pausa o la connessione assente. Riprova tra qualche minuto.',true,authSignup);return}
  const email=document.getElementById('auth-email').value.trim(),password=document.getElementById('auth-password').value;
  if(!email){cloudStatus('Inserisci il tuo indirizzo email.',true);return}if(password.length<8){cloudStatus('La password deve contenere almeno 8 caratteri.',true);return}
  setAuthBusy(true);cloudStatus('Creazione dell’account in corso…');
@@ -2568,7 +2601,7 @@ async function authSignup(){
 }
 async function authLogin(){
  if(authBusy)return;rememberAuthEmail();
- if(!sb){cloudStatus('Server account non raggiungibile: il progetto potrebbe essere in pausa o la connessione assente. Riprova tra qualche minuto.',true,authLogin);return}
+ if(!sb&&!(await ensureAuthReady())){cloudStatus('Server account non raggiungibile: il progetto potrebbe essere in pausa o la connessione assente. Riprova tra qualche minuto.',true,authLogin);return}
  const email=document.getElementById('auth-email').value.trim(),password=document.getElementById('auth-password').value;if(!email||!password){cloudStatus('Inserisci email e password.',true);return}
  setAuthBusy(true);cloudStatus('Accesso in corso…');
  try{
@@ -2580,7 +2613,7 @@ async function authLogin(){
 }
 async function authReset(){
  if(authBusy)return;rememberAuthEmail();
- if(!sb){cloudStatus('Server account non raggiungibile: il progetto potrebbe essere in pausa o la connessione assente. Riprova tra qualche minuto.',true,authReset);return}
+ if(!sb&&!(await ensureAuthReady())){cloudStatus('Server account non raggiungibile: il progetto potrebbe essere in pausa o la connessione assente. Riprova tra qualche minuto.',true,authReset);return}
  const email=document.getElementById('auth-email').value.trim();if(!email){cloudStatus('Inserisci prima il tuo indirizzo email.',true);return}
  setAuthBusy(true);cloudStatus('Invio del link di recupero…');
  try{
@@ -2593,7 +2626,7 @@ async function authReset(){
 document.getElementById('auth-signup').addEventListener('click',authSignup);
 document.getElementById('auth-login').addEventListener('click',authLogin);
 document.getElementById('auth-reset').addEventListener('click',authReset);
-document.getElementById('auth-logout').addEventListener('click',async()=>{if(!sb){cloudStatus('Servizio account non caricato: controlla la connessione e ricarica la pagina.',true);return}
+document.getElementById('auth-logout').addEventListener('click',async()=>{if(!sb&&!(await ensureAuthReady())){cloudStatus('Servizio account non caricato: controlla la connessione e ricarica la pagina.',true);return}
  if(!cloudUser)return;clearTimeout(syncTimer);
  const synced=await syncCloud();
  if(!synced&&hasData(snapshotLocal())){cloudStatus('Disconnessione annullata: la sincronizzazione non è riuscita, così non perdi le modifiche locali. Riprova con connessione attiva.',true);return}
@@ -2613,7 +2646,7 @@ document.getElementById('cloud-sync-now')?.addEventListener('click',async()=>{
  if(ok)renderAppSyncStatus();
  if(btn)btn.disabled=false;
 });
-document.getElementById('auth-update-password').addEventListener('click',async()=>{if(!sb){cloudStatus('Servizio account non caricato: controlla la connessione e ricarica la pagina.',true);return}
+document.getElementById('auth-update-password').addEventListener('click',async()=>{if(!sb&&!(await ensureAuthReady())){cloudStatus('Servizio account non caricato: controlla la connessione e ricarica la pagina.',true);return}
  const password=document.getElementById('auth-password').value;
  if(password.length<8){cloudStatus('La nuova password deve contenere almeno 8 caratteri.',true);return}
  const {error}=await sb.auth.updateUser({password});
@@ -3040,14 +3073,14 @@ renderPersonalProfile();
 
 
 // Mantiene intatta la raccolta locale esistente: stessa chiave e stessa struttura compatibile.
-saveCollection();renderStats();renderCollection();renderBinders();renderWishlist();
-initAuth().catch(e=>{console.error('Avvio autenticazione',e);if(!cloudUser&&typeof setPersonalProfileUser==='function')setPersonalProfileUser(null);cloudStatus(friendlyAuthError(e,'Avvio account non riuscito. Riprova tra qualche minuto.')+' I dati locali sono rimasti disponibili.',true,isRetryableAuthError(e)?()=>location.reload():null)});
+saveCollection();renderStats();
+(window.requestIdleCallback?requestIdleCallback(()=>ensureAuthReady(),{timeout:1800}):setTimeout(()=>ensureAuthReady(),350));function handleAuthInitError(e){console.error('Avvio autenticazione',e);if(!cloudUser&&typeof setPersonalProfileUser==='function')setPersonalProfileUser(null);cloudStatus(friendlyAuthError(e,'Avvio account non riuscito. Riprova tra qualche minuto.')+' I dati locali sono rimasti disponibili.',true,isRetryableAuthError(e)?()=>location.reload():null)}
 // ===== DaQuiDex miglioramenti: prezzi, scan, set, statistiche, backup =====
-const fmtEur=v=>(v==null||isNaN(v))?'prezzo n/d':new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(v);
+const _eurFmt=new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'});const fmtEur=v=>(v==null||isNaN(v))?'prezzo n/d':_eurFmt.format(v);
 function entrySetName(i){return i.setName||String(i.meta||'').split('·')[0].trim()||'Set non specificato'}
 const CONDITION_FACTORS_DEFAULT={MT:1,NM:1,EX:.8,GD:.62,LP:.52,PL:.42,PO:.28};
 function conditionCode(v){const x=String(v||'').trim().toLowerCase();if(['mt','mint'].includes(x))return'MT';if(['nm','near mint'].includes(x))return'NM';if(['ex','excellent'].includes(x))return'EX';if(['gd','good'].includes(x))return'GD';if(['lp','light played','lightly played'].includes(x))return'LP';if(['pl','played'].includes(x))return'PL';if(['po','poor'].includes(x))return'PO';return'NM'}
-function conditionFactors(){try{const v=JSON.parse(localStorage.getItem('daqu dex_condition_factors_v1')||'{}');const o={...CONDITION_FACTORS_DEFAULT};Object.keys(o).forEach(k=>{const n=Number(v[k]);if(n>0&&n<=1.5)o[k]=n});return o}catch(e){return{...CONDITION_FACTORS_DEFAULT}}}
+let _conditionFactorsCache=null;function conditionFactors(){if(_conditionFactorsCache)return _conditionFactorsCache;try{const v=JSON.parse(localStorage.getItem('daqu dex_condition_factors_v1')||'{}');const o={...CONDITION_FACTORS_DEFAULT};Object.keys(o).forEach(k=>{const n=Number(v[k]);if(n>0&&n<=1.5)o[k]=n});_conditionFactorsCache=o;return o}catch(e){_conditionFactorsCache={...CONDITION_FACTORS_DEFAULT};return _conditionFactorsCache}}
 function conditionFactor(i){if(i?.graded)return 1;const base=Number(i?.priceEur);if(!(base>=.5))return 1;return conditionFactors()[conditionCode(i.condition)]??1}
 function adjustedPrice(i){return typeof i?.priceEur==='number'?Math.round(i.priceEur*conditionFactor(i)*100)/100:null}
 function entryValue(i){const p=adjustedPrice(i);return p&&p>0?p*i.quantity:0}
@@ -3105,8 +3138,9 @@ async function refreshPrices(force=false){
 // --- completamento set ---
 const SET_CACHE_KEY='daqu dex_set_cache_v1',SET_CACHE_TTL=7*24*3600*1000;
 const setDataCache=new Map(),setDataPending=new Set();
-function loadSetCacheStore(){try{return JSON.parse(localStorage.getItem(SET_CACHE_KEY)||'{}')}catch(e){return{}}}
-function saveSetCacheStore(store){try{localStorage.setItem(SET_CACHE_KEY,JSON.stringify(store))}catch(e){/* cache piena: pazienza */}}
+let _setCacheStoreMem=null,_setCacheSaveTimer=null;
+function loadSetCacheStore(){if(_setCacheStoreMem)return _setCacheStoreMem;try{const v=JSON.parse(localStorage.getItem(SET_CACHE_KEY)||'{}');_setCacheStoreMem=(v&&typeof v==='object')?v:{}}catch(e){_setCacheStoreMem={}}return _setCacheStoreMem}
+function saveSetCacheStore(store){_setCacheStoreMem=store;clearTimeout(_setCacheSaveTimer);_setCacheSaveTimer=setTimeout(()=>{try{localStorage.setItem(SET_CACHE_KEY,JSON.stringify(_setCacheStoreMem))}catch(e){/* cache piena: pazienza */}},500)}
 function normLocalId(v){return String(v||'').toUpperCase().trim().replace(/^([A-Z]*)0+(?=\d)/,'$1')}
 function setGroupKey(i){return (i.setId||entrySetName(i))+'|'+(i.language||'it')}
 function groupSetInfo(list){
@@ -3125,23 +3159,29 @@ function cachedSetData(lang,setId){
   if(hit&&hit.data)return hit.data; /* scaduta ma utile offline; ensureSetData la aggiorna */
   return undefined;
 }
+const _setDataQueue=[];let _setDataRunning=0,_setDataRenderTimer=null;
+function _scheduleSetDataRender(){clearTimeout(_setDataRenderTimer);_setDataRenderTimer=setTimeout(()=>{renderStats();if(document.getElementById('collection')?.classList.contains('active'))renderCollection()},250)}
 function ensureSetData(lang,setId){
   if(!setId)return;
   const key=lang+'::'+setId;
   const _hit=loadSetCacheStore()[key];if(setDataPending.has(key))return;if(_hit&&Date.now()-_hit.savedAt<SET_CACHE_TTL&&setDataCache.has(key))return;
   setDataPending.add(key);
-  fetch(API+'/'+lang+'/sets/'+encodeURIComponent(setId)).then(async r=>{
+  _setDataQueue.push({lang,setId,key});_runSetDataQueue();
+}
+function _runSetDataQueue(){
+  while(_setDataRunning<3&&_setDataQueue.length){
+   const {lang,setId,key}=_setDataQueue.shift();_setDataRunning++;
+   fetch(API+'/'+lang+'/sets/'+encodeURIComponent(setId)).then(async r=>{
     if(!r.ok)throw Error('set non trovato');
     const d=await r.json();
     const data={name:d.name||'',total:d.cardCount?.total||(d.cards||[]).length||0,officialTotal:d.cardCount?.total||null,official:d.cardCount?.official||null,
       cards:(d.cards||[]).map(c=>({id:String(c.id),localId:String(c.localId||''),name:String(c.name||''),image:c.image||''}))};
     setDataCache.set(key,data);
     const store=loadSetCacheStore();store[key]={savedAt:Date.now(),data};saveSetCacheStore(store);
-  }).catch(()=>{if(!setDataCache.has(key))setDataCache.set(key,null);setTimeout(()=>{if(setDataCache.get(key)===null)setDataCache.delete(key)},60000)}).finally(()=>{
-    setDataPending.delete(key);
-    renderStats();
-    if(document.getElementById('collection').classList.contains('active'))renderCollection();
-  });
+   }).catch(()=>{if(!setDataCache.has(key))setDataCache.set(key,null);setTimeout(()=>{if(setDataCache.get(key)===null)setDataCache.delete(key)},60000)}).finally(()=>{
+    setDataPending.delete(key);_setDataRunning--;_scheduleSetDataRender();_runSetDataQueue();
+   });
+  }
 }
 function completionOf(list){
   const info=groupSetInfo(list);
@@ -3227,7 +3267,7 @@ function openMissing(lang,setId,opts={}){
     +'<input class="search" id="missing-search" type="search" placeholder="Cerca per nome o numero…" style="margin-top:10px">'
     +'<div class="missing-list" id="missing-list"></div>');
   renderMissingList('');
-  document.getElementById('missing-search').addEventListener('input',e=>renderMissingList(e.target.value.trim().toLowerCase()));
+  let _missingTimer=null;document.getElementById('missing-search').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase();clearTimeout(_missingTimer);_missingTimer=setTimeout(()=>renderMissingList(v),140)});
 }
 function renderMissingList(term){
   const box=document.getElementById('missing-list');if(!box||!missingContext)return;
@@ -3377,18 +3417,19 @@ async function refreshWishlistPrices(force=false){
   if(changed){renderWishlist();renderStats()}
 }
 function scheduleWishlistPrices(){clearTimeout(_wishPriceTimer);_wishPriceTimer=setTimeout(()=>refreshWishlistPrices(),700)}
-const _renderWishlist=renderWishlist;
+const _renderWishlist=renderWishlist;let wishlistShown=120;
 renderWishlist=function(){
   const el=document.getElementById('wishlist-list');if(!el){_renderWishlist();return}
   if(!wishlist.length){_renderWishlist();return}
-  el.innerHTML=wishlist.map(w=>'<article class="card">'+imageMarkup(w.image||cardImage(w),w.name,w.cardId)+'<div class="card-name">'+escapeHTML(w.name)+'</div>'
+  el.innerHTML=wishlist.slice(0,wishlistShown).map(w=>'<article class="card">'+imageMarkup(w.image||cardImage(w),w.name,w.cardId)+'<div class="card-name">'+escapeHTML(w.name)+'</div>'
     +'<div class="card-meta">'+escapeHTML(languageName(w.language))+(w.setId?' · '+escapeHTML(w.setId):'')+(w.localId?' · N. '+escapeHTML(w.localId):'')+'</div>'
     +(typeof w.priceEur==='number'?priceHTML({...w,quantity:1}):'<div class="price nd">'+(w.priceUpdatedAt?'prezzo n/d':'prezzo in aggiornamento…')+'</div>')+'<label class="field-label">Condizione cercata</label><select class="cond-select" data-wish-condition="'+escapeHTML(w.id)+'">'+conditionOptions(w.condition)+'</select>'
     +(wishAlert(w)?'<div class="wish-alert">📉 Scesa a <b>'+fmtEur(w.priceEur)+'</b> (prima '+fmtEur(w.referencePriceEur)+')<div class="inline-actions"><button type="button" data-wish-alert-seen="'+escapeHTML(w.id)+'">Segna come visto</button></div></div>':'')
-    +'<div class="inline-actions"><button data-wish-remove="'+escapeHTML(w.id)+'">Rimuovi</button></div></article>').join('');
+    +'<div class="inline-actions"><button data-wish-remove="'+escapeHTML(w.id)+'">Rimuovi</button></div></article>').join('')+(wishlist.length>wishlistShown?'<button type="button" class="dq-more" data-wishlist-more>Mostra altre carte ('+(wishlist.length-wishlistShown)+' restanti)</button>':'');
   scheduleWishlistPrices();
 };
 document.getElementById('wishlist-list')?.addEventListener('click',e=>{
+  if(e.target.closest('[data-wishlist-more]')){wishlistShown+=120;renderWishlist();return}
   const seen=e.target.closest('[data-wish-alert-seen]');if(seen)markWishAlertSeen(seen.dataset.wishAlertSeen);
 });
 document.getElementById('home-stats')?.addEventListener('click',e=>{
@@ -3417,7 +3458,7 @@ renderStats=function(){
     +'</div>'+(priced<collection.length?'<div class="price nd" style="margin-top:8px">Valore calcolato su '+priced+' di '+collection.length+' voci con prezzo disponibile.</div>':'')+'</div></div>':wishlistAlertsHTML()+valueHistoryHTML();
 };
 // --- collezione raggruppata per set ---
-const collapsedSets=new Set();
+const collapsedSets=new Set();let collectionShown=120;
 function cardHTML(i){
   return '<article class="card">'+imageMarkup(i.image||cardImage(i),i.name,i.cardId)+'<div class="card-name">'+escapeHTML(i.name)+'</div>'
   +'<div class="card-meta">'+escapeHTML(i.meta)+'<br>'+escapeHTML(languageName(i.language))+' · '+escapeHTML(i.variantLabel)
@@ -3433,11 +3474,11 @@ renderCollection=function(){
   if(filter){const cur=filter.value;const names=[...new Set(collection.map(entrySetName))].sort((a,b)=>a.localeCompare(b,'it'));
     filter.innerHTML='<option value="">Tutti i set</option>'+names.map(n=>'<option'+(n===cur?' selected':'')+'>'+escapeHTML(n)+'</option>').join('')}
   if(!collection.length){t.innerHTML='<div class="empty"><div class="empty-icon">🃏</div><h3>La tua avventura inizia qui</h3><p>Scansiona la prima carta o cercala per iniziare la raccolta.</p><button class="primary" data-go-scan>📷 Scansiona una carta</button></div>';t.querySelector('[data-go-scan]').onclick=()=>showView('scan');return}
-  let items=[...collection];
+  let items=[...collection];const collectionTotalItems=items.length;
   if(filter?.value)items=items.filter(i=>entrySetName(i)===filter.value);
-  const byName=(a,b)=>a.name.localeCompare(b.name,'it');
-  if(sort==='name'){items.sort(byName);t.innerHTML='<div class="cards">'+items.map(cardHTML).join('')+'</div>';return}
-  if(sort==='value'){items.sort((a,b)=>entryValue(b)-entryValue(a));t.innerHTML='<div class="cards">'+items.map(cardHTML).join('')+'</div>';return}
+  const collectionFilteredTotal=items.length;items=items.slice(0,collectionShown);const collectionMoreHTML=collectionFilteredTotal>collectionShown?'<button type="button" class="dq-more" data-collection-more>Mostra altre carte ('+(collectionFilteredTotal-collectionShown)+' restanti)</button>':'';const byName=(a,b)=>a.name.localeCompare(b.name,'it');
+  if(sort==='name'){items.sort(byName);t.innerHTML='<div class="cards">'+items.map(cardHTML).join('')+'</div>'+collectionMoreHTML;return}
+  if(sort==='value'){items.sort((a,b)=>entryValue(b)-entryValue(a));t.innerHTML='<div class="cards">'+items.map(cardHTML).join('')+'</div>'+collectionMoreHTML;return}
   const groups=new Map();items.forEach(i=>{const k=setGroupKey(i);if(!groups.has(k))groups.set(k,[]);groups.get(k).push(i)});
   const langsPerSet={};groups.forEach(list=>{const n=entrySetName(list[0]);langsPerSet[n]=(langsPerSet[n]||0)+1});
   t.innerHTML=[...groups.entries()].sort((a,b)=>entrySetName(a[1][0]).localeCompare(entrySetName(b[1][0]),'it')).map(([key,list])=>{
@@ -3450,17 +3491,18 @@ renderCollection=function(){
     return '<div class="set-section"><button class="set-head" data-set-toggle="'+escapeHTML(key)+'">'+_setImg+'<span><strong>'+escapeHTML(name)+escapeHTML(langNote)+'</strong><small>'+n+' carte · '+list.length+' voci '+(closed?'▸':'▾')+'</small></span><span class="set-value">'+fmtEur(v)+'</span></button>'
     +completionHTML(list)
     +'<div class="set-body"'+(closed?' hidden':'')+'><div class="cards">'+list.sort(byName).map(cardHTML).join('')+'</div></div></div>';
-  }).join('')||'<div class="empty"><p>Nessuna carta in questo set.</p></div>';
+  }).join('')+collectionMoreHTML||'<div class="empty"><p>Nessuna carta in questo set.</p></div>';
   if(typeof queueSetCoversInDom==='function')queueSetCoversInDom();
 };
 document.getElementById('collection-list').addEventListener('click',e=>{
+  if(e.target.closest('[data-collection-more]')){collectionShown+=120;renderCollection();return}
   const miss=e.target.closest('[data-missing]');
   if(miss){const [lang,setId]=miss.dataset.missing.split('::');openMissing(lang,setId);return}
   const h=e.target.closest('[data-set-toggle]');if(!h)return;
   const name=h.dataset.setToggle;collapsedSets.has(name)?collapsedSets.delete(name):collapsedSets.add(name);renderCollection();
 });
-document.getElementById('set-filter')?.addEventListener('change',renderCollection);
-document.getElementById('sort-mode')?.addEventListener('change',renderCollection);
+document.getElementById('set-filter')?.addEventListener('change',()=>{collectionShown=120;renderCollection()});
+document.getElementById('sort-mode')?.addEventListener('change',()=>{collectionShown=120;renderCollection()});
 // --- dettagli con prezzo ---
 const _openCardInfo=openCardInfo;
 openCardInfo=async function(lang,id,name){
@@ -3525,7 +3567,7 @@ const scanStatus=m=>{document.getElementById('scan-status').textContent=m};
 function loadTesseract(){
   if(window.Tesseract)return Promise.resolve();
   if(!tesseractPromise)tesseractPromise=new Promise((res,rej)=>{
-    const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+    const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';sc.async=true;
     sc.onload=res;sc.onerror=()=>{tesseractPromise=null;rej(Error('OCR non caricato (connessione?)'))};document.head.appendChild(sc)});
   return tesseractPromise;
 }
@@ -6026,7 +6068,7 @@ function renderExpansionsList(){
   box.innerHTML=html||'<div class="empty"><p>Nessuna espansione con questi filtri.</p></div>';
   queueSetCoversInDom();
 }
-document.getElementById('expansions-search')?.addEventListener('input',e=>{expQuery=e.target.value;renderExpansionsList()});
+let _expSearchTimer=null;document.getElementById('expansions-search')?.addEventListener('input',e=>{expQuery=e.target.value;clearTimeout(_expSearchTimer);_expSearchTimer=setTimeout(renderExpansionsList,140)});
 document.getElementById('expansions-filters')?.addEventListener('click',e=>{
   const b=e.target.closest('[data-exp-filter]');if(!b)return;
   expFilter=b.dataset.expFilter;
@@ -6095,7 +6137,7 @@ function appUpdateChanged(baseline,current){
 }
 /* NEWS-PURE-END */
 const NEWS_KEY='daqu dex_news_v1',NEWS_SETTINGS_KEY='daqu dex_settings_v1';
-const APP_VERSION='2026.12.14.30';
+const APP_VERSION='2026.12.14.31';
 /* Prodotti sigillati (box, ETB, buste): nessuna fonte gratuita affidabile trovata.
    Struttura pronta: quando ci sarà una fonte stabile, i prodotti andranno qui
    come {name,date,note} e compariranno nella sezione Novità senza altre modifiche. */
@@ -6355,6 +6397,7 @@ async function openExpansion(setId){
     if(expDetailSetId===setId){expDetailCards=[];renderExpansionDetail()}
   }
 }
+let expDetailShown=160;
 function renderExpansionDetail(){
   const head=document.getElementById('exp-detail-head'),box=document.getElementById('exp-detail-cards'),status=document.getElementById('exp-detail-status');
   if(!head||!expDetailSetId)return;
@@ -6379,10 +6422,10 @@ function renderExpansionDetail(){
     if(q&&!card.name.toLowerCase().includes(q)&&!card.localId.toLowerCase().includes(q))return false;
     return true;
   });
-  status.textContent=rows.length+' carte mostrate · evidenziate quelle che hai già (qualsiasi lingua)';
+  status.textContent=rows.length+' carte mostrate · evidenziate quelle che hai già (qualsiasi lingua)'+(rows.length>expDetailShown?' · prime '+expDetailShown+' visibili':'');
   queueSetCoversInDom();
   enrichSetImages(expDetailSetId,expDetailCards);
-  box.innerHTML=rows.length?'<div class="exp-cards">'+rows.map(card=>{
+  box.innerHTML=rows.length?'<div class="exp-cards">'+rows.slice(0,expDetailShown).map(card=>{
     const qty=ownedKeys.get(normLocalId(card.localId))||0;
     const wished=wishlist.some(w=>w.id==='it::'+card.id);
     const _src=cardImage(card);const img=_src?'<img src="'+escapeHTML(_src.replace('/high.webp','/low.webp'))+'" alt="'+escapeHTML(card.name)+'" loading="lazy" referrerpolicy="no-referrer" data-fallback-card="'+escapeHTML(card.id)+'" onerror="this.style.visibility=\'hidden\';queueCardImageFallbacks(this.parentElement)">':'<img alt="'+escapeHTML(card.name)+'" loading="lazy" referrerpolicy="no-referrer" data-fallback-card="'+escapeHTML(card.id)+'" style="visibility:hidden">';
@@ -6390,18 +6433,19 @@ function renderExpansionDetail(){
       +'<div class="exp-card-name">'+escapeHTML(card.name)+'</div><div class="exp-card-num">N. '+escapeHTML(card.localId)+'</div>'
       +'<div class="inline-actions"><button type="button" data-exp-add="'+escapeHTML(card.id)+'">＋ Collezione</button>'
       +'<button type="button" class="alt" data-exp-wish="'+escapeHTML(card.id)+'" data-exp-name="'+escapeHTML(card.name)+'" data-exp-image="'+escapeHTML(cardImage(card))+'">'+(wished?'✓ Desideri':'☆ Desideri')+'</button></div></article>';
-  }).join('')+'</div>':'<div class="empty"><p>Nessuna carta con questi filtri.</p></div>';
+  }).join('')+'</div>'+(rows.length>expDetailShown?'<button type="button" class="dq-more" data-exp-more>Mostra altre carte ('+(rows.length-expDetailShown)+' restanti)</button>':''):'<div class="empty"><p>Nessuna carta con questi filtri.</p></div>';
   queueCardImageFallbacks(box);
 }
 document.getElementById('exp-detail-back')?.addEventListener('click',()=>showView('expansions'));
-document.getElementById('exp-detail-search')?.addEventListener('input',e=>{expDetailQuery=e.target.value;renderExpansionDetail()});
+let _expDetailTimer=null;document.getElementById('exp-detail-search')?.addEventListener('input',e=>{expDetailQuery=e.target.value;expDetailShown=160;clearTimeout(_expDetailTimer);_expDetailTimer=setTimeout(renderExpansionDetail,140)});
 document.getElementById('exp-detail-filters')?.addEventListener('click',e=>{
   const b=e.target.closest('[data-exp-detail-filter]');if(!b)return;
-  expDetailFilter=b.dataset.expDetailFilter;
+  expDetailFilter=b.dataset.expDetailFilter;expDetailShown=160;
   document.querySelectorAll('#exp-detail-filters button').forEach(x=>x.classList.toggle('active',x===b));
   renderExpansionDetail();
 });
 document.getElementById('exp-detail-cards')?.addEventListener('click',async e=>{
+  if(e.target.closest('[data-exp-more]')){expDetailShown+=160;renderExpansionDetail();return}
   const wish=e.target.closest('[data-exp-wish]');
   if(wish){
     const id=wish.dataset.expWish,wishId='it::'+id;
@@ -7101,9 +7145,9 @@ async function sgSearchGraded(){
 /* --- eventi --- */
 document.getElementById('sealed-add')?.addEventListener('click',()=>sgOpenSealedForm(null));
 document.getElementById('graded-add')?.addEventListener('click',()=>sgOpenGradedForm(null));
-document.getElementById('sealed-search')?.addEventListener('input',e=>{sgSealedQuery=e.target.value.trim().toLowerCase();renderSealed()});
+let _sealedSearchTimer=null;document.getElementById('sealed-search')?.addEventListener('input',e=>{sgSealedQuery=e.target.value.trim().toLowerCase();clearTimeout(_sealedSearchTimer);_sealedSearchTimer=setTimeout(renderSealed,140)});
 document.getElementById('sealed-sort')?.addEventListener('change',e=>{sgSealedSort=e.target.value;renderSealed()});
-document.getElementById('graded-search-filter')?.addEventListener('input',e=>{sgGradedQuery=e.target.value.trim().toLowerCase();renderGraded()});
+let _gradedSearchTimer=null;document.getElementById('graded-search-filter')?.addEventListener('input',e=>{sgGradedQuery=e.target.value.trim().toLowerCase();clearTimeout(_gradedSearchTimer);_gradedSearchTimer=setTimeout(renderGraded,140)});
 document.getElementById('sealed-cancel')?.addEventListener('click',()=>{document.getElementById('sealed-form').hidden=true;sgSealedEditId=null});
 document.getElementById('graded-cancel')?.addEventListener('click',()=>{document.getElementById('graded-form').hidden=true;sgGradedEditId=null});
 document.getElementById('sealed-photo')?.addEventListener('change',async e=>{
@@ -7889,7 +7933,7 @@ document.getElementById('public-include-duplicates')?.addEventListener('change',
  savePublicProfileSettings();
  renderPublicProfileSettings();
 });
-document.getElementById('public-featured-search')?.addEventListener('input',renderPublicFeaturedPicker);
+let _publicSearchTimer=null;document.getElementById('public-featured-search')?.addEventListener('input',()=>{clearTimeout(_publicSearchTimer);_publicSearchTimer=setTimeout(renderPublicFeaturedPicker,140)});
 document.getElementById('public-featured-list')?.addEventListener('change',event=>{
  const checkbox=event.target.closest('[data-public-featured]');
  if(!checkbox)return;
@@ -8571,12 +8615,12 @@ tutorialCard?.addEventListener('touchend',e=>{
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(tutorialMaybeShow,700)});
 // Controllo leggero: copre primo login/registrazione e ritorno a UI libera dopo scan/modali.
 setTimeout(tutorialMaybeShow,1400);
-setInterval(tutorialMaybeShow,3000);
+const _tutorialInterval=setInterval(()=>{if(!tutorialState.open&&tutorialSeen(tutorialCurrentKey())){clearInterval(_tutorialInterval);return}tutorialMaybeShow()},3000);
 
 // avvio: statistiche + prezzi in background
-renderStats();renderCollection();renderWishlist();setTimeout(()=>refreshPrices(),600);setTimeout(()=>refreshWishlistPrices(),900);
+renderStats();const _dqIdle=fn=>window.requestIdleCallback?requestIdleCallback(fn,{timeout:2500}):setTimeout(fn,900);_dqIdle(()=>{refreshPrices();refreshWishlistPrices()});
 setInterval(()=>{refreshPrices();refreshWishlistPrices()},30*60*1000);
-initNewsSettings();updateNewsBadge();setTimeout(()=>ensureExpansions(),2500);scheduleAppUpdateCheck();
+initNewsSettings();updateNewsBadge();_dqIdle(()=>ensureExpansions());scheduleAppUpdateCheck();
 </script>
 <script>
 /* --- PWA: installazione + service worker (isolato dal resto dell'app) --- */
@@ -9207,7 +9251,7 @@ relChips('releases-lang','data-rel-lang','lang');
 relChips('releases-type','data-rel-type','type');
 relChips('releases-status-filter','data-rel-status','status');
 var search=document.getElementById('releases-search');
-if(search)search.addEventListener('input',function(){relFilter.q=search.value;relFilter.shown=REL_PAGE;renderReleasesList()});
+if(search){var _relTimer=null;search.addEventListener('input',function(){relFilter.q=search.value;relFilter.shown=REL_PAGE;clearTimeout(_relTimer);_relTimer=setTimeout(renderReleasesList,140)})}
 var sort=document.getElementById('releases-sort');
 if(sort)sort.addEventListener('change',function(){relFilter.sort=sort.value;relFilter.shown=REL_PAGE;renderReleasesList()});
 var moreBtn=document.getElementById('releases-more');
