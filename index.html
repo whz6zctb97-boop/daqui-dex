@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101216"><meta name="description" content="DaQuiDex: organizza la tua collezione Pokémon."><meta name="daquidex-version" content="2026.12.14.42"><link rel="manifest" href="manifest.webmanifest"><link rel="preconnect" href="https://api.tcgdex.net" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://assets.tcgdex.net"><link rel="dns-prefetch" href="https://aajejgsxngaeeejjloql.supabase.co"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DaQuiDex"><meta name="application-name" content="DaQuiDex"><title>DaQuiDex — La tua collezione Pokémon</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101216"><meta name="description" content="DaQuiDex: organizza la tua collezione Pokémon."><meta name="daquidex-version" content="2026.12.14.43"><link rel="manifest" href="manifest.webmanifest"><link rel="preconnect" href="https://api.tcgdex.net" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://assets.tcgdex.net"><link rel="dns-prefetch" href="https://aajejgsxngaeeejjloql.supabase.co"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DaQuiDex"><meta name="application-name" content="DaQuiDex"><title>DaQuiDex — La tua collezione Pokémon</title>
 <style>
 :root{color-scheme:dark;--bg:#17191d;--surface:#22252b;--raised:#2b3038;--line:#3b414c;--yellow:#ffda45;--text:#f7f7f4;--muted:#a5aab4;--danger:#ff8585}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.app{width:min(100%,700px);margin:auto;padding:0 17px calc(100px + env(safe-area-inset-bottom))}header{display:flex;align-items:center;justify-content:space-between;padding:22px 0 18px}.brand{font-size:25px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--yellow)}.avatar{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--yellow);font-size:19px}.view{display:none}.view.active{display:block}.eyebrow{font-size:11px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase;color:var(--yellow)}.hero{position:relative;overflow:hidden;padding:24px;border:1px solid #51482b;border-radius:22px;background:linear-gradient(135deg,#393426,#25272d)}.hero:after{content:"◉";position:absolute;right:-8px;top:-15px;font-size:145px;color:#ffda4510}.hero h1{position:relative;max-width:360px;margin:12px 0 9px;font-size:30px;line-height:1.1;letter-spacing:-.8px}.hero p{position:relative;max-width:350px;margin:0;color:#c4c6cc;font-size:14px;line-height:1.55}.primary{margin-top:17px;padding:13px 17px;border:0;border-radius:12px;background:var(--yellow);color:#17191d;font-weight:850}.head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 13px}.head h2{margin:0;font-size:18px}.head small{color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat{padding:17px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.stat-label{font-size:12px;color:var(--muted)}.stat-value{margin-top:8px;font-size:25px;font-weight:850}.accent{color:var(--yellow)}.page-title{margin:13px 0 7px;font-size:27px;letter-spacing:-.6px}.desc{margin:0 0 19px;color:var(--muted);font-size:14px;line-height:1.5}.search,.control{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text);outline:none}.search:focus,.control:focus{border-color:var(--yellow)}.field-label{display:block;margin:14px 0 7px;color:var(--muted);font-size:12px;font-weight:750}.hint,.status{margin:13px 0;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:13px;line-height:1.5}.status.error{color:var(--danger);border-color:#754747}.results,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}.card{min-width:0;padding:11px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}.image-wrap{position:relative;width:100%;height:180px;border-radius:9px;overflow:hidden;background:#191b20}.card img{display:block;width:100%;height:100%;object-fit:contain;border-radius:9px;background:#191b20}.image-fallback{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px;text-align:center;color:var(--muted);background:linear-gradient(145deg,#292d35,#1c1f25)}.image-fallback[hidden]{display:none}.image-fallback span:first-child{font-size:34px}.image-fallback span:last-child{font-size:11px;line-height:1.35}.card-name{margin:9px 0 4px;font-size:13px;font-weight:800;line-height:1.3}.card-meta{min-height:29px;color:var(--muted);font-size:11px;line-height:1.35}.card button,.qty button{width:100%;margin-top:9px;padding:10px;border:0;border-radius:10px;background:var(--yellow);color:#17191d;font-size:12px;font-weight:850}.card button.secondary{background:#414650;color:#fff}.card .variant-panel{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.language-choice{width:100%;margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-size:12px}.match-row{margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised)}.match-name{font-size:12px;font-weight:750}.match-name span{color:var(--muted);font-weight:400}.match-row button{margin-top:7px}.variant-note{margin:7px 0;color:var(--muted);font-size:11px;line-height:1.4}.qty{display:flex;align-items:center;gap:8px;margin-top:9px}.qty button{width:36px;margin:0;padding:8px}.qty span{flex:1;text-align:center;font-weight:800}.empty{padding:25px 17px;text-align:center;border:1px dashed #4b515d;border-radius:17px;background:var(--surface)}.empty-icon{font-size:35px;margin-bottom:8px}.empty h3{margin:0 0 7px;font-size:16px}.empty p{max-width:350px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.55}.bottom{position:fixed;z-index:5;right:0;bottom:0;left:0;padding:9px 8px calc(9px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#1c1e23f7;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.nav{display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,700px);margin:auto}.nav button{padding:5px 2px;border:0;background:none;color:var(--muted);font-size:11px}.nav button span{display:block;margin-bottom:4px;font-size:20px}.nav button.active{color:var(--yellow);font-weight:850}.footer{text-align:center;color:#777e89;font-size:11px;margin:25px 0 0}.small-button{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-size:12px}@media(min-width:560px){.results,.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.image-wrap{height:205px}}
 
@@ -1615,7 +1615,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="feedback-actions"><button class="feedback-send" type="submit">✉️ Invia via email</button><div class="feedback-alt-row"><button class="feedback-alt" type="button" id="feedback-copy">📋 Copia feedback</button><button class="feedback-alt" type="button" id="feedback-share">🔗 Condividi</button></div></div>
 <p class="feedback-status" id="feedback-status" aria-live="polite"></p>
 <div class="feedback-draft-row"><span class="feedback-draft-note" id="feedback-draft-note">La bozza resta salvata solo su questo dispositivo finché non la invii o la copi.</span><button class="feedback-clear" type="button" id="feedback-clear">Cancella bozza</button></div>
-</form></div></section><section class="view" id="legal"><button class="pdq-back" type="button" data-back="1">← Indietro</button><p class="legal-eyebrow">Trasparenza, senza giri di parole</p><h1 class="page-title">⚖️ Privacy e Termini</h1><p class="desc">DaQuiDex è gratuita per tutti. Qui trovi, in italiano semplice, come vengono trattati i tuoi dati, le regole d’uso dell’app e la dicitura sull’app non ufficiale Pokémon.</p><p class="legal-updated">Ultimo aggiornamento: 14 dicembre 2026 · Versione app 2026.12.14.42</p><div class="legal-jump"><button type="button" data-legal-target="legal-unofficial">App non ufficiale</button><button type="button" data-legal-target="legal-privacy">Privacy</button><button type="button" data-legal-target="legal-terms">Termini d’uso</button></div>
+</form></div></section><section class="view" id="legal"><button class="pdq-back" type="button" data-back="1">← Indietro</button><p class="legal-eyebrow">Trasparenza, senza giri di parole</p><h1 class="page-title">⚖️ Privacy e Termini</h1><p class="desc">DaQuiDex è gratuita per tutti. Qui trovi, in italiano semplice, come vengono trattati i tuoi dati, le regole d’uso dell’app e la dicitura sull’app non ufficiale Pokémon.</p><p class="legal-updated">Ultimo aggiornamento: 14 dicembre 2026 · Versione app 2026.12.14.43</p><div class="legal-jump"><button type="button" data-legal-target="legal-unofficial">App non ufficiale</button><button type="button" data-legal-target="legal-privacy">Privacy</button><button type="button" data-legal-target="legal-terms">Termini d’uso</button></div>
 <div class="legal-card legal-unofficial" id="legal-unofficial"><h2>⭐ App non ufficiale Pokémon</h2><p><strong>DaQuiDex è un progetto indipendente e non ufficiale.</strong> Non è affiliato, approvato, sponsorizzato o in alcun modo collegato a Nintendo, Creatures Inc., GAME FREAK inc. o The Pokémon Company.</p><p>Pokémon, i nomi dei Pokémon, i nomi dei set e degli altri prodotti, i marchi, le immagini delle carte e gli altri contenuti protetti appartengono ai rispettivi proprietari. In DaQuiDex sono mostrati solo in modo descrittivo, per permetterti di riconoscere, organizzare e tenere sotto controllo la <strong>tua collezione personale</strong>.</p><p>DaQuiDex non vende carte Pokémon e non è un negozio ufficiale: è uno strumento gratuito per collezionisti, creato da Emanuele Raffa nell’ambito del progetto PARTO DA QUI.</p></div>
 <div class="legal-card" id="legal-privacy"><h2>🔒 Privacy</h2>
 <h3>Chi tratta i tuoi dati</h3><p>DaQuiDex è un progetto personale di <strong>Emanuele Raffa</strong> (PARTO DA QUI). Per qualsiasi domanda sulla privacy, o per esercitare i tuoi diritti, puoi scrivere a <a href="mailto:emanueleraffa@icloud.com">emanueleraffa@icloud.com</a>. Non vengono raccolti dati per pubblicità mirata e i tuoi dati non vengono venduti.</p>
@@ -1936,7 +1936,7 @@ function queueCardImageFallbacks(root){
 }
 function imageMarkup(url,name,cardId){const base=String(url||'').replace(/\/(?:high|low)\.(?:webp|png|jpe?g)(?:\?.*)?$/i,'');const srcset=/assets\.tcgdex\.net/.test(base)?' srcset="'+escapeHTML(base+'/low.webp')+' 245w, '+escapeHTML(base+'/high.webp')+' 600w" sizes="(max-width:560px) 44vw, 220px"':'';const fallback='<div class="image-fallback"><span>🃏</span><span>Immagine non disponibile</span></div>';const fb=cardId?' data-fallback-card="'+escapeHTML(cardId)+'"':'';if(!base)return'<div class="image-wrap"><img alt="'+escapeHTML(name)+'" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer" hidden'+fb+'>'+fallback+'</div>';return'<div class="image-wrap"><img src="'+escapeHTML(url)+'"'+srcset+' data-image-base="'+escapeHTML(base)+'" data-image-attempt="0" alt="'+escapeHTML(name)+'" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer" onerror="window.handleCardImageError(this)"'+fb+'><div class="image-fallback" hidden><span>🃏</span><span>Immagine non disponibile</span></div></div>'}
 window.handleCardImageError=function(img){img.removeAttribute('srcset');const base=img.dataset.imageBase||'',n=Number(img.dataset.imageAttempt||0);const isCatalogBase=/assets\.tcgdex\.net/.test(base);const alternatives=isCatalogBase?['/high.png','/low.webp','/low.png']:[];if(n<alternatives.length){img.dataset.imageAttempt=String(n+1);img.src=base+alternatives[n];return}img.hidden=true;const f=img.parentElement.querySelector('.image-fallback');if(f)f.hidden=false;if(img.dataset.fallbackCard&&!img.dataset.fallbackQueued){delete img.dataset.fallbackQueued;queueCardImageFallbacks(img.parentElement)}};
-let previousView='home';const _viewStack=[];function showView(name,fromBack){if(!views.includes(name))return;const _cur=document.querySelector('.view.active')?.id;if(_cur&&_cur!==name){previousView=_cur;if(!fromBack){_viewStack.push(_cur);if(_viewStack.length>30)_viewStack.shift()}}if(name!=='scan'&&typeof stopCamera==='function')stopCamera();document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('.nav button').forEach(x=>{const a=x.dataset.view===name;x.classList.toggle('active',a);if(a)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});if(name==='collection')renderCollection();if(name==='binders')renderBinders();if(name==='wishlist')renderWishlist();if(name==='duplicates'&&typeof renderDuplicates==='function')renderDuplicates();if(name==='expansions'){if(typeof renderExpansions==='function')renderExpansions();if(typeof newsMarkSeen==='function')newsMarkSeen()}if(name==='achievements'&&typeof renderAchievements==='function')renderAchievements();if(name==='sealed'&&typeof renderSealed==='function')renderSealed();if(name==='graded'&&typeof renderGraded==='function')renderGraded();if(name==='advanced-stats'&&typeof renderAdvancedStats==='function')renderAdvancedStats();if(name==='releases'&&typeof renderReleases==='function')renderReleases();queueCardImageFallbacks(document.getElementById(name));window.scrollTo(0,0);const _h=document.querySelector('#'+name+' h1, #'+name+' .page-title');if(_h){_h.setAttribute('tabindex','-1');if(document.activeElement&&document.activeElement!==document.body&&!document.getElementById(name)?.contains(document.activeElement))_h.focus({preventScroll:true})}}document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>{const cur=document.querySelector('.view.active')?.id;let dest='home';while(_viewStack.length){const v=_viewStack.pop();if(v&&v!==cur){dest=v;break}}showView(dest,true)}));
+let previousView='home';const _viewStack=[];function showView(name,fromBack){if(!views.includes(name))return;const _cur=document.querySelector('.view.active')?.id;if(_cur&&_cur!==name){previousView=_cur;if(!fromBack){_viewStack.push(_cur);if(_viewStack.length>30)_viewStack.shift()}}if(name!=='scan'&&typeof stopCamera==='function')stopCamera();document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('.nav button').forEach(x=>{const a=x.dataset.view===name;x.classList.toggle('active',a);if(a)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});if((name==='scan'||name==='search')&&typeof scanWarmup==='function')scanWarmup();if(name==='collection')renderCollection();if(name==='binders')renderBinders();if(name==='wishlist')renderWishlist();if(name==='duplicates'&&typeof renderDuplicates==='function')renderDuplicates();if(name==='expansions'){if(typeof renderExpansions==='function')renderExpansions();if(typeof newsMarkSeen==='function')newsMarkSeen()}if(name==='achievements'&&typeof renderAchievements==='function')renderAchievements();if(name==='sealed'&&typeof renderSealed==='function')renderSealed();if(name==='graded'&&typeof renderGraded==='function')renderGraded();if(name==='advanced-stats'&&typeof renderAdvancedStats==='function')renderAdvancedStats();if(name==='releases'&&typeof renderReleases==='function')renderReleases();queueCardImageFallbacks(document.getElementById(name));window.scrollTo(0,0);const _h=document.querySelector('#'+name+' h1, #'+name+' .page-title');if(_h){_h.setAttribute('tabindex','-1');if(document.activeElement&&document.activeElement!==document.body&&!document.getElementById(name)?.contains(document.activeElement))_h.focus({preventScroll:true})}}document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>{const cur=document.querySelector('.view.active')?.id;let dest='home';while(_viewStack.length){const v=_viewStack.pop();if(v&&v!==cur){dest=v;break}}showView(dest,true)}));
 function totalQuantity(){return collection.reduce((s,x)=>s+x.quantity,0)}function renderStats(){const n=totalQuantity();document.getElementById('total-cards').textContent=n;document.getElementById('home-count').textContent=n+' carte';document.getElementById('total-value').textContent='— €';const t=document.getElementById('home-collection');if(!n){t.innerHTML='<div class="empty"><div class="empty-icon">🃏</div><h3>La tua avventura inizia qui</h3><p>Aggiungi le tue prime carte per vederle comparire qui.</p><button class="primary" id="home-search">＋ Cerca una carta</button></div>';document.getElementById('home-search').onclick=()=>showView('search');return}t.innerHTML='<div class="cards">'+collection.slice(0,4).map(i=>'<article class="card">'+imageMarkup(i.image||cardImage(i),i.name,i.cardId)+'<div class="card-name">'+escapeHTML(i.name)+'</div><div class="card-meta">'+escapeHTML(i.variantLabel)+'<br>Quantità: '+i.quantity+'</div></article>').join('')+'</div><button class="primary" id="open-collection">Apri tutta la collezione</button>';document.getElementById('open-collection').onclick=()=>showView('collection')}
 function renderCollection(){const t=document.getElementById('collection-list');document.getElementById('collection-count').textContent=totalQuantity()+' carte';if(!collection.length){t.innerHTML='<div class="empty"><div class="empty-icon">🃏</div><h3>La tua avventura inizia qui</h3><p>Non hai ancora aggiunto carte. Vai alla ricerca per iniziare a costruire la tua raccolta.</p><button class="primary" data-go-search>＋ Cerca una carta</button></div>';t.querySelector('[data-go-search]').onclick=()=>showView('search');return}t.innerHTML='<div class="cards">'+collection.map(i=>'<article class="card">'+imageMarkup(i.image||cardImage(i),i.name,i.cardId)+'<div class="card-name">'+escapeHTML(i.name)+'</div><div class="card-meta">'+escapeHTML(i.meta)+'<br>'+escapeHTML(languageName(i.language))+' · '+escapeHTML(i.variantLabel)+(i.condition?' · '+escapeHTML(i.condition):'')+(i.graded?' · '+escapeHTML(i.gradingCompany||'Gradata')+' '+escapeHTML(i.grade||''):'')+'</div><div class="qty"><button data-action="minus" aria-label="Diminuisci quantità" data-entry="'+escapeHTML(i.entryKey)+'">−</button><span>× '+i.quantity+'</span><button data-action="plus" aria-label="Aumenta quantità" data-entry="'+escapeHTML(i.entryKey)+'">＋</button></div><div class="inline-actions"><button type="button" data-action="details" data-entry="'+escapeHTML(i.entryKey)+'">Dettagli / modifica</button><button class="secondary" data-action="remove" data-entry="'+escapeHTML(i.entryKey)+'">Rimuovi</button></div></article>').join('')+'</div>'}
 document.getElementById('collection-list').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;const i=collection.find(x=>x.entryKey===b.dataset.entry);if(!i)return;if(b.dataset.action==='details'){editCard(i);return}if(b.dataset.action==='plus')i.quantity=Math.min(9999,i.quantity+1);if(b.dataset.action==='minus'){i.quantity--;if(i.quantity<1)collection=collection.filter(x=>x.entryKey!==i.entryKey)}if(b.dataset.action==='remove')collection=collection.filter(x=>x.entryKey!==i.entryKey);if(saveCollection()){renderStats();renderCollection()}});
@@ -2015,6 +2015,29 @@ try{
 document.getElementById('search-results').addEventListener('click',e=>{const b=e.target.closest('[data-variants]');if(b)openVariants(b)});
 document.getElementById('search-results').addEventListener('change',event=>{const select=event.target.closest('[data-card-language]');if(!select)return;const article=select.closest('.card');const panel=article.querySelector('[data-panel]');const button=article.querySelector('[data-variants]');panel.hidden=true;panel.innerHTML='';panel.dataset.loadedKey='';button.textContent='Carica varianti'});
 function applySearchFilters(){const raw=(document.getElementById('filter-number')?.value||'').trim();document.querySelectorAll('#search-results [data-card-id]').forEach(card=>{card.hidden=!!(raw&&typeof scanLocalIdMatches==='function'&&!scanLocalIdMatches(card.dataset.cardNumber||'',raw))})}document.getElementById('filter-number').addEventListener('input',applySearchFilters);
+/* Cache ricerca a mano: stessa ricerca ripetuta = risposta immediata
+ * dall'indice locale, niente fetch. Persistita (campi minimi) 24h. */
+const manualSearchCache=new Map();
+const MANUAL_SEARCH_KEY='daquidex_manual_search_v1';
+function manualCacheLoad(){
+  try{
+    const d=JSON.parse(localStorage.getItem(MANUAL_SEARCH_KEY)||'null');
+    if(d&&Array.isArray(d.entries))d.entries.forEach(([k,v])=>{
+      if(v&&Date.now()-v.t<24*3600*1000)manualSearchCache.set(k,v);
+    });
+  }catch(e){}
+}
+function manualCacheSave(){
+  try{
+    const entries=[...manualSearchCache.entries()].slice(-40).map(([k,v])=>[k,{
+      t:v.t,list:(v.list||[]).slice(0,60).map(c=>({id:c.id,name:c.name,
+        localId:c.localId,image:c.image,_lang:c._lang,illustrator:c.illustrator,
+        rarity:c.rarity,hp:c.hp,_reasons:(c._reasons||[]).slice(0,3),
+        set:c.set?{id:c.set.id,name:c.set.name}:undefined}))}]);
+    localStorage.setItem(MANUAL_SEARCH_KEY,JSON.stringify({entries}));
+  }catch(e){}
+}
+manualCacheLoad();
 async function searchCards(term){
 const status=document.getElementById('search-status'),results=document.getElementById('search-results'),sequence=++searchSequence;
 status.classList.remove('error');
@@ -2034,9 +2057,11 @@ const read={name:parsed.name||'',number:parsed.number||'',
 const bits=[parsed.name,parsed.printedSetCode,parsed.number,parsed.stamp,
   parsed.gradedCompany].filter(Boolean).join(' · ');
 status.textContent='Cerco '+(bits||term)+' nel catalogo…';results.innerHTML='';
+const _cacheKey=term.toLowerCase().replace(/\s+/g,' ')+'|'+numField;
 try{
- let list=[];
- if(typeof batchFindCandidates==='function'&&(parsed.number||parsed.printedSetCode||parsed.stamp||parsed.gradedCompany)){
+ const _hit=manualSearchCache.get(_cacheKey);
+ let list=(_hit&&Date.now()-_hit.t<24*3600*1000)?_hit.list:[];
+ if(!list.length&&typeof batchFindCandidates==='function'&&(parsed.number||parsed.printedSetCode||parsed.stamp||parsed.gradedCompany)){
    list=await batchFindCandidates(read);
  }
  if(!list.length&&parsed.name){
@@ -2046,9 +2071,17 @@ try{
    const langs=[...new Set([parsed.lang,'it','en'].filter(Boolean))];
    await Promise.all([...terms].slice(0,3).flatMap(t=>langs.map(async lang=>{
      try{
-       const r=await fetch(API+'/'+lang+'/cards?name='+encodeURIComponent(t));
-       if(!r.ok)return;
-       const data=await r.json();
+       const _qk=lang+'|name|'+t.toLowerCase();
+       let data=(typeof scanQueryCache!=='undefined')?scanQueryCache.get(_qk):null;
+       if(!data){
+         const r=await fetch(API+'/'+lang+'/cards?name='+encodeURIComponent(t));
+         if(!r.ok)return;
+         data=await r.json();
+         if(typeof scanQueryCache!=='undefined'){
+           if(scanQueryCache.size>=160)scanQueryCache.delete(scanQueryCache.keys().next().value);
+           scanQueryCache.set(_qk,data);
+         }
+       }
        (Array.isArray(data)?data:[]).slice(0,120).forEach(c=>{
          const k=lang+'::'+c.id;
          if(!found.has(k))found.set(k,{...c,_lang:lang});
@@ -2059,6 +2092,11 @@ try{
    if(typeof batchRankCandidates==='function')list=batchRankCandidates(list,read,null);
  }
  if(sequence!==searchSequence)return;
+ if(Array.isArray(list)&&list.length){
+   manualSearchCache.set(_cacheKey,{t:Date.now(),list});
+   if(manualSearchCache.size>40)manualSearchCache.delete(manualSearchCache.keys().next().value);
+   manualCacheSave();
+ }
  if(!Array.isArray(list)||!list.length){
    status.textContent='Nessuna carta trovata per “'+term+'”. Prova nome + numero (es. Charizard 223/197) o codice set + numero (es. OBF 223/197).';
    return;
@@ -2074,7 +2112,7 @@ try{
  console.error(error);
 }
 }
-const input=document.getElementById('search-input');input.addEventListener('input',()=>{clearTimeout(searchTimer);const term=input.value.trim();if(term.length<2){searchSequence++;document.getElementById('search-status').textContent='Scrivi almeno 2 caratteri per iniziare la ricerca in italiano.';document.getElementById('search-results').innerHTML='';return}searchTimer=setTimeout(()=>searchCards(term),450)});document.getElementById('search-form').addEventListener('submit',e=>{e.preventDefault();clearTimeout(searchTimer);const term=input.value.trim();if(term.length>=2)searchCards(term)});
+const input=document.getElementById('search-input');input.addEventListener('input',()=>{clearTimeout(searchTimer);const term=input.value.trim();if(term.length<2){searchSequence++;document.getElementById('search-status').textContent='Scrivi almeno 2 caratteri per iniziare la ricerca in italiano.';document.getElementById('search-results').innerHTML='';return}searchTimer=setTimeout(()=>searchCards(term),220)});document.getElementById('search-form').addEventListener('submit',e=>{e.preventDefault();clearTimeout(searchTimer);const term=input.value.trim();if(term.length>=2)searchCards(term)});
 
 window.addEventListener('pagehide',()=>{if(typeof syncCloud==='function'&&cloudReady&&cloudUser)syncCloud()});
 // ACCOUNT E SINCRONIZZAZIONE SUPABASE
@@ -4023,7 +4061,7 @@ document.getElementById('scan-results')?.addEventListener('click',async e=>{
 
 // ===== SCAN MULTIPLO: fino a 30 foto, OCR accurato, conferma sempre manuale =====
 const BATCH_SCAN_MAX=30;
-let batchScan=null,batchOCRWorker=null,batchOCRWorkerPromise=null;
+let batchScan=null;
 function batchEsc(v){return escapeHTML(v)}
 function batchNormText(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\u3040-\u30ff\u4e00-\u9fff]+/g,' ').trim()}
 function batchNameSimilarity(a,b){
@@ -4537,27 +4575,40 @@ function batchMergeReads(reads){
     confidence:confReads.length?Math.round(confReads.reduce((s,r)=>s+(Number(r.confidence)||0),0)/confReads.length):0,
     passes:reads.length};
 }
-async function batchGetOCRWorker(){
+/* Pool OCR: 2 worker Tesseract riusati, cosi le ROI dei 3 particolari
+ * (nome alto-sx + basso-sx) si leggono in parallelo invece che in fila.
+ * Seconda corsia solo su dispositivi con abbastanza core/memoria:
+ * su telefoni deboli resta 1 worker (precisione identica, meno RAM). */
+const batchOCRWorkers=[null,null],batchOCRWorkerPromises=[null,null],
+  batchOCRQueues=[Promise.resolve(),Promise.resolve()];
+function scanOCRParallel(){
+  try{
+    if(navigator.deviceMemory&&navigator.deviceMemory<4)return false;
+    return (navigator.hardwareConcurrency||2)>=4;
+  }catch(e){return false}
+}
+async function batchGetOCRWorker(lane){
+  lane=lane?1:0;
   await loadTesseract();
-  if(batchOCRWorker)return batchOCRWorker;
-  if(!batchOCRWorkerPromise){
-    batchOCRWorkerPromise=(async()=>{
+  if(batchOCRWorkers[lane])return batchOCRWorkers[lane];
+  if(!batchOCRWorkerPromises[lane]){
+    batchOCRWorkerPromises[lane]=(async()=>{
       if(typeof Tesseract.createWorker!=='function')return null;
-      try{batchOCRWorker=await Tesseract.createWorker('ita+eng');return batchOCRWorker}
-      catch(e){batchOCRWorker=null;batchOCRWorkerPromise=null;return null}
+      try{batchOCRWorkers[lane]=await Tesseract.createWorker('ita+eng');return batchOCRWorkers[lane]}
+      catch(e){batchOCRWorkers[lane]=null;batchOCRWorkerPromises[lane]=null;return null}
     })();
   }
-  return batchOCRWorkerPromise;
+  return batchOCRWorkerPromises[lane];
 }
-let batchOCRQueue=Promise.resolve();
-async function batchOCRPass(image,psm,opts){
-  const run=()=>batchOCRPassInner(image,psm,opts);
-  const result=batchOCRQueue.then(run,run);
-  batchOCRQueue=result.catch(()=>{});
-  let timer;try{return await Promise.race([result,new Promise((_,rej)=>{timer=setTimeout(()=>rej(Error('OCR troppo lento: riprova con foto più nitida')),90000)})])}catch(e){if(/OCR troppo lento/.test(e.message||'')){try{if(batchOCRWorker&&batchOCRWorker.terminate)await batchOCRWorker.terminate()}catch(_){}batchOCRWorker=null;batchOCRWorkerPromise=null;batchOCRQueue=Promise.resolve()}throw e}finally{clearTimeout(timer)}
+async function batchOCRPass(image,psm,opts,lane){
+  lane=(lane&&scanOCRParallel())?1:0;
+  const run=()=>batchOCRPassInner(image,psm,opts,lane);
+  const result=batchOCRQueues[lane].then(run,run);
+  batchOCRQueues[lane]=result.catch(()=>{});
+  let timer;try{return await Promise.race([result,new Promise((_,rej)=>{timer=setTimeout(()=>rej(Error('OCR troppo lento: riprova con foto più nitida')),90000)})])}catch(e){if(/OCR troppo lento/.test(e.message||'')){try{if(batchOCRWorkers[lane]&&batchOCRWorkers[lane].terminate)await batchOCRWorkers[lane].terminate()}catch(_){}batchOCRWorkers[lane]=null;batchOCRWorkerPromises[lane]=null;batchOCRQueues[lane]=Promise.resolve()}throw e}finally{clearTimeout(timer)}
 }
-async function batchOCRPassInner(image,psm,opts){
-  const worker=await batchGetOCRWorker();
+async function batchOCRPassInner(image,psm,opts,lane){
+  const worker=await batchGetOCRWorker(lane);
   const params={tessedit_pageseg_mode:String(psm),preserve_interword_spaces:'1',
     user_defined_dpi:'300',tessedit_do_invert:'0'};
   if(opts&&opts.whitelist)params.tessedit_char_whitelist=opts.whitelist;
@@ -4567,10 +4618,21 @@ async function batchOCRPassInner(image,psm,opts){
       if(worker.setParameters)await worker.setParameters(params);
       const {data}=await worker.recognize(image);
       return{text:data?.text||'',confidence:Number(data?.confidence)||0};
-    }catch(e){try{if(worker.terminate)worker.terminate()}catch(_){}batchOCRWorker=null;batchOCRWorkerPromise=null}
+    }catch(e){try{if(worker.terminate)worker.terminate()}catch(_){}batchOCRWorkers[lane]=null;batchOCRWorkerPromises[lane]=null}
   }
   const {data}=await Tesseract.recognize(image,'ita+eng');
   return{text:data?.text||'',confidence:Number(data?.confidence)||0};
+}
+/* Warm-up: motore OCR + indice set pronti prima dello scatto, cosi la
+ * prima lettura non paga download worker e catalogo set. */
+let _scanWarmupDone=false;
+function scanWarmup(){
+  if(_scanWarmupDone)return;_scanWarmupDone=true;
+  try{loadTesseract().then(()=>{
+    batchGetOCRWorker(0).catch(()=>{});
+    if(scanOCRParallel())batchGetOCRWorker(1).catch(()=>{});
+  }).catch(()=>{})}catch(e){}
+  try{if(typeof scanSetCatalog==='function')scanSetCatalog().catch(()=>{})}catch(e){}
 }
 function batchCanvasBlob(canvas){return new Promise(r=>canvas.toBlob(b=>r(b),'image/jpeg',0.94))}
 /* Rilevamento carta: sfondo stimato dagli angoli, bbox dei pixel diversi.
@@ -4778,17 +4840,21 @@ async function batchPrepareImages(blob){
     if(!landscape)return[R.x,R.y+R.h*yFrac,R.w,R.h*hFrac];
     return[R.x+R.w*(1-yFrac-hFrac),R.y,R.w*hFrac,R.h];
   };
-  const full=await make(R.x,R.y,R.w,R.h,1800,'color',rot);
+  /* Crop pigri memoizzati: prima si preparavano ~35 immagini (canvas +
+   * enhance + JPEG) prima ancora dell'OCR. Ora ogni ROI nasce solo se
+   * la lettura la richiede: caso buono = 3 particolari e basta. */
+  const lazy=fn=>{let pr=null;return()=>pr||(pr=fn())};
+  const full=lazy(()=>make(R.x,R.y,R.w,R.h,1800,'color',rot));
   const [tx,ty,tw,th]=band(0,0.26),[bx,by,bw,bh]=band(0.72,0.28);
-  const top=await make(tx,ty,tw,th,1800,'gray',rot);
-  const bottom=await make(bx,by,bw,bh,1800,'gray',rot);
-  const topBin=await make(tx,ty,tw,th,1600,'binary',rot);
-  const bottomBin=await make(bx,by,bw,bh,1600,'binary',rot);
+  const top=lazy(()=>make(tx,ty,tw,th,1800,'gray',rot));
+  const bottom=lazy(()=>make(bx,by,bw,bh,1800,'gray',rot));
+  const topBin=lazy(()=>make(tx,ty,tw,th,1600,'binary',rot));
+  const bottomBin=lazy(()=>make(bx,by,bw,bh,1600,'binary',rot));
   /* Fasce capovolte: servono solo se la carta era sottosopra */
   let rotTop=null,rotBottom=null;
   if(!landscape){
-    rotTop=await make(R.x,R.y+R.h*0.74,R.w,R.h*0.26,1600,'gray',180);
-    rotBottom=await make(R.x,R.y,R.w,R.h*0.28,1600,'gray',180);
+    rotTop=lazy(()=>make(R.x,R.y+R.h*0.74,R.w,R.h*0.26,1600,'gray',180));
+    rotBottom=lazy(()=>make(R.x,R.y,R.w,R.h*0.28,1600,'gray',180));
   }
   /* Crop mirati angoli sulla carta orientata: alto sx nome/fase, alto dx PS,
    * basso sx codice set/numero/illustratore. Esclude carte vicine nel binder
@@ -4823,43 +4889,43 @@ async function batchPrepareImages(blob){
     corners={
       /* Fascia nome stretta: solo testata carta, niente illustrazione,
        * riga Pokédex (peso/altezza) o attacchi. Upscale forte. */
-      nameBand:await cropCorner(0.02,0.012,0.74,0.125,'gray',1900),
-      nameBandBin:await cropCorner(0.02,0.012,0.74,0.125,'binary',1700),
-      nameBandInv:await cropCorner(0.02,0.012,0.74,0.125,'invert',1700),
-      nameBandAdaptive:await cropCorner(0.02,0.012,0.74,0.125,'adaptive',1700),
+      nameBand:lazy(()=>cropCorner(0.02,0.012,0.74,0.125,'gray',1900)),
+      nameBandBin:lazy(()=>cropCorner(0.02,0.012,0.74,0.125,'binary',1700)),
+      nameBandInv:lazy(()=>cropCorner(0.02,0.012,0.74,0.125,'invert',1700)),
+      nameBandAdaptive:lazy(()=>cropCorner(0.02,0.012,0.74,0.125,'adaptive',1700)),
       /* Crop stretti Heracross: nome senza BASE/PS/icona tipo e riga
        * codice senza illustratore/flavor. normthr anti-ombra binder.
        * Varianti inset per carta spostata nella tasca del binder. */
-      nameOnly:await cropCorner(SCAN_CARD_ROIS.name.x,SCAN_CARD_ROIS.name.y,SCAN_CARD_ROIS.name.w,SCAN_CARD_ROIS.name.h,'normthr',1100),
-      nameOnlyDark:await cropCorner(SCAN_CARD_ROIS.name.x,SCAN_CARD_ROIS.name.y,SCAN_CARD_ROIS.name.w,SCAN_CARD_ROIS.name.h,'darkthr',1100),
+      nameOnly:lazy(()=>cropCorner(SCAN_CARD_ROIS.name.x,SCAN_CARD_ROIS.name.y,SCAN_CARD_ROIS.name.w,SCAN_CARD_ROIS.name.h,'normthr',1100)),
+      nameOnlyDark:lazy(()=>cropCorner(SCAN_CARD_ROIS.name.x,SCAN_CARD_ROIS.name.y,SCAN_CARD_ROIS.name.w,SCAN_CARD_ROIS.name.h,'darkthr',1100)),
       /* Carte pulite: gray legge Cacnea/Heracross dove normthr cancella */
-      nameOnlyGray:await cropCorner(SCAN_CARD_ROIS.name.x,SCAN_CARD_ROIS.name.y,SCAN_CARD_ROIS.name.w,SCAN_CARD_ROIS.name.h,'gray',1100),
-      nameWide:await cropCorner(SCAN_CARD_ROIS.nameWide.x,SCAN_CARD_ROIS.nameWide.y,SCAN_CARD_ROIS.nameWide.w,SCAN_CARD_ROIS.nameWide.h,'normthr',1400),
-      categoryName:await cropCorner(SCAN_CARD_ROIS.categoryName.x,SCAN_CARD_ROIS.categoryName.y,SCAN_CARD_ROIS.categoryName.w,SCAN_CARD_ROIS.categoryName.h,'normthr',1400),
-      nameOnlyInset:await cropCorner(0.20,0.055,0.50,0.095,'normthr',1100),
-      codeLine:await cropCorner(SCAN_CARD_ROIS.codeLine.x,SCAN_CARD_ROIS.codeLine.y,SCAN_CARD_ROIS.codeLine.w,SCAN_CARD_ROIS.codeLine.h,'normthr',800),
+      nameOnlyGray:lazy(()=>cropCorner(SCAN_CARD_ROIS.name.x,SCAN_CARD_ROIS.name.y,SCAN_CARD_ROIS.name.w,SCAN_CARD_ROIS.name.h,'gray',1100)),
+      nameWide:lazy(()=>cropCorner(SCAN_CARD_ROIS.nameWide.x,SCAN_CARD_ROIS.nameWide.y,SCAN_CARD_ROIS.nameWide.w,SCAN_CARD_ROIS.nameWide.h,'normthr',1400)),
+      categoryName:lazy(()=>cropCorner(SCAN_CARD_ROIS.categoryName.x,SCAN_CARD_ROIS.categoryName.y,SCAN_CARD_ROIS.categoryName.w,SCAN_CARD_ROIS.categoryName.h,'normthr',1400)),
+      nameOnlyInset:lazy(()=>cropCorner(0.20,0.055,0.50,0.095,'normthr',1100)),
+      codeLine:lazy(()=>cropCorner(SCAN_CARD_ROIS.codeLine.x,SCAN_CARD_ROIS.codeLine.y,SCAN_CARD_ROIS.codeLine.w,SCAN_CARD_ROIS.codeLine.h,'normthr',800)),
       /* 2° particolare intero: illustratore + J + DLR IT + 004/103 + ● */
-      bottomPrimary:await cropCorner(SCAN_CARD_ROIS.bottomLeft.x,SCAN_CARD_ROIS.bottomLeft.y,SCAN_CARD_ROIS.bottomLeft.w,SCAN_CARD_ROIS.bottomLeft.h,'normthr',1000),
+      bottomPrimary:lazy(()=>cropCorner(SCAN_CARD_ROIS.bottomLeft.x,SCAN_CARD_ROIS.bottomLeft.y,SCAN_CARD_ROIS.bottomLeft.w,SCAN_CARD_ROIS.bottomLeft.h,'normthr',1000)),
       /* 3° particolare: striscia Pokédex sotto l'illustrazione */
-      dexStrip:await cropCorner(SCAN_CARD_ROIS.dexStrip.x,SCAN_CARD_ROIS.dexStrip.y,SCAN_CARD_ROIS.dexStrip.w,SCAN_CARD_ROIS.dexStrip.h,'normthr',1200),
-      dexStripWide:await cropCorner(SCAN_CARD_ROIS.dexStripWide.x,SCAN_CARD_ROIS.dexStripWide.y,SCAN_CARD_ROIS.dexStripWide.w,SCAN_CARD_ROIS.dexStripWide.h,'normthr',1500),
-      codeLineInset:await cropCorner(0.06,0.825,0.50,0.125,'normthr',800),
-      topLeft:await cropCorner(0,0,0.74,0.20,'gray'),
-      topRight:await cropCorner(0.52,0,0.48,0.20,'gray'),
-      bottomLeft:await cropCorner(0,0.78,0.64,0.22,'gray'),
-      bottomLeftBin:await cropCorner(0,0.78,0.64,0.22,'binary'),
-      vintageSymbol:await cropCorner(0.62,0.38,0.38,0.24,'binary'),
-      rarity:await cropCorner(0.06,0.82,0.58,0.18,'binary'),
-      topLeftBin:await cropCorner(0,0,0.74,0.20,'binary'),
+      dexStrip:lazy(()=>cropCorner(SCAN_CARD_ROIS.dexStrip.x,SCAN_CARD_ROIS.dexStrip.y,SCAN_CARD_ROIS.dexStrip.w,SCAN_CARD_ROIS.dexStrip.h,'normthr',1200)),
+      dexStripWide:lazy(()=>cropCorner(SCAN_CARD_ROIS.dexStripWide.x,SCAN_CARD_ROIS.dexStripWide.y,SCAN_CARD_ROIS.dexStripWide.w,SCAN_CARD_ROIS.dexStripWide.h,'normthr',1500)),
+      codeLineInset:lazy(()=>cropCorner(0.06,0.825,0.50,0.125,'normthr',800)),
+      topLeft:lazy(()=>cropCorner(0,0,0.74,0.20,'gray')),
+      topRight:lazy(()=>cropCorner(0.52,0,0.48,0.20,'gray')),
+      bottomLeft:lazy(()=>cropCorner(0,0.78,0.64,0.22,'gray')),
+      bottomLeftBin:lazy(()=>cropCorner(0,0.78,0.64,0.22,'binary')),
+      vintageSymbol:lazy(()=>cropCorner(0.62,0.38,0.38,0.24,'binary')),
+      rarity:lazy(()=>cropCorner(0.06,0.82,0.58,0.18,'binary')),
+      topLeftBin:lazy(()=>cropCorner(0,0,0.74,0.20,'binary')),
       /* numero+rarità vintage in basso a DESTRA (Gyarados 6/102 ★) */
-      bottomRight:await cropCorner(SCAN_CARD_ROIS.vintageNumber.x,SCAN_CARD_ROIS.vintageNumber.y,SCAN_CARD_ROIS.vintageNumber.w,SCAN_CARD_ROIS.vintageNumber.h,'gray'),
+      bottomRight:lazy(()=>cropCorner(SCAN_CARD_ROIS.vintageNumber.x,SCAN_CARD_ROIS.vintageNumber.y,SCAN_CARD_ROIS.vintageNumber.w,SCAN_CARD_ROIS.vintageNumber.h,'gray')),
       /* stamp promo basso-destra illustrazione: Lucca, McDonald's, 30 */
-      stampRight:await cropCorner(0.60,0.36,0.40,0.28,'gray'),
+      stampRight:lazy(()=>cropCorner(0.60,0.36,0.40,0.28,'gray')),
       /* label gradata sopra la carta + nome carta sotto la label */
-      labelTop:await cropCorner(0,0,1,0.24,'gray'),
-      altTopLeft:await cropCorner(0,0.16,0.78,0.22,'gray'),
+      labelTop:lazy(()=>cropCorner(0,0,1,0.24,'gray')),
+      altTopLeft:lazy(()=>cropCorner(0,0.16,0.78,0.22,'gray')),
       /* versioni anti-ombra delle fasce critiche */
-      bottomLeftAdaptive:await cropCorner(0,0.78,0.64,0.22,'adaptive'),
+      bottomLeftAdaptive:lazy(()=>cropCorner(0,0.78,0.64,0.22,'adaptive')),
       topLeftAdaptive:await cropCorner(0,0,0.74,0.20,'adaptive')
     };
     /* Segnali visivi: riflesso sleeve, testo bianco full art, colore cornice->tipo */
@@ -4913,7 +4979,7 @@ async function batchPrepareImages(blob){
       specialFinish:goldRatio>0.22?'gold-possibile':(hueKinds>=4&&frameSat>=80?'rainbow-possibile':''),
       typeHint:typeHint==='altro'?'':typeHint,
       variantHint:fullArtScore>=0.6?'full-art':(frameSat>=70?'cornice':'incerta')};
-    oc.width=oc.height=1;
+    /* oc resta viva: i crop pigri la usano quando servono */
   }catch(e){corners={};visual=null}
   if(bmp.close)bmp.close();
   return{full,top,bottom,topBin,bottomBin,rotTop,rotBottom,landscape,corners,visual};
@@ -4921,9 +4987,11 @@ async function batchPrepareImages(blob){
 async function batchRecognize(file,onStep){
   const imgs=await batchPrepareImages(file);
   const reads=[];
-  const add=async(image,psm,source,weight,opts)=>{
+  const add=async(image,psm,source,weight,opts,lane)=>{
     if(!image)return null;
-    const r=await batchOCRPass(image,psm,opts);
+    if(typeof image==='function'){try{image=await image()}catch(e){return null}}
+    if(!image)return null;
+    const r=await batchOCRPass(image,psm,opts,lane);
     const parsed={...batchParseOCR(r.text,source),confidence:r.confidence,weight};
     reads.push(parsed);return parsed;
   };
@@ -4939,33 +5007,48 @@ async function batchRecognize(file,onStep){
     ||(!!m.rawPrintedCode&&!m.printedSetCode)||!!m.numberIncomplete;
   /* Prima i crop stretti anti-ombra: sul caso Heracross leggono
    * "Heracross" e "001/103" dove le fasce larghe fallivano. */
-  onStep?.('Leggo il nome della carta…');
-  await add(imgs.corners?.nameOnly,7,'nameOnly',2.0,
-    {whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÀÈÉÌÒÙàèéìòù .'-&"});
-  onStep?.('Leggo codice set e numero…');
-  await add(imgs.corners?.codeLine,6,'codeLine',2.0,
-    {whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÀÈÉÌÒÙàèéìòù0123456789/.- ●◆★☆✦○◇'});
+  /* 1o e 2o particolare in parallelo sulle 2 corsie OCR */
+  onStep?.('Leggo nome, codice set e numero…');
+  await Promise.all([
+    add(imgs.corners?.nameOnly,7,'nameOnly',2.0,
+      {whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÀÈÉÌÒÙàèéìòù .'-&"},0),
+    add(imgs.corners?.codeLine,6,'codeLine',2.0,
+      {whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÀÈÉÌÒÙàèéìòù0123456789/.- ●◆★☆✦○◇'},1)
+  ]);
   let merged=batchMergeReads(reads);
+  /* Lettura esatta: nome vero + numero/totale + codice stampato.
+   * Con i 3 particolari concordi ogni altra lettura e tempo perso:
+   * si salta tutto il resto (dex, full, fasce, retry). */
+  const exactRead=m=>!!m.name&&scanPlausibleName(m.name)
+    &&(m.name.replace(/[^A-Za-zÀ-ÿ]/g,'').length>=4||/^(mew|muk)$/i.test(m.name))
+    &&!!m.number&&String(m.number).includes('/')&&!!m.printedSetCode
+    &&Number(m.confidence)>=55;
   /* 2° e 3° particolare primari: illustratore/regulation/rarità dal
    * basso-sinistra e N. Pokédex dalla striscia sotto l'illustrazione.
    * Servono a compensare se nome o codice sono deboli. */
-  if(!merged.illustrator||!merged.regulationMark||!merged.rarityHint||weak(merged)){
-    onStep?.('Leggo illustratore, codice set, numero e rarità in basso a sinistra…');
-    await add(imgs.corners?.bottomPrimary,6,'bottomLeft',2.0,
-      {whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÀÈÉÌÒÙàèéìòù0123456789/.- ●◆★☆✦○◇'});
-    merged=batchMergeReads(reads);
-  }
-  if(!merged.dexNumber&&merged.category!=='Allenatore'&&merged.category!=='Energia'){
-    onStep?.('Leggo il numero Pokédex sotto l’illustrazione…');
-    await add(imgs.corners?.dexStrip,7,'dexStrip',1.9,
-      {whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789., '});
-    merged=batchMergeReads(reads);
-    if(!merged.dexNumber){
-      await add(imgs.corners?.dexStripWide,7,'dexStrip',1.7,
-        {whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789., '});
+  {
+    const needBottom=!merged.illustrator||!merged.regulationMark||!merged.rarityHint||weak(merged);
+    /* Striscia Pokedex solo se serve a compensare: con nome+set+numero
+     * esatti non aggiunge nulla e costa un pass OCR. */
+    const needDex=!exactRead(merged)&&!merged.dexNumber
+      &&merged.category!=='Allenatore'&&merged.category!=='Energia';
+    if(needBottom||needDex){
+      onStep?.('Leggo illustratore, rarità e numero Pokédex…');
+      await Promise.all([
+        needBottom?add(imgs.corners?.bottomPrimary,6,'bottomLeft',2.0,
+          {whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÀÈÉÌÒÙàèéìòù0123456789/.- ●◆★☆✦○◇'},0):null,
+        needDex?add(imgs.corners?.dexStrip,7,'dexStrip',1.9,
+          {whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789., '},1):null
+      ]);
       merged=batchMergeReads(reads);
+      if(needDex&&!merged.dexNumber&&!exactRead(merged)){
+        await add(imgs.corners?.dexStripWide,7,'dexStrip',1.7,
+          {whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789., '});
+        merged=batchMergeReads(reads);
+      }
     }
   }
+  if(!exactRead(merged)){
   if(weak(merged)){
     if(!merged.name||!scanPlausibleName(merged.name)){
       onStep?.('Rileggo il nome in alto a sinistra in scala di grigi…');
@@ -4998,18 +5081,24 @@ async function batchRecognize(file,onStep){
       merged=batchMergeReads(reads);
     }
   }
-  onStep?.('Leggo tutta la carta…');
-  await add(imgs.full,6,'full',1);
-  onStep?.('Leggo codice set e numero in basso a sinistra…');
-  await add(imgs.corners?.bottomLeft||imgs.bottom,6,'bottomLeft',1.6,
-    {whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789/.- ●◆★☆✦○◇'});
-  onStep?.('Leggo nome e fase in alto a sinistra…');
-  await add(imgs.corners?.nameBand||imgs.corners?.topLeft||imgs.top,7,'topLeft',1.7,
-    {whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÀÈÉÌÒÙàèéìòù0123456789 .'-&"});
-  onStep?.('Leggo PS in alto a destra…');
-  await add(imgs.corners?.topRight,7,'topRight',1.2,
-    {whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 '});
-  merged=batchMergeReads(reads);
+  if(!strong(merged)){
+    /* Fasce larghe in parallelo sulle 2 corsie OCR */
+    onStep?.('Leggo tutta la carta e i particolari…');
+    await Promise.all([
+      (async()=>{
+        await add(imgs.corners?.bottomLeft||imgs.bottom,6,'bottomLeft',1.6,
+          {whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789/.- ●◆★☆✦○◇'},0);
+        await add(imgs.corners?.nameBand||imgs.corners?.topLeft||imgs.top,7,'topLeft',1.7,
+          {whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÀÈÉÌÒÙàèéìòù0123456789 .'-&"},0);
+      })(),
+      (async()=>{
+        await add(imgs.full,6,'full',1,null,1);
+        await add(imgs.corners?.topRight,7,'topRight',1.2,
+          {whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 '},1);
+      })()
+    ]);
+    merged=batchMergeReads(reads);
+  }
   if(!merged.rarityHint&&imgs.corners?.rarity){
     onStep?.('Leggo simbolo di rarità vicino al numero…');
     await add(imgs.corners.rarity,7,'bottomLeft',1.7,
@@ -5042,7 +5131,7 @@ async function batchRecognize(file,onStep){
       merged=batchMergeReads(reads);
     }
   }
-  if(!merged.rarityHint&&imgs.corners?.vintageSymbol){
+  if(!merged.rarityHint&&(weak(merged)||merged.vintageHint||merged.firstEdition||!merged.number)&&imgs.corners?.vintageSymbol){
     onStep?.('Controllo simbolo vintage centro-destra e timbri…');
     await add(imgs.corners.vintageSymbol,6,'full',1.1,{whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789/.- ●◆★☆✦○◇!'});
     merged=batchMergeReads(reads);
@@ -5061,7 +5150,7 @@ async function batchRecognize(file,onStep){
       await add(imgs.corners.altTopLeft,7,'topLeft',1.3);
     merged=batchMergeReads(reads);
   }
-  if(!merged.stamp&&(merged.promoCode||merged.confidence<78)&&imgs.corners?.stampRight){
+  if(!merged.stamp&&(merged.promoCode||merged.confidence<65)&&imgs.corners?.stampRight){
     onStep?.('Controllo timbro promo sull’illustrazione…');
     await add(imgs.corners.stampRight,6,'full',1.15);
     merged=batchMergeReads(reads);
@@ -5084,6 +5173,7 @@ async function batchRecognize(file,onStep){
     await add(imgs.full,11,'full',0.8);
     merged=batchMergeReads(reads);
   }
+  } /* fine letture extra: saltate se i 3 particolari concordano */
   merged.visual=imgs.visual||null;
   if(imgs.visual?.glareRatio>0.09)merged.glareWarning=true;
   return merged;
@@ -5274,7 +5364,7 @@ async function scanFetchSetTotals(candidates,read){
   const setIds=[...new Set(candidates
     .filter(c=>!localId||scanLocalIdMatches(c.localId,read.number))
     .map(c=>String(c.id).slice(0,String(c.id).lastIndexOf('-'))||String(c.id)))]
-    .slice(0,24);
+    .slice(0,8);
   await Promise.all(setIds.map(async setId=>{
     if(_scanSetCatalogTotals.has(setId)){totals.set(setId,_scanSetCatalogTotals.get(setId));return}
     if(scanSetTotalCache.has(setId)){totals.set(setId,scanSetTotalCache.get(setId));return}
@@ -5296,30 +5386,74 @@ async function scanFetchSetTotals(candidates,read){
 const TOTAL_SET_HINTS={103:['me06']};
 let _scanSetCatalogPromise=null;
 const _scanSetCatalogTotals=new Map();
+const _scanSetsByTotalIndex=new Map();
+const SCAN_SET_CATALOG_KEY='daquidex_set_catalog_v1';
+function _scanIndexSets(sets){
+  _scanSetsByTotalIndex.clear();
+  sets.forEach(set=>{
+    _scanSetCatalogTotals.set(set.id,{official:set.official||0,total:set.total||0});
+    [set.official,set.total].forEach(t=>{
+      if(!t)return;
+      if(!_scanSetsByTotalIndex.has(t))_scanSetsByTotalIndex.set(t,[]);
+      if(!_scanSetsByTotalIndex.get(t).some(x=>x.id===set.id))_scanSetsByTotalIndex.get(t).push(set);
+    });
+  });
+}
+function _scanLoadSetCatalogCache(){
+  try{
+    const raw=localStorage.getItem(SCAN_SET_CATALOG_KEY);
+    if(!raw)return null;
+    const d=JSON.parse(raw);
+    if(!d||!Array.isArray(d.sets)||!d.sets.length)return null;
+    const sets=d.sets.map(x=>({id:x.id,name:x.name||x.id,
+      langs:new Set(x.langs||['it','en']),official:x.official||0,
+      total:x.total||0,releaseDate:x.releaseDate||''}));
+    return{sets,age:Date.now()-(d.t||0)};
+  }catch(e){return null}
+}
+function _scanSaveSetCatalogCache(sets){
+  try{
+    localStorage.setItem(SCAN_SET_CATALOG_KEY,JSON.stringify({t:Date.now(),
+      sets:sets.map(x=>({id:x.id,name:x.name,langs:[...x.langs],
+        official:x.official,total:x.total,releaseDate:x.releaseDate}))}));
+  }catch(e){}
+}
+async function _scanFetchSetCatalog(){
+  const byId=new Map();
+  await Promise.all(['it','en'].map(async lang=>{
+    try{
+      const r=await fetch(API+'/'+lang+'/sets',{signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined});
+      if(!r.ok)return;
+      const data=await r.json();
+      (Array.isArray(data)?data:[]).forEach(set=>{
+        if(!set||!set.id)return;
+        const cur=byId.get(set.id)||{id:set.id,name:set.name||set.id,langs:new Set(),
+          official:0,total:0,releaseDate:set.releaseDate||''};
+        cur.langs.add(lang);
+        cur.official=cur.official||Number(set.cardCount?.official)||0;
+        cur.total=cur.total||Number(set.cardCount?.total)||0;
+        if(set.releaseDate&&set.releaseDate>cur.releaseDate)cur.releaseDate=set.releaseDate;
+        byId.set(set.id,cur);
+      });
+    }catch(e){}
+  }));
+  const sets=[...byId.values()];
+  if(sets.length){_scanIndexSets(sets);_scanSaveSetCatalogCache(sets)}
+  return sets;
+}
 function scanSetCatalog(){
   if(_scanSetCatalogPromise)return _scanSetCatalogPromise;
-  _scanSetCatalogPromise=(async()=>{
-    const byId=new Map();
-    await Promise.all(['it','en'].map(async lang=>{
-      try{
-        const r=await fetch(API+'/'+lang+'/sets',{signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined});
-        if(!r.ok)return;
-        const data=await r.json();
-        (Array.isArray(data)?data:[]).forEach(set=>{
-          if(!set||!set.id)return;
-          const cur=byId.get(set.id)||{id:set.id,name:set.name||set.id,langs:new Set(),
-            official:0,total:0,releaseDate:set.releaseDate||''};
-          cur.langs.add(lang);
-          cur.official=cur.official||Number(set.cardCount?.official)||0;
-          cur.total=cur.total||Number(set.cardCount?.total)||0;
-          if(set.releaseDate&&set.releaseDate>cur.releaseDate)cur.releaseDate=set.releaseDate;
-          byId.set(set.id,cur);
-          _scanSetCatalogTotals.set(set.id,{official:cur.official,total:cur.total});
-        });
-      }catch(e){}
-    }));
-    return[...byId.values()];
-  })();
+  const cached=_scanLoadSetCatalogCache();
+  if(cached&&cached.age<7*24*3600*1000){
+    /* Indice locale subito, refresh in background se vecchio >1 giorno */
+    _scanIndexSets(cached.sets);
+    _scanSetCatalogPromise=Promise.resolve(cached.sets);
+    if(cached.age>24*3600*1000)_scanFetchSetCatalog().then(sets=>{
+      if(sets.length)_scanSetCatalogPromise=Promise.resolve(sets);
+    }).catch(()=>{});
+    return _scanSetCatalogPromise;
+  }
+  _scanSetCatalogPromise=_scanFetchSetCatalog();
   return _scanSetCatalogPromise;
 }
 async function scanSetsByTotal(denNum){
@@ -5327,8 +5461,9 @@ async function scanSetsByTotal(denNum){
   const hints=TOTAL_SET_HINTS[denNum]||[];
   let sets=[];
   try{sets=await scanSetCatalog()}catch(e){sets=[]}
-  const exact=sets.filter(set=>set.official===denNum);
-  const withSecret=sets.filter(set=>set.official!==denNum&&set.total===denNum);
+  const indexed=_scanSetsByTotalIndex.get(denNum)||[];
+  const exact=indexed.filter(set=>set.official===denNum);
+  const withSecret=indexed.filter(set=>set.official!==denNum&&set.total===denNum);
   const rank=set=>{
     const hi=hints.indexOf(set.id);
     return(hi>=0?1000-hi*10:0)+(set.langs.has('it')?40:0)
@@ -5340,7 +5475,7 @@ async function scanSetsByTotal(denNum){
     if(!ordered.some(set=>set.id===id))
       ordered.unshift({id,name:id,langs:new Set(['it','en']),official:denNum,total:denNum,releaseDate:''});
   });
-  return ordered.slice(0,14);
+  return ordered.slice(0,8);
 }
 async function batchFindCandidates(read){
   /* Nome spazzatura mai in query: resta frammento debole per il ranking */
@@ -5365,9 +5500,12 @@ async function batchFindCandidates(read){
   const queries=[];
   /* Compensazione: striscia Pokédex e illustratore (basso-sx) cercano
    * in catalogo anche se nome o numero sono illeggibili. */
-  if(read.dexNumber){queries.push(['it','dexId',String(read.dexNumber)]);
+  /* Query compensative dex/illustratore solo se nome+numero+codice
+   * non sono gia esatti: altrimenti sono fetch sprecate. */
+  const _exactRead=!!(read.name&&localId&&read.printedSetCode);
+  if(read.dexNumber&&!_exactRead){queries.push(['it','dexId',String(read.dexNumber)]);
     queries.push(['en','dexId',String(read.dexNumber)])}
-  if(read.illustrator&&read.illustrator.length>=3){
+  if(read.illustrator&&read.illustrator.length>=3&&!_exactRead){
     queries.push(['it','illustrator',read.illustrator]);
     queries.push(['en','illustrator',read.illustrator])}
   [...terms].slice(0,4).forEach(t=>{queries.push(['it','name',t]);queries.push(['en','name',t])});
@@ -5376,8 +5514,12 @@ async function batchFindCandidates(read){
     const padded=String(read.number||'').split('/')[0].toUpperCase();
     if(padded&&padded!==localId){queries.push(['it','localId',padded]);queries.push(['en','localId',padded])}
     if(String(read.number||'').includes('/')){
-      queries.push(['ja','localId',String(read.number).toUpperCase()]);
-      queries.push(['zh-tw','localId',localId]);queries.push(['zh-cn','localId',localId]);
+      /* JA/ZH solo con indizio lingua o nome illeggibile */
+      const _cjkHint=/^(ja|zh)/.test(String(read.lang||read.setLang||''))||!read.name;
+      if(_cjkHint){
+        queries.push(['ja','localId',String(read.number).toUpperCase()]);
+        queries.push(['zh-tw','localId',localId]);queries.push(['zh-cn','localId',localId]);
+      }
     }
   }
   /* Diretto set+numero dal codice stampato: OBF 223 -> sv03-223.
@@ -5386,19 +5528,28 @@ async function batchFindCandidates(read){
     ||(/^[a-z]{2}\d/i.test(String(read.setCode||''))?String(read.setCode).toLowerCase():'');
   if(directSetId&&localId&&/^\d+[a-z]?$/i.test(localId)){
     const langs=[...new Set([read.lang==='zh'?'zh-tw':read.lang,'it','en'].filter(Boolean))];
-    const numForms=[...new Set([localId,String(localId).padStart(3,'0')])];
-    await Promise.all(langs.flatMap(lang=>numForms.map(async num=>{
-      try{
-        const d=await fetchCardDetail(lang,directSetId+'-'+num);
-        if(d&&d.id&&!found.has(lang+'::'+d.id))found.set(lang+'::'+d.id,{...d,_lang:lang});
-      }catch(e){}
-    })));
+    const _den=parseInt(String(read.number||'').split('/')[1],10)||0;
+    const numForms=[...new Set([_den>=100?String(localId).padStart(3,'0'):localId,
+      localId,String(localId).padStart(3,'0')])];
+    await Promise.all(langs.map(async lang=>{
+      for(const num of numForms){
+        try{
+          const d=await fetchCardDetail(lang,directSetId+'-'+num);
+          if(d&&d.id){if(!found.has(lang+'::'+d.id))found.set(lang+'::'+d.id,{...d,_lang:lang});return}
+        }catch(e){/* prova forma successiva */}
+      }
+    }));
   }
   /* Diretto totale+numero: set con totale ufficiale = denominatore,
    * poi carta numero esatto in quel set. Vince su nome/codice deboli. */
   const denomNum=/^\d+$/.test(String(read.number||'').split('/')[1]||'')
     ?parseInt(String(read.number).split('/')[1],10):0;
-  if(denomNum>=10&&localId&&/^\d+[a-z]?$/i.test(localId)){
+  const _isExact=c=>!!localId&&scanLocalIdMatches(c.localId,read.number)
+    &&(!read.name||scanNameSimilarity(read.name,c.name)>=0.9)
+    &&((directSetId&&String(c.id).slice(0,String(c.id).lastIndexOf('-'))===directSetId)
+      ||c._fromTotalExact);
+  let _exactFound=[...found.values()].some(_isExact);
+  if(!_exactFound&&denomNum>=10&&localId&&/^\d+[a-z]?$/i.test(localId)){
     const totalSets=await scanSetsByTotal(denomNum);
     const prefLangs=[...new Set([read.lang==='zh'?'zh-tw':read.lang,'it','en']
       .filter(lang=>['it','en','ja','zh-tw','zh-cn'].includes(lang)))].slice(0,2);
@@ -5420,7 +5571,8 @@ async function batchFindCandidates(read){
   }
   /* Solo codice set letto (nome/numero deboli): carica le carte del set
    * e lascia decidere a PS/categoria/dex/illustratore/illustrazione. */
-  if(directSetId&&(!localId||!read.name)){
+  if(!_exactFound)_exactFound=[...found.values()].some(_isExact);
+  if(!_exactFound&&directSetId&&(!localId||!read.name)){
     const setLangs=[...new Set([read.lang==='zh'?'zh-tw':read.lang,'it','en']
       .filter(lang=>['it','en','ja','zh-tw','zh-cn'].includes(lang)))].slice(0,2);
     await Promise.all(setLangs.map(async lang=>{
@@ -5436,6 +5588,12 @@ async function batchFindCandidates(read){
       }catch(e){}
     }));
   }
+  let list;
+  if(_exactFound){
+    /* Nome+set+numero concordano gia dal diretto/totale: niente
+     * query generiche, dettagli extra o totali set. */
+    list=batchRankCandidates([...found.values()],read,null);
+  }else{
   await Promise.all(queries.map(async([lang,field,term])=>{
     const key=lang+'|'+field+'|'+term.toLowerCase();
     let data=scanQueryCache.get(key);
@@ -5453,11 +5611,14 @@ async function batchFindCandidates(read){
       if(!found.has(k))found.set(k,{...c,_lang:lang});
     });
   }));
-  let list=batchRankCandidates([...found.values()],read,null);
+  list=batchRankCandidates([...found.values()],read,null);
   /* Dettagli TCGdex dei migliori candidati: PS/tipo/fase/illustratore/
    * rarità/regulation/attacchi per ranking al primo colpo */
+  const _gap0=list.length>1?list[0]._score-list[1]._score:999;
+  const _topExact=list[0]&&list[0]._signals&&list[0]._signals.name
+    &&list[0]._signals.set&&list[0]._signals.number&&_gap0>=35;
   try{
-    const topIds=new Set(list.slice(0,14).map(c=>c._lang+'::'+c.id));
+    const topIds=new Set(_topExact?[]:list.slice(0,8).map(c=>c._lang+'::'+c.id));
     await Promise.all([...found.values()].filter(c=>topIds.has(c._lang+'::'+c.id)).map(async c=>{
       try{const d=await fetchCardDetail(c._lang,c.id);
         Object.assign(c,{hp:d.hp,types:d.types,stage:d.stage,illustrator:d.illustrator,
@@ -5472,6 +5633,7 @@ async function batchFindCandidates(read){
   /* Totale set dal denominatore: distingue set con stesso numero */
   const totals=await scanFetchSetTotals(list,read);
   if(totals.size)list=batchRankCandidates([...found.values()],read,totals);
+  }
   /* Set riconosciuto (es. me04) ma nome/numero illeggibili: mostra le
    * carte del set (filtrate per PS/categoria se letti) invece di nulla.
    * Il confronto visivo smart può poi riordinarle. */
@@ -5883,7 +6045,7 @@ showView=function(name,fromBack){
  * Intervallo prudente: un solo OCR alla volta, pausa tra una lettura e
  * l'altra, niente raffiche di richieste al catalogo (cache per lettura). */
 /* LIVE-SCAN-PURE-START */
-const LIVE_SCAN_MAX=30,LIVE_QUEUE_MAX=5,LIVE_INTERVAL_MS=1700,LIVE_MIN_START_MS=2600,
+const LIVE_SCAN_MAX=30,LIVE_QUEUE_MAX=5,LIVE_INTERVAL_MS=1100,LIVE_MIN_START_MS=1700,
   LIVE_COOLDOWN_MS=5000,LIVE_ABSENT_READS=2;
 function liveReadSignature(read){
   if(!read)return'';
@@ -6152,7 +6314,7 @@ function liveCaptureFrame(){
   sx=Math.max(0,Math.min(vw-1,sx));sy=Math.max(0,Math.min(vh-1,sy));
   sw=Math.max(1,Math.min(vw-sx,sw));sh=Math.max(1,Math.min(vh-sy,sh));
   if(!s.canvas)s.canvas=document.createElement('canvas');
-  const c=s.canvas,targetW=Math.min(1600,Math.round(sw));
+  const c=s.canvas,targetW=Math.min(1280,Math.round(sw));
   c.width=targetW;c.height=Math.max(1,Math.round(sh*targetW/sw));
   const ctx=c.getContext('2d');
   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
@@ -6197,7 +6359,7 @@ function liveCaptureFrame(){
     thumb=tc.toDataURL('image/jpeg',0.72);
   }catch(e){}
   return new Promise(resolve=>{
-    c.toBlob(blob=>resolve(blob?{blob,thumb,mean,std,sharpness,glare,motion,shadow}:null),'image/jpeg',0.92);
+    c.toBlob(blob=>resolve(blob?{blob,thumb,mean,std,sharpness,glare,motion,shadow}:null),'image/jpeg',0.88);
   });
 }
 function liveRegisterAbsent(message){
@@ -6326,6 +6488,11 @@ async function liveTick(){
       liveRegisterAbsent('Immagine poco nitida: avvicina la carta e tienila ferma, nome e numero devono essere leggibili.');
       return;
     }
+    /* Scena identica e gia risultata vuota/illeggibile: niente OCR
+     * a vuoto finche qualcosa non si muove nella cornice. */
+    if(frame.motion<0.9&&s.absentReads>=1&&!s.stableRead){
+      delay=650;return;
+    }
     s.qualitySkips=0;
     if(frame.shadow>52)liveReadout('Ombra sulla carta: sposta leggermente luce o telefono, leggo comunque…');
     liveSetFrame('reading');
@@ -6334,7 +6501,10 @@ async function liveTick(){
       if(liveScan===s&&s.open&&gen===s.generation)liveReadout(step);
     });
     if(!s.open||gen!==s.generation||s.paused)return;
-    await liveHandleRead(read,frame.thumb);
+    const _enqueued=await liveHandleRead(read,frame.thumb);
+    /* Carta in coda o lettura promettente: riparti subito per la
+     * prossima carta / conferma di stabilita. */
+    delay=_enqueued?350:(liveReadPlausible(read)?500:LIVE_INTERVAL_MS);
   }catch(e){
     if(s.open&&gen===s.generation){
       liveReadout('Lettura non riuscita, riprovo…');
@@ -7074,7 +7244,7 @@ function appUpdateChanged(baseline,current){
 }
 /* NEWS-PURE-END */
 const NEWS_KEY='daqu dex_news_v1',NEWS_SETTINGS_KEY='daqu dex_settings_v1';
-const APP_VERSION='2026.12.14.42';
+const APP_VERSION='2026.12.14.43';
 /* Prodotti sigillati (box, ETB, buste): nessuna fonte gratuita affidabile trovata.
    Struttura pronta: quando ci sarà una fonte stabile, i prodotti andranno qui
    come {name,date,note} e compariranno nella sezione Novità senza altre modifiche. */
@@ -10705,21 +10875,20 @@ function detectQuad(bmp){
       return[r/n,g/n,b/n]};
     var cs=[corner(0,0),corner(sw-9,0),corner(0,sh-9),corner(sw-9,sh-9)];
     var bg=[0,1,2].map(function(k){return cs.reduce(function(s,v){return s+v[k]},0)/4});
-    var pts=[];
+    var ptsN=0,tl=null,tr=null,br=null,bl=null;
     for(var y=0;y<sh;y++)for(var x=0;x<sw;x++){
       var i=(y*sw+x)*4;
       var diff=Math.abs(d[i]-bg[0])+Math.abs(d[i+1]-bg[1])+Math.abs(d[i+2]-bg[2]);
       var sat=Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2]);
-      if(diff>72||sat>98)pts.push([x,y]);
+      if(diff>72||sat>98){
+        ptsN++;
+        if(!tl||x+y<tl[0]+tl[1])tl=[x,y];
+        if(!tr||x-y>tr[0]-tr[1])tr=[x,y];
+        if(!br||x+y>br[0]+br[1])br=[x,y];
+        if(!bl||x-y<bl[0]-bl[1])bl=[x,y];
+      }
     }
-    if(pts.length<sw*sh*0.12)return null;
-    var tl=pts[0],tr=pts[0],br=pts[0],bl=pts[0];
-    pts.forEach(function(p){
-      if(p[0]+p[1]<tl[0]+tl[1])tl=p;
-      if(p[0]-p[1]>tr[0]-tr[1])tr=p;
-      if(p[0]+p[1]>br[0]+br[1])br=p;
-      if(p[0]-p[1]<bl[0]-bl[1])bl=p;
-    });
+    if(ptsN<sw*sh*0.12||!tl)return null;
     var quad=[tl,tr,br,bl].map(function(p){return[p[0]/sw*bmp.width,p[1]/sh*bmp.height]});
     var area=0;for(var k=0;k<4;k++){var a=quad[k],b=quad[(k+1)%4];area+=a[0]*b[1]-b[0]*a[1]}
     area=Math.abs(area/2)/(bmp.width*bmp.height);
@@ -11035,7 +11204,10 @@ async function candidateFingerprint(cand){
 }
 async function applyVisualMatching(list,read){
   if(!read||!read.smart||!read.smart.fingerprint||!list||!list.length)return list;
-  var top=list.slice(0,14);
+  var _gap=list.length>1?(list[0]._score||0)-(list[1]._score||0):999;
+  if(list[0]._signals&&list[0]._signals.name&&list[0]._signals.set
+    &&list[0]._signals.number&&_gap>=40)return list;
+  var top=list.slice(0,6);
   await Promise.all(top.map(async function(c){
     var fp=await candidateFingerprint(c);
     if(fp){
