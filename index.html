@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101216"><meta name="description" content="DaQuiDex: organizza la tua collezione Pokémon."><meta name="daquidex-version" content="2026.12.14.39"><link rel="manifest" href="manifest.webmanifest"><link rel="preconnect" href="https://api.tcgdex.net" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://assets.tcgdex.net"><link rel="dns-prefetch" href="https://aajejgsxngaeeejjloql.supabase.co"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DaQuiDex"><meta name="application-name" content="DaQuiDex"><title>DaQuiDex — La tua collezione Pokémon</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101216"><meta name="description" content="DaQuiDex: organizza la tua collezione Pokémon."><meta name="daquidex-version" content="2026.12.14.40"><link rel="manifest" href="manifest.webmanifest"><link rel="preconnect" href="https://api.tcgdex.net" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://assets.tcgdex.net"><link rel="dns-prefetch" href="https://aajejgsxngaeeejjloql.supabase.co"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DaQuiDex"><meta name="application-name" content="DaQuiDex"><title>DaQuiDex — La tua collezione Pokémon</title>
 <style>
 :root{color-scheme:dark;--bg:#17191d;--surface:#22252b;--raised:#2b3038;--line:#3b414c;--yellow:#ffda45;--text:#f7f7f4;--muted:#a5aab4;--danger:#ff8585}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.app{width:min(100%,700px);margin:auto;padding:0 17px calc(100px + env(safe-area-inset-bottom))}header{display:flex;align-items:center;justify-content:space-between;padding:22px 0 18px}.brand{font-size:25px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--yellow)}.avatar{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--yellow);font-size:19px}.view{display:none}.view.active{display:block}.eyebrow{font-size:11px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase;color:var(--yellow)}.hero{position:relative;overflow:hidden;padding:24px;border:1px solid #51482b;border-radius:22px;background:linear-gradient(135deg,#393426,#25272d)}.hero:after{content:"◉";position:absolute;right:-8px;top:-15px;font-size:145px;color:#ffda4510}.hero h1{position:relative;max-width:360px;margin:12px 0 9px;font-size:30px;line-height:1.1;letter-spacing:-.8px}.hero p{position:relative;max-width:350px;margin:0;color:#c4c6cc;font-size:14px;line-height:1.55}.primary{margin-top:17px;padding:13px 17px;border:0;border-radius:12px;background:var(--yellow);color:#17191d;font-weight:850}.head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 13px}.head h2{margin:0;font-size:18px}.head small{color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat{padding:17px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.stat-label{font-size:12px;color:var(--muted)}.stat-value{margin-top:8px;font-size:25px;font-weight:850}.accent{color:var(--yellow)}.page-title{margin:13px 0 7px;font-size:27px;letter-spacing:-.6px}.desc{margin:0 0 19px;color:var(--muted);font-size:14px;line-height:1.5}.search,.control{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text);outline:none}.search:focus,.control:focus{border-color:var(--yellow)}.field-label{display:block;margin:14px 0 7px;color:var(--muted);font-size:12px;font-weight:750}.hint,.status{margin:13px 0;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:13px;line-height:1.5}.status.error{color:var(--danger);border-color:#754747}.results,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}.card{min-width:0;padding:11px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}.image-wrap{position:relative;width:100%;height:180px;border-radius:9px;overflow:hidden;background:#191b20}.card img{display:block;width:100%;height:100%;object-fit:contain;border-radius:9px;background:#191b20}.image-fallback{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px;text-align:center;color:var(--muted);background:linear-gradient(145deg,#292d35,#1c1f25)}.image-fallback[hidden]{display:none}.image-fallback span:first-child{font-size:34px}.image-fallback span:last-child{font-size:11px;line-height:1.35}.card-name{margin:9px 0 4px;font-size:13px;font-weight:800;line-height:1.3}.card-meta{min-height:29px;color:var(--muted);font-size:11px;line-height:1.35}.card button,.qty button{width:100%;margin-top:9px;padding:10px;border:0;border-radius:10px;background:var(--yellow);color:#17191d;font-size:12px;font-weight:850}.card button.secondary{background:#414650;color:#fff}.card .variant-panel{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.language-choice{width:100%;margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-size:12px}.match-row{margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised)}.match-name{font-size:12px;font-weight:750}.match-name span{color:var(--muted);font-weight:400}.match-row button{margin-top:7px}.variant-note{margin:7px 0;color:var(--muted);font-size:11px;line-height:1.4}.qty{display:flex;align-items:center;gap:8px;margin-top:9px}.qty button{width:36px;margin:0;padding:8px}.qty span{flex:1;text-align:center;font-weight:800}.empty{padding:25px 17px;text-align:center;border:1px dashed #4b515d;border-radius:17px;background:var(--surface)}.empty-icon{font-size:35px;margin-bottom:8px}.empty h3{margin:0 0 7px;font-size:16px}.empty p{max-width:350px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.55}.bottom{position:fixed;z-index:5;right:0;bottom:0;left:0;padding:9px 8px calc(9px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#1c1e23f7;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.nav{display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,700px);margin:auto}.nav button{padding:5px 2px;border:0;background:none;color:var(--muted);font-size:11px}.nav button span{display:block;margin-bottom:4px;font-size:20px}.nav button.active{color:var(--yellow);font-weight:850}.footer{text-align:center;color:#777e89;font-size:11px;margin:25px 0 0}.small-button{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-size:12px}@media(min-width:560px){.results,.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.image-wrap{height:205px}}
 
@@ -1338,7 +1338,7 @@ textarea.feedback-message{min-height:128px}
 @media(max-width:380px){.rarity-sym{flex-basis:42px;font-size:19px}.rarity-row{padding:11px 12px}}
 
 
-/* Audit finale 2026.12.14.39: layout iOS/Android, safe-area, touch, overflow */
+/* Audit finale 2026.12.14.40: layout iOS/Android, safe-area, touch, overflow */
 html,body{overflow-x:clip}
 body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 header{padding-top:calc(18px + env(safe-area-inset-top))}
@@ -1615,7 +1615,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="feedback-actions"><button class="feedback-send" type="submit">✉️ Invia via email</button><div class="feedback-alt-row"><button class="feedback-alt" type="button" id="feedback-copy">📋 Copia feedback</button><button class="feedback-alt" type="button" id="feedback-share">🔗 Condividi</button></div></div>
 <p class="feedback-status" id="feedback-status" aria-live="polite"></p>
 <div class="feedback-draft-row"><span class="feedback-draft-note" id="feedback-draft-note">La bozza resta salvata solo su questo dispositivo finché non la invii o la copi.</span><button class="feedback-clear" type="button" id="feedback-clear">Cancella bozza</button></div>
-</form></div></section><section class="view" id="legal"><button class="pdq-back" type="button" data-back="1">← Indietro</button><p class="legal-eyebrow">Trasparenza, senza giri di parole</p><h1 class="page-title">⚖️ Privacy e Termini</h1><p class="desc">DaQuiDex è gratuita per tutti. Qui trovi, in italiano semplice, come vengono trattati i tuoi dati, le regole d’uso dell’app e la dicitura sull’app non ufficiale Pokémon.</p><p class="legal-updated">Ultimo aggiornamento: 14 dicembre 2026 · Versione app 2026.12.14.39</p><div class="legal-jump"><button type="button" data-legal-target="legal-unofficial">App non ufficiale</button><button type="button" data-legal-target="legal-privacy">Privacy</button><button type="button" data-legal-target="legal-terms">Termini d’uso</button></div>
+</form></div></section><section class="view" id="legal"><button class="pdq-back" type="button" data-back="1">← Indietro</button><p class="legal-eyebrow">Trasparenza, senza giri di parole</p><h1 class="page-title">⚖️ Privacy e Termini</h1><p class="desc">DaQuiDex è gratuita per tutti. Qui trovi, in italiano semplice, come vengono trattati i tuoi dati, le regole d’uso dell’app e la dicitura sull’app non ufficiale Pokémon.</p><p class="legal-updated">Ultimo aggiornamento: 14 dicembre 2026 · Versione app 2026.12.14.40</p><div class="legal-jump"><button type="button" data-legal-target="legal-unofficial">App non ufficiale</button><button type="button" data-legal-target="legal-privacy">Privacy</button><button type="button" data-legal-target="legal-terms">Termini d’uso</button></div>
 <div class="legal-card legal-unofficial" id="legal-unofficial"><h2>⭐ App non ufficiale Pokémon</h2><p><strong>DaQuiDex è un progetto indipendente e non ufficiale.</strong> Non è affiliato, approvato, sponsorizzato o in alcun modo collegato a Nintendo, Creatures Inc., GAME FREAK inc. o The Pokémon Company.</p><p>Pokémon, i nomi dei Pokémon, i nomi dei set e degli altri prodotti, i marchi, le immagini delle carte e gli altri contenuti protetti appartengono ai rispettivi proprietari. In DaQuiDex sono mostrati solo in modo descrittivo, per permetterti di riconoscere, organizzare e tenere sotto controllo la <strong>tua collezione personale</strong>.</p><p>DaQuiDex non vende carte Pokémon e non è un negozio ufficiale: è uno strumento gratuito per collezionisti, creato da Emanuele Raffa nell’ambito del progetto PARTO DA QUI.</p></div>
 <div class="legal-card" id="legal-privacy"><h2>🔒 Privacy</h2>
 <h3>Chi tratta i tuoi dati</h3><p>DaQuiDex è un progetto personale di <strong>Emanuele Raffa</strong> (PARTO DA QUI). Per qualsiasi domanda sulla privacy, o per esercitare i tuoi diritti, puoi scrivere a <a href="mailto:emanueleraffa@icloud.com">emanueleraffa@icloud.com</a>. Non vengono raccolti dati per pubblicità mirata e i tuoi dati non vengono venduti.</p>
@@ -3790,8 +3790,18 @@ function parseOCR(text){
   let number='';
   if(numMatch)number=(numMatch[1]+(numMatch[2]&&numMatch[0].includes('/')?'/'+numMatch[2]:numMatch[2]||'')).toUpperCase().replace(/\s/g,'');
   const lines=text.split('\n').map(l=>l.replace(/[^A-Za-zÀ-ÿ0-9'& .-]/g,' ').replace(/\s+/g,' ').trim())
-    .filter(l=>l.length>=3&&/[A-Za-zÀ-ÿ]{3}/.test(l)&&!/\b(basic|stage|fase|evolves|evolve|si evolve|pokemon|pokémon|trainer|allenatore|energia|energy|supporter|stadium|stadio|item|strumento)\b/i.test(l));
-  let name=(lines[0]||'').replace(/\b(HP|PS)\b.*$/i,'').trim();
+    .filter(l=>l.length>=3&&/[A-Za-zÀ-ÿ]{3}/.test(l)
+      &&!/\b(basic|stage|fase|evolves|evolve|si evolve|pokemon|pokémon|trainer|allenatore|energia|energy|supporter|stadium|stadio|item|strumento)\b/i.test(l)
+      &&!/\b(peso|weight|altezza|height|kg|lbs|debolezza|weakness|resistenza|resistance|ritirata|retreat|illustratore|illustrator|danni|damage|mazzo|deck)\b/i.test(l)
+      &&!/^N\.?\s*\d+/i.test(l));
+  /* Non la prima riga a ogni costo: la fascia nome è in alto, ma OCR full
+   * può pescare riga Pokédex/attacco. Vince la riga più plausibile. */
+  const scored=lines.slice(0,8).map((l,i)=>{
+    const cand=l.replace(/^(basic|base|fase\s*\d|stage\s*\d)\s+/i,'').replace(/\b(HP|PS|PV)\b.*$/i,'').trim();
+    const plaus=(typeof scanNamePlausibility==='function')?scanNamePlausibility(cand):0.5;
+    return{cand,score:plaus*10-i*0.7+(/[A-ZÀ-Ÿ]/.test(cand)?0.4:0)};
+  }).sort((a,b)=>b.score-a.score);
+  let name=(scored[0]&&scored[0].score>2?scored[0].cand:'').trim();
   // tieni le prime 3 parole significative
   name=name.split(' ').slice(0,4).join(' ');
   return{name,number};
@@ -4059,6 +4069,53 @@ function scanCleanName(raw){
   /* Tieni fino a 4 parole: nomi con forme/suffissi (es. "Mega Charizard X ex") */
   return words.slice(0,4).join(' ').trim();
 }
+/* Plausibilità nome OCR (screenshot reali 2026-12-14 23:05-23:11):
+ * "4 2ST who", "Mii ia", "toso i", "Peso. 51.3 kg" NON sono nomi carta.
+ * Un nome spazzatura inquina query e ranking: va scartato (o tenuto solo
+ * come frammento debole) e la ricerca deve appoggiarsi a numero/totale. */
+function scanNamePlausibility(raw){
+  const name=String(raw||'').replace(/\s+/g,' ').trim();
+  if(!name)return 0;
+  if(/[\u3040-\u30ff\u4e00-\u9fff]/.test(name))return 0.9;
+  if(/\b(peso|weight|altezza|height|kg|lbs|debolezza|weakness|resistenza|resistance|ritirata|retreat|illustratore|illustrator|evolve|evolves|danni|damage|mazzo|deck|scarta|discard|pesca|draw|moneta|coin)\b/i.test(name))return 0;
+  if(/^N\.?\s*\d+/i.test(name)||/\b\d+\s*\/\s*\d+\b/.test(name))return 0;
+  const tokens=name.split(' ').filter(Boolean);
+  if(!tokens.length||tokens.length>5)return 0;
+  const digitTokens=tokens.filter(t=>/\d/.test(t));
+  if(/^\d/.test(tokens[0]))return 0;
+  if(digitTokens.length>=2)return 0;
+  if(digitTokens.length===1&&!/^[A-Za-zÀ-ÿ]{3,}\d$/.test(digitTokens[0]))return 0;
+  const letters=tokens.join('').replace(/[^A-Za-zÀ-ÿ]/g,'');
+  if(letters.length<3)return 0;
+  const vowels=(letters.match(/[aeiouàèéìòùAEIOUÀÈÉÌÒÙ]/g)||[]).length;
+  const vowelRatio=vowels/Math.max(1,letters.length);
+  if(vowelRatio<0.16)return 0.1;
+  const strong=tokens.filter(t=>/^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'&.-]{3,}$/.test(t)&&/[aeiouàèéìòù]/i.test(t));
+  const short=tokens.filter(t=>t.replace(/[^A-Za-zÀ-ÿ]/g,'').length<=2);
+  let score=0.25;
+  if(strong.length)score+=0.45;
+  if(tokens.length===1&&strong.length)score+=0.2;
+  if(tokens.length===1&&letters.length===3&&/^[A-ZÀ-Ÿ]/.test(name)&&vowelRatio>=0.33)score+=0.45; /* Mew */
+  if(/^(Mr\.?|Mime|Ho-Oh|Porygon|Farfetch|Sirfetch)/i.test(name))score+=0.25;
+  if(/\b(ex|GX|VMAX|VSTAR|V-UNION)$/i.test(name)&&strong.length)score+=0.1;
+  if(short.length>=2&&!strong.length)score-=0.35; /* Mii ia */
+  if(short.length&&tokens.length>1&&!/^(Mr\.?|Jr\.?|ex|GX|V|X|Y)$/i.test(tokens[tokens.length-1]))score-=0.3; /* toso i */
+  if(/(.)\1\1/.test(letters.toLowerCase()))score-=0.15;
+  if(tokens.some(t=>/^(who|the|and|with|from|this|that)$/i.test(t)))score-=0.45;
+  if(name===name.toLowerCase()&&tokens.length>1)score-=0.12;
+  return Math.max(0,Math.min(1,score));
+}
+function scanPlausibleName(raw){return scanNamePlausibility(raw)>=0.62}
+/* Similarità frammento debole: "toso" può ancora suggerire Tropius,
+ * ma con peso basso e mai sopra numero/totale esatti. */
+function scanWeakNameSimilarity(raw,candidate){
+  const a=batchNormText(raw).replace(/ /g,''),b=batchNormText(candidate).replace(/ /g,'');
+  if(a.length<4||!b)return 0;
+  let i=0;for(const ch of b){if(ch===a[i])i++;if(i>=a.length)break}
+  const subseq=i/a.length;
+  const first=a.slice(0,4);
+  return Math.min(0.5,Math.max(subseq*0.45,b.includes(first)?0.42:0));
+}
 function scanFixNumberToken(tok){
   return String(tok||'').toUpperCase()
     .replace(/[OQD]/g,'0').replace(/[IL|]/g,'1').replace(/Z/g,'2')
@@ -4221,6 +4278,10 @@ function scanParseCornerDetails(text){
       }
     }
   }
+  /* OCR "ITO"/"IT0"/"IT": è la lingua IT fusa col numero, non un codice set */
+  if(/^(ITO|IT0|IT|ENO|EN0|EN)$/.test(out.printedSetCode)){
+    out.setLang=out.printedSetCode.startsWith('EN')?'en':'it';out.printedSetCode='';
+  }
   /* Regulation mark: lettera singola prima del codice set (es. "J DLR IT") */
   if(out.printedSetCode&&!out.regulationMark){
     const rm=up.match(new RegExp('\\b([A-Z])\\s+'+out.printedSetCode.split('').join('\\s?')+'\\s*(?:IT|EN|FR|DE|ES|PT|JP|JA)?\\b'));
@@ -4339,7 +4400,7 @@ function batchParseOCR(text,source){
     const den=parseInt(parts[1].replace(/\D/g,''),10),num=parseInt(parts[0].replace(/\D/g,''),10);
     if(!(den>=10&&den<=400)||!(num>=1&&num<=450))number=parts[0];
   }
-  const code=clean.match(/\b(SV\d{1,2}(?:\.\d)?|SWSH\d{1,2}(?:\.\d)?|SM\d{1,2}|XY\d{1,2}|BW\d{1,2}|DP\d{1,2}|ME\d{1,2}|MEP|PAR|PAF|TEF|TWM|SFA|SCR|SSP|PRE|JTG|DRI|BLK|WHT|MEG|PFL|ASC|POR|CRI|PBL|CHA|OBF|MEW|PAL|SVI|BRS|ASR|LOR|SIT|CRZ|PGO|FST|EVS|CRE|BST|VIV|DAA|RCL|SSH|CEC|UNM|UNB|TEU|LOT|DRM|CES|FLI|UPR|CIN|BUS|GRI|SUM|EVO|STS|FCO|BKP|BKT|AOR|ROS|PRC|PHF|FFI|FLF|XYB|KSS|LTR|PLB|PLF|PLS|BCR|DRX|DEX|NXD|NVI|EPO|BLW|CL|TM|UL|HS|PL|SF|LA|MD|GE|SW|MT|DP|PK|DF|CG|LM|DS|UF|EM|DX|TRR|FRLG|HL|MA|DR|SS|RS|SK|AQ|EX|N4|N3|N2|N1|G2|G1|TR|FO|JU|BS)\b/);
+  const code=clean.match(/\b(SV\d{1,2}(?:\.\d)?|SWSH\d{1,2}(?:\.\d)?|SM\d{1,2}|XY\d{1,2}|BW\d{1,2}|DP\d{1,2}|ME\d{1,2}|MEP|PAR|PAF|TEF|TWM|SFA|SCR|SSP|PRE|JTG|DRI|BLK|WHT|MEG|PFL|ASC|POR|CRI|PBL|CHA|OBF|MEW|PAL|SVI|BRS|ASR|LOR|SIT|CRZ|PGO|FST|EVS|CRE|BST|VIV|DAA|RCL|SSH|CEC|UNM|UNB|TEU|LOT|DRM|CES|FLI|UPR|CIN|BUS|GRI|SUM|EVO|STS|FCO|BKP|BKT|AOR|ROS|PRC|PHF|FFI|FLF|XYB|KSS|LTR|PLB|PLF|PLS|BCR|DRX|DEX|NXD|NVI|EPO|BLW|CL|TM|UL|HS|PL|SF|LA|MD|GE|SW|MT|DP|PK|DF|CG|LM|DS|UF|EM|DX|TRR|FRLG|HL|MA|DR|SS|RS|SK|AQ|EX|N4|N3|N2|N1|G2|G1|TR|FO|JU|BS)\b/i);
   if(code)setCode=code[1].toUpperCase();
   let name=scanCleanName(base.name||'');
   const nameAfterStage=raw.match(/\b(?:BASE|BASIC|FASE\s*\d|STAGE\s*\d)\s+([A-ZÀ-ÿ][A-Za-zÀ-ÿ0-9'& .-]{2,32}?)(?=\s+(?:PS|HP)\b|\n|$)/i);
@@ -4372,11 +4433,27 @@ function batchParseOCR(text,source){
   if(!name&&detPre.labelName)name=scanCleanName(detPre.labelName);
   if(source==='bottom'||source==='bottomLeft')name=''; /* fascia bassa: attacchi/numero, nome inaffidabile */
   if(name.length<3)name='';
+  /* Nome spazzatura: fuori da query/ranking, resta solo frammento debole */
+  let weakName='';
+  if(name&&detPre.category!=='Energia'&&!scanPlausibleName(name)){
+    if(scanNamePlausibility(name)>=0.2)weakName=name;
+    name='';
+  }
   const hpMatch=clean.match(/\b(?:HP|PS|PV)\s*(\d{2,3})\b/i)||clean.match(/\b(\d{2,3})\s*(?:HP|PS|PV)\b/i);
   const det=scanParseCornerDetails(raw);
   if(det.printedSetCode&&!setCode)setCode=scanPrintedSetId(det.printedSetCode)||det.printedSetCode;
   else if(det.printedSetCode&&scanPrintedSetId(det.printedSetCode))setCode=scanPrintedSetId(det.printedSetCode);
-  return{name,number,setCode,
+  /* "ITO" non è un set; "me04" è id interno TCGdex (= POR stampato) */
+  if(/^(ITO|IT0|IT|ENO|EN0|EN)$/.test(String(setCode).toUpperCase())){
+    if(!det.setLang)det.setLang=String(setCode).toUpperCase().startsWith('EN')?'en':'it';
+    setCode='';if(/^(ITO|IT0|IT|ENO|EN0|EN)$/.test(det.printedSetCode))det.printedSetCode='';
+  }
+  if(/^[A-Z]{2}\d/.test(setCode))setCode=setCode.toLowerCase(); /* id interno TCGdex */
+  if(/^[a-z]{2}\d/i.test(setCode)&&!det.printedSetCode){
+    const rev=Object.entries(PRINTED_SET_CODES).find(([,id])=>id===setCode.toLowerCase());
+    if(rev)det.printedSetCode=rev[0];
+  }
+  return{name,weakName,number,setCode,
     lang:det.setLang==='it'?'it':(det.setLang==='en'?'en':(det.setLang==='jp'?'ja':(det.setLang==='zh'?'zh-tw':(/[\u3040-\u30ff]/.test(raw)?'ja':(/[\u4e00-\u9fff]/.test(raw)?'zh':scanGuessLanguage(raw)))))),
     hp:hpMatch?Number(hpMatch[1]):0,source:source||'full',...det};
 }
@@ -4390,7 +4467,7 @@ function batchMergeReads(reads){
     return[...m.values()].sort((a,b)=>b.score-a.score||b.count-a.count)[0]||{v:'',score:0,count:0};
   };
   /* Nome: consenso pesato per similarità con le altre letture */
-  const nameReads=weighted.filter(r=>r.name);
+  const nameReads=weighted.filter(r=>r.name&&scanPlausibleName(r.name));
   let name='',nameAgreement=0;
   if(nameReads.length){
     const scored=nameReads.map(r=>({n:r.name,
@@ -4400,6 +4477,7 @@ function batchMergeReads(reads){
     name=scored[0].n;
     nameAgreement=nameReads.filter(r=>batchNameSimilarity(r.name,name)>=0.72).length;
   }
+  const weakVote=vote(weighted.filter(r=>r.weakName).map(r=>({value:r.weakName,w:r.w})),v=>batchNormText(v));
   const numVote=vote(weighted.filter(r=>r.number).map(r=>({value:r.number,w:r.w*(r.source==='bottom'?1.35:1)})),
     v=>normNum(v)+'/'+(String(v).split('/')[1]||''));
   const codeVote=vote(weighted.filter(r=>r.setCode).map(r=>({value:r.setCode,w:r.w})),v=>v);
@@ -4409,7 +4487,7 @@ function batchMergeReads(reads){
   const fieldVote=(key,boost)=>vote(weighted.filter(r=>r[key]).map(r=>({value:String(r[key]),w:r.w*(boost&&boost(r)?1.5:1)})),v=>v.toLowerCase()).v||'';
   const attacks=[...new Set(weighted.flatMap(r=>r.attacks||[]))].slice(0,4);
   const retreatVote=vote(weighted.filter(r=>Number(r.retreat)>=0).map(r=>({value:String(r.retreat),w:r.w})),v=>v);
-  return{name,number:numVote.v||'',setCode:codeVote.v||'',lang:langVote.v||'',
+  return{name,weakName:name?'':(weakVote.v||''),number:numVote.v||'',setCode:codeVote.v||'',lang:langVote.v||'',
     hp:hpVote.v?Number(hpVote.v):0,
     printedSetCode:fieldVote('printedSetCode',r=>r.source==='bottomLeft'),
     setLang:fieldVote('setLang',r=>r.source==='bottomLeft'),
@@ -4507,6 +4585,15 @@ function batchDetectCardRect(bmp){
 function batchEnhanceCanvas(ctx,w,h,mode){
   try{
     const img=ctx.getImageData(0,0,w,h),d=img.data;
+    if(mode==='invert'){
+      /* Testo bianco full art: inverti in testo scuro su fondo chiaro */
+      for(let i=0;i<d.length;i+=4){
+        const g=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];
+        const v=Math.max(0,Math.min(255,255-((g-128)*1.35+128)));
+        d[i]=d[i+1]=d[i+2]=v;
+      }
+      ctx.putImageData(img,0,0);return;
+    }
     if(mode==='color'){
       for(let i=0;i<d.length;i+=4)for(let k=0;k<3;k++)
         d[i+k]=Math.max(0,Math.min(255,(d[i+k]-128)*1.14+128));
@@ -4624,17 +4711,25 @@ async function batchPrepareImages(blob){
     octx.imageSmoothingEnabled=true;octx.imageSmoothingQuality='high';
     if(rot===90){octx.translate(ow,0);octx.rotate(Math.PI/2);octx.drawImage(bmp,R.x,R.y,R.w,R.h,0,0,oh,ow)}
     else octx.drawImage(bmp,R.x,R.y,R.w,R.h,0,0,ow,oh);
-    const cropCorner=async(xf,yf,wf,hf,mode)=>{
+    const cropCorner=async(xf,yf,wf,hf,mode,targetW)=>{
       const c=document.createElement('canvas');
-      const scale=Math.min(2.6,1500/(ow*wf));
-      c.width=Math.max(1,Math.round(ow*wf*scale));c.height=Math.max(1,Math.round(oh*hf*scale));
+      const scale=Math.min(3.2,(targetW||1500)/(ow*wf));
+      const pad=28; /* bordo bianco: Tesseract legge meglio le fasce strette */
+      c.width=Math.max(1,Math.round(ow*wf*scale))+pad*2;c.height=Math.max(1,Math.round(oh*hf*scale))+pad*2;
       const ctx=c.getContext('2d',{willReadFrequently:true});
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);
       ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
-      ctx.drawImage(oc,ow*xf,oh*yf,ow*wf,oh*hf,0,0,c.width,c.height);
+      ctx.drawImage(oc,ow*xf,oh*yf,ow*wf,oh*hf,pad,pad,c.width-pad*2,c.height-pad*2);
       batchEnhanceCanvas(ctx,c.width,c.height,mode);
       const out=await batchCanvasBlob(c);c.width=c.height=1;return out;
     };
     corners={
+      /* Fascia nome stretta: solo testata carta, niente illustrazione,
+       * riga Pokédex (peso/altezza) o attacchi. Upscale forte. */
+      nameBand:await cropCorner(0.02,0.012,0.74,0.125,'gray',1900),
+      nameBandBin:await cropCorner(0.02,0.012,0.74,0.125,'binary',1700),
+      nameBandInv:await cropCorner(0.02,0.012,0.74,0.125,'invert',1700),
+      nameBandAdaptive:await cropCorner(0.02,0.012,0.74,0.125,'adaptive',1700),
       topLeft:await cropCorner(0,0,0.74,0.20,'gray'),
       topRight:await cropCorner(0.52,0,0.48,0.20,'gray'),
       bottomLeft:await cropCorner(0,0.78,0.64,0.22,'gray'),
@@ -4718,7 +4813,7 @@ async function batchRecognize(file,onStep){
     const parsed={...batchParseOCR(r.text,source),confidence:r.confidence,weight};
     reads.push(parsed);return parsed;
   };
-  const strong=m=>m.name&&m.name.length>=4&&m.number&&m.confidence>=68
+  const strong=m=>m.name&&scanPlausibleName(m.name)&&m.number&&m.confidence>=68
     &&(m.nameAgreement>=2||m.numberAgreement>=2);
   onStep?.('Leggo tutta la carta…');
   await add(imgs.full,6,'full',1);
@@ -4726,7 +4821,8 @@ async function batchRecognize(file,onStep){
   await add(imgs.corners?.bottomLeft||imgs.bottom,6,'bottomLeft',1.6,
     {whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789/.- ●◆★☆✦○◇'});
   onStep?.('Leggo nome e fase in alto a sinistra…');
-  await add(imgs.corners?.topLeft||imgs.top,7,'topLeft',1.5);
+  await add(imgs.corners?.nameBand||imgs.corners?.topLeft||imgs.top,7,'topLeft',1.7,
+    {whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÀÈÉÌÒÙàèéìòù0123456789 .'-&"});
   onStep?.('Leggo PS in alto a destra…');
   await add(imgs.corners?.topRight,7,'topRight',1.2,
     {whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 '});
@@ -4749,8 +4845,19 @@ async function batchRecognize(file,onStep){
   }
   if(!strong(merged)&&(!merged.name||merged.name.length<4||merged.confidence<58)){
     onStep?.('Rileggo il nome con contrasto rinforzato…');
-    await add(imgs.corners?.topLeftBin||imgs.topBin,7,'topLeft',1.35);
+    await add(imgs.corners?.nameBandBin||imgs.corners?.topLeftBin||imgs.topBin,7,'topLeft',1.45,
+      {whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÀÈÉÌÒÙàèéìòù0123456789 .'-&"});
     merged=batchMergeReads(reads);
+    if(!merged.name){
+      onStep?.('Provo il nome in negativo (testo bianco full art)…');
+      await add(imgs.corners?.nameBandInv,7,'topLeft',1.35,
+        {whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÀÈÉÌÒÙàèéìòù0123456789 .'-&"});
+      merged=batchMergeReads(reads);
+    }
+    if(!merged.name){
+      await add(imgs.corners?.topLeft||imgs.top,7,'topLeft',1.25);
+      merged=batchMergeReads(reads);
+    }
   }
   if(!merged.rarityHint&&imgs.corners?.vintageSymbol){
     onStep?.('Controllo simbolo vintage centro-destra e timbri…');
@@ -4780,7 +4887,7 @@ async function batchRecognize(file,onStep){
     onStep?.('Rileggo con correzione ombra e riflessi…');
     await add(imgs.corners?.bottomLeftAdaptive,6,'bottomLeft',1.45,
       {whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789/.- ●◆★☆✦○◇'});
-    await add(imgs.corners?.topLeftAdaptive,7,'topLeft',1.3);
+    await add(imgs.corners?.nameBandAdaptive||imgs.corners?.topLeftAdaptive,7,'topLeft',1.4);
     merged=batchMergeReads(reads);
   }
   if(!merged.name&&!merged.number&&imgs.rotTop){
@@ -4821,7 +4928,12 @@ function batchRankCandidates(list,read,setTotals){
     if(read.labelName)sim=Math.max(sim,scanNameSimilarity(read.labelName,c.name));
     cardNameAliases(read.name).forEach(a=>{sim=Math.max(sim,scanNameSimilarity(a,c.name))});
     cardNameAliases(c.name).forEach(a=>{sim=Math.max(sim,scanNameSimilarity(read.name,a))});
-    score+=sim*75;
+    if(read.name&&scanPlausibleName(read.name))score+=sim*75;
+    else{
+      sim=0;
+      const weak=scanWeakNameSimilarity(read.weakName||read.name||'',c.name);
+      if(weak>0.25){score+=weak*28;reasons.push('frammento nome debole')}
+    }
     if(sim>0.9)reasons.push('nome quasi identico');
     else if(sim>0.75)reasons.push('nome molto simile');
     else if(sim>0.55)reasons.push('nome simile');
@@ -4832,9 +4944,9 @@ function batchRankCandidates(list,read,setTotals){
       score+=24;reasons.push('codice set simile')}
     const totals=setTotals&&setTotals.get(setId);
     if(denNum&&totals){
-      if(totals.official===denNum){score+=52;reasons.push('totale set esatto /'+denNum)}
-      else if(totals.total===denNum){score+=36;reasons.push('totale set con segrete /'+denNum)}
-      else score-=14;
+      if(totals.official===denNum){score+=92;reasons.push('totale set esatto /'+denNum)}
+      else if(totals.total===denNum){score+=62;reasons.push('totale set con segrete /'+denNum)}
+      else score-=38;
     }
     const langOk=read.lang&&(c._lang===read.lang
       ||(String(read.lang).startsWith('zh')&&String(c._lang).startsWith('zh')));
@@ -4844,6 +4956,7 @@ function batchRankCandidates(list,read,setTotals){
     if(read.hp&&c.hp&&Number(c.hp)===Number(read.hp)){score+=16;reasons.push(read.hp+' PS')}
     else if(read.hp&&c.hp)score-=10;
     /* Codice stampato basso-sinistra (DLR IT) -> set TCGdex: segnale fortissimo */
+    if(c._fromTotalExact){score+=46;reasons.push('set inferito dal totale /'+denNum)}
     const printedId=scanPrintedSetId(read.printedSetCode);
     if(printedId&&setId===printedId){score+=70;reasons.push('codice stampato '+read.printedSetCode+(read.setLang?' '+read.setLang.toUpperCase():'')+' = '+setId)}
     else if(printedId)score-=25;
@@ -4953,8 +5066,9 @@ async function scanFetchSetTotals(candidates,read){
   const setIds=[...new Set(candidates
     .filter(c=>!localId||scanLocalIdMatches(c.localId,read.number))
     .map(c=>String(c.id).slice(0,String(c.id).lastIndexOf('-'))||String(c.id)))]
-    .slice(0,8);
+    .slice(0,24);
   await Promise.all(setIds.map(async setId=>{
+    if(_scanSetCatalogTotals.has(setId)){totals.set(setId,_scanSetCatalogTotals.get(setId));return}
     if(scanSetTotalCache.has(setId)){totals.set(setId,scanSetTotalCache.get(setId));return}
     try{
       const r=await fetch(API+'/it/sets/'+encodeURIComponent(setId));
@@ -4967,7 +5081,66 @@ async function scanFetchSetTotals(candidates,read){
   }));
   return totals;
 }
+/* Totale stampato -> set del catalogo con quel totale ufficiale.
+ * 001/103 e 004/103 devono trovare DLR/me06 anche con nome/codice
+ * spazzatura: la query localId generica viene troncata a 160 risultati
+ * e il set giusto può non entrare mai tra i candidati. */
+const TOTAL_SET_HINTS={103:['me06']};
+let _scanSetCatalogPromise=null;
+const _scanSetCatalogTotals=new Map();
+function scanSetCatalog(){
+  if(_scanSetCatalogPromise)return _scanSetCatalogPromise;
+  _scanSetCatalogPromise=(async()=>{
+    const byId=new Map();
+    await Promise.all(['it','en'].map(async lang=>{
+      try{
+        const r=await fetch(API+'/'+lang+'/sets',{signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined});
+        if(!r.ok)return;
+        const data=await r.json();
+        (Array.isArray(data)?data:[]).forEach(set=>{
+          if(!set||!set.id)return;
+          const cur=byId.get(set.id)||{id:set.id,name:set.name||set.id,langs:new Set(),
+            official:0,total:0,releaseDate:set.releaseDate||''};
+          cur.langs.add(lang);
+          cur.official=cur.official||Number(set.cardCount?.official)||0;
+          cur.total=cur.total||Number(set.cardCount?.total)||0;
+          if(set.releaseDate&&set.releaseDate>cur.releaseDate)cur.releaseDate=set.releaseDate;
+          byId.set(set.id,cur);
+          _scanSetCatalogTotals.set(set.id,{official:cur.official,total:cur.total});
+        });
+      }catch(e){}
+    }));
+    return[...byId.values()];
+  })();
+  return _scanSetCatalogPromise;
+}
+async function scanSetsByTotal(denNum){
+  if(!denNum)return[];
+  const hints=TOTAL_SET_HINTS[denNum]||[];
+  let sets=[];
+  try{sets=await scanSetCatalog()}catch(e){sets=[]}
+  const exact=sets.filter(set=>set.official===denNum);
+  const withSecret=sets.filter(set=>set.official!==denNum&&set.total===denNum);
+  const rank=set=>{
+    const hi=hints.indexOf(set.id);
+    return(hi>=0?1000-hi*10:0)+(set.langs.has('it')?40:0)
+      +(set.releaseDate?Number(String(set.releaseDate).slice(0,4))||0:0)/100;
+  };
+  const ordered=[...exact.sort((a,b)=>rank(b)-rank(a)),
+    ...withSecret.sort((a,b)=>rank(b)-rank(a))];
+  hints.forEach(id=>{
+    if(!ordered.some(set=>set.id===id))
+      ordered.unshift({id,name:id,langs:new Set(['it','en']),official:denNum,total:denNum,releaseDate:''});
+  });
+  return ordered.slice(0,14);
+}
 async function batchFindCandidates(read){
+  /* Nome spazzatura mai in query: resta frammento debole per il ranking */
+  if(read.name&&!scanPlausibleName(read.name)){
+    read={...read,weakName:read.weakName||read.name,name:''};
+  }
+  if(/^(ITO|IT0|IT|ENO|EN0|EN)$/.test(String(read.setCode||'').toUpperCase()))
+    read={...read,setCode:'',lang:read.lang||(String(read.setCode).toUpperCase().startsWith('EN')?'en':'it')};
   const found=new Map(),localId=scanNormLocalId(read.number);
   const terms=new Set();
   if(read.name){
@@ -5006,6 +5179,30 @@ async function batchFindCandidates(read){
       }catch(e){}
     })));
   }
+  /* Diretto totale+numero: set con totale ufficiale = denominatore,
+   * poi carta numero esatto in quel set. Vince su nome/codice deboli. */
+  const denomNum=/^\d+$/.test(String(read.number||'').split('/')[1]||'')
+    ?parseInt(String(read.number).split('/')[1],10):0;
+  if(denomNum>=10&&localId&&/^\d+[a-z]?$/i.test(localId)){
+    const totalSets=await scanSetsByTotal(denomNum);
+    const prefLangs=[...new Set([read.lang==='zh'?'zh-tw':read.lang,'it','en']
+      .filter(lang=>['it','en','ja','zh-tw','zh-cn'].includes(lang)))].slice(0,2);
+    const primaryNum=denomNum>=100?String(localId).padStart(3,'0'):localId;
+    await Promise.all(totalSets.flatMap(set=>prefLangs.map(async lang=>{
+      const forms=[...new Set([primaryNum,localId,String(localId).padStart(3,'0')])];
+      for(const num of forms){
+        try{
+          const d=await fetchCardDetail(lang,set.id+'-'+num);
+          if(d&&d.id&&scanLocalIdMatches(d.localId,read.number)){
+            const k=lang+'::'+d.id;
+            if(!found.has(k))found.set(k,{...d,_lang:lang,_fromTotalExact:true});
+            else found.get(k)._fromTotalExact=true;
+            return;
+          }
+        }catch(e){/* prova forma successiva */}
+      }
+    })));
+  }
   await Promise.all(queries.map(async([lang,field,term])=>{
     const key=lang+'|'+field+'|'+term.toLowerCase();
     let data=scanQueryCache.get(key);
@@ -5042,6 +5239,24 @@ async function batchFindCandidates(read){
   /* Totale set dal denominatore: distingue set con stesso numero */
   const totals=await scanFetchSetTotals(list,read);
   if(totals.size)list=batchRankCandidates([...found.values()],read,totals);
+  /* Set riconosciuto (es. me04) ma nome/numero illeggibili: mostra le
+   * carte del set (filtrate per PS/categoria se letti) invece di nulla.
+   * Il confronto visivo smart può poi riordinarle. */
+  if(!list.length&&directSetId){
+    try{
+      const lang=['it','en'].includes(read.lang)?read.lang:'it';
+      const r=await fetch(API+'/'+lang+'/sets/'+encodeURIComponent(directSetId),
+        {signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined});
+      if(r.ok){
+        const d=await r.json();
+        let cards=(Array.isArray(d.cards)?d.cards:[]).map(c=>({...c,_lang:lang,
+          _reasons:['set riconosciuto '+(read.printedSetCode||directSetId)+': scegli la carta']}));
+        if(read.hp)cards=cards.filter(c=>!c.hp||Number(c.hp)===Number(read.hp));
+        list=cards.slice(0,24).map(c=>({...c,_score:10,_sim:0,
+          _setId:directSetId}));
+      }
+    }catch(e){}
+  }
   if(localId){
     const exact=list.filter(c=>scanLocalIdMatches(c.localId,read.number));
     /* Filtro rigido solo se un candidato col numero esatto è plausibile:
@@ -6615,7 +6830,7 @@ function appUpdateChanged(baseline,current){
 }
 /* NEWS-PURE-END */
 const NEWS_KEY='daqu dex_news_v1',NEWS_SETTINGS_KEY='daqu dex_settings_v1';
-const APP_VERSION='2026.12.14.39';
+const APP_VERSION='2026.12.14.40';
 /* Prodotti sigillati (box, ETB, buste): nessuna fonte gratuita affidabile trovata.
    Struttura pronta: quando ci sarà una fonte stabile, i prodotti andranno qui
    come {name,date,note} e compariranno nella sezione Novità senza altre modifiche. */
