@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101216"><meta name="description" content="DaQuiDex: organizza la tua collezione Pokémon."><meta name="daquidex-version" content="2026.12.14.34"><link rel="manifest" href="manifest.webmanifest"><link rel="preconnect" href="https://api.tcgdex.net" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://assets.tcgdex.net"><link rel="dns-prefetch" href="https://aajejgsxngaeeejjloql.supabase.co"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DaQuiDex"><meta name="application-name" content="DaQuiDex"><title>DaQuiDex — La tua collezione Pokémon</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101216"><meta name="description" content="DaQuiDex: organizza la tua collezione Pokémon."><meta name="daquidex-version" content="2026.12.14.35"><link rel="manifest" href="manifest.webmanifest"><link rel="preconnect" href="https://api.tcgdex.net" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://assets.tcgdex.net"><link rel="dns-prefetch" href="https://aajejgsxngaeeejjloql.supabase.co"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DaQuiDex"><meta name="application-name" content="DaQuiDex"><title>DaQuiDex — La tua collezione Pokémon</title>
 <style>
 :root{color-scheme:dark;--bg:#17191d;--surface:#22252b;--raised:#2b3038;--line:#3b414c;--yellow:#ffda45;--text:#f7f7f4;--muted:#a5aab4;--danger:#ff8585}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.app{width:min(100%,700px);margin:auto;padding:0 17px calc(100px + env(safe-area-inset-bottom))}header{display:flex;align-items:center;justify-content:space-between;padding:22px 0 18px}.brand{font-size:25px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--yellow)}.avatar{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--yellow);font-size:19px}.view{display:none}.view.active{display:block}.eyebrow{font-size:11px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase;color:var(--yellow)}.hero{position:relative;overflow:hidden;padding:24px;border:1px solid #51482b;border-radius:22px;background:linear-gradient(135deg,#393426,#25272d)}.hero:after{content:"◉";position:absolute;right:-8px;top:-15px;font-size:145px;color:#ffda4510}.hero h1{position:relative;max-width:360px;margin:12px 0 9px;font-size:30px;line-height:1.1;letter-spacing:-.8px}.hero p{position:relative;max-width:350px;margin:0;color:#c4c6cc;font-size:14px;line-height:1.55}.primary{margin-top:17px;padding:13px 17px;border:0;border-radius:12px;background:var(--yellow);color:#17191d;font-weight:850}.head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 13px}.head h2{margin:0;font-size:18px}.head small{color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat{padding:17px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.stat-label{font-size:12px;color:var(--muted)}.stat-value{margin-top:8px;font-size:25px;font-weight:850}.accent{color:var(--yellow)}.page-title{margin:13px 0 7px;font-size:27px;letter-spacing:-.6px}.desc{margin:0 0 19px;color:var(--muted);font-size:14px;line-height:1.5}.search,.control{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text);outline:none}.search:focus,.control:focus{border-color:var(--yellow)}.field-label{display:block;margin:14px 0 7px;color:var(--muted);font-size:12px;font-weight:750}.hint,.status{margin:13px 0;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:13px;line-height:1.5}.status.error{color:var(--danger);border-color:#754747}.results,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}.card{min-width:0;padding:11px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}.image-wrap{position:relative;width:100%;height:180px;border-radius:9px;overflow:hidden;background:#191b20}.card img{display:block;width:100%;height:100%;object-fit:contain;border-radius:9px;background:#191b20}.image-fallback{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px;text-align:center;color:var(--muted);background:linear-gradient(145deg,#292d35,#1c1f25)}.image-fallback[hidden]{display:none}.image-fallback span:first-child{font-size:34px}.image-fallback span:last-child{font-size:11px;line-height:1.35}.card-name{margin:9px 0 4px;font-size:13px;font-weight:800;line-height:1.3}.card-meta{min-height:29px;color:var(--muted);font-size:11px;line-height:1.35}.card button,.qty button{width:100%;margin-top:9px;padding:10px;border:0;border-radius:10px;background:var(--yellow);color:#17191d;font-size:12px;font-weight:850}.card button.secondary{background:#414650;color:#fff}.card .variant-panel{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.language-choice{width:100%;margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-size:12px}.match-row{margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised)}.match-name{font-size:12px;font-weight:750}.match-name span{color:var(--muted);font-weight:400}.match-row button{margin-top:7px}.variant-note{margin:7px 0;color:var(--muted);font-size:11px;line-height:1.4}.qty{display:flex;align-items:center;gap:8px;margin-top:9px}.qty button{width:36px;margin:0;padding:8px}.qty span{flex:1;text-align:center;font-weight:800}.empty{padding:25px 17px;text-align:center;border:1px dashed #4b515d;border-radius:17px;background:var(--surface)}.empty-icon{font-size:35px;margin-bottom:8px}.empty h3{margin:0 0 7px;font-size:16px}.empty p{max-width:350px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.55}.bottom{position:fixed;z-index:5;right:0;bottom:0;left:0;padding:9px 8px calc(9px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#1c1e23f7;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.nav{display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,700px);margin:auto}.nav button{padding:5px 2px;border:0;background:none;color:var(--muted);font-size:11px}.nav button span{display:block;margin-bottom:4px;font-size:20px}.nav button.active{color:var(--yellow);font-weight:850}.footer{text-align:center;color:#777e89;font-size:11px;margin:25px 0 0}.small-button{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-size:12px}@media(min-width:560px){.results,.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.image-wrap{height:205px}}
 
@@ -1338,7 +1338,7 @@ textarea.feedback-message{min-height:128px}
 @media(max-width:380px){.rarity-sym{flex-basis:42px;font-size:19px}.rarity-row{padding:11px 12px}}
 
 
-/* Audit finale 2026.12.14.34: layout iOS/Android, safe-area, touch, overflow */
+/* Audit finale 2026.12.14.35: layout iOS/Android, safe-area, touch, overflow */
 html,body{overflow-x:clip}
 body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 header{padding-top:calc(18px + env(safe-area-inset-top))}
@@ -1476,6 +1476,19 @@ img{decoding:async}
 .card-name,.card-meta,.set-head strong,.rel-name,.shop-name{overflow-wrap:anywhere}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yellow,#ffda45);outline-offset:2px}
 @media(max-width:360px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.exp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Avviso aggiornamento app: discreto, sopra la navigazione */
+.app-update-banner{position:fixed;z-index:35;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
+.app-update-banner[hidden]{display:none}
+.app-update-card{pointer-events:auto;width:min(100%,520px);padding:14px 15px;border:1px solid rgba(255,210,63,.5);border-radius:20px;background:rgba(27,30,37,.98);box-shadow:0 16px 42px rgba(0,0,0,.52);color:var(--text);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.app-update-card strong{display:block;font-size:15px;line-height:1.35}
+.app-update-card p{margin:4px 0 12px;color:#c4c6cc;font-size:12.5px;line-height:1.45}
+.app-update-actions{display:flex;gap:9px}
+.app-update-actions button{flex:1;min-height:44px;padding:10px 12px;border-radius:13px;font-weight:850}
+.app-update-now{border:0;background:var(--yellow);color:#17191d}
+.app-update-later{border:1px solid var(--line);background:var(--surface);color:var(--text)}
+@media(max-width:380px){.app-update-actions{flex-direction:column}.app-update-actions button{width:100%}}
+@media(prefers-reduced-motion:reduce){.app-update-card{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body><script>try{if(/(?:^|[#&?])p=[a-z][0-9]\.[A-Za-z0-9_-]+/.test(location.hash))document.documentElement.classList.add('public-snapshot')}catch(e){}</script><div class="app"><header><div class="brand">DaQui<span>Dex</span><small>Parto da qui · Collezione</small></div><button class="notif-btn" id="notif-open" type="button" aria-label="Centro avvisi">🔔<span class="notif-count" id="notif-count" hidden>0</span></button><button class="avatar" id="header-avatar" type="button" data-view="profile" aria-label="Profilo" title="Profilo"><span id="header-avatar-initials">D</span><img id="header-avatar-photo" alt="" hidden></button></header><main>
@@ -1567,7 +1580,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="feedback-actions"><button class="feedback-send" type="submit">✉️ Invia via email</button><div class="feedback-alt-row"><button class="feedback-alt" type="button" id="feedback-copy">📋 Copia feedback</button><button class="feedback-alt" type="button" id="feedback-share">🔗 Condividi</button></div></div>
 <p class="feedback-status" id="feedback-status" aria-live="polite"></p>
 <div class="feedback-draft-row"><span class="feedback-draft-note" id="feedback-draft-note">La bozza resta salvata solo su questo dispositivo finché non la invii o la copi.</span><button class="feedback-clear" type="button" id="feedback-clear">Cancella bozza</button></div>
-</form></div></section><section class="view" id="legal"><button class="pdq-back" type="button" data-back="1">← Indietro</button><p class="legal-eyebrow">Trasparenza, senza giri di parole</p><h1 class="page-title">⚖️ Privacy e Termini</h1><p class="desc">DaQuiDex è gratuita per tutti. Qui trovi, in italiano semplice, come vengono trattati i tuoi dati, le regole d’uso dell’app e la dicitura sull’app non ufficiale Pokémon.</p><p class="legal-updated">Ultimo aggiornamento: 14 dicembre 2026 · Versione app 2026.12.14.34</p><div class="legal-jump"><button type="button" data-legal-target="legal-unofficial">App non ufficiale</button><button type="button" data-legal-target="legal-privacy">Privacy</button><button type="button" data-legal-target="legal-terms">Termini d’uso</button></div>
+</form></div></section><section class="view" id="legal"><button class="pdq-back" type="button" data-back="1">← Indietro</button><p class="legal-eyebrow">Trasparenza, senza giri di parole</p><h1 class="page-title">⚖️ Privacy e Termini</h1><p class="desc">DaQuiDex è gratuita per tutti. Qui trovi, in italiano semplice, come vengono trattati i tuoi dati, le regole d’uso dell’app e la dicitura sull’app non ufficiale Pokémon.</p><p class="legal-updated">Ultimo aggiornamento: 14 dicembre 2026 · Versione app 2026.12.14.35</p><div class="legal-jump"><button type="button" data-legal-target="legal-unofficial">App non ufficiale</button><button type="button" data-legal-target="legal-privacy">Privacy</button><button type="button" data-legal-target="legal-terms">Termini d’uso</button></div>
 <div class="legal-card legal-unofficial" id="legal-unofficial"><h2>⭐ App non ufficiale Pokémon</h2><p><strong>DaQuiDex è un progetto indipendente e non ufficiale.</strong> Non è affiliato, approvato, sponsorizzato o in alcun modo collegato a Nintendo, Creatures Inc., GAME FREAK inc. o The Pokémon Company.</p><p>Pokémon, i nomi dei Pokémon, i nomi dei set e degli altri prodotti, i marchi, le immagini delle carte e gli altri contenuti protetti appartengono ai rispettivi proprietari. In DaQuiDex sono mostrati solo in modo descrittivo, per permetterti di riconoscere, organizzare e tenere sotto controllo la <strong>tua collezione personale</strong>.</p><p>DaQuiDex non vende carte Pokémon e non è un negozio ufficiale: è uno strumento gratuito per collezionisti, creato da Emanuele Raffa nell’ambito del progetto PARTO DA QUI.</p></div>
 <div class="legal-card" id="legal-privacy"><h2>🔒 Privacy</h2>
 <h3>Chi tratta i tuoi dati</h3><p>DaQuiDex è un progetto personale di <strong>Emanuele Raffa</strong> (PARTO DA QUI). Per qualsiasi domanda sulla privacy, o per esercitare i tuoi diritti, puoi scrivere a <a href="mailto:emanueleraffa@icloud.com">emanueleraffa@icloud.com</a>. Non vengono raccolti dati per pubblicità mirata e i tuoi dati non vengono venduti.</p>
@@ -1670,6 +1683,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
    <button type="button" id="tutorial-prev">← Indietro</button>
    <button type="button" id="tutorial-next" class="tutorial-next">Avanti →</button>
    <button type="button" id="tutorial-skip">Salta tutorial</button>
+  </div>
+ </div>
+</div>
+<div class="app-update-banner" id="app-update-banner" hidden>
+ <div class="app-update-card" role="status" aria-live="polite" aria-labelledby="app-update-title">
+  <strong id="app-update-title">✨ Nuova versione DaQuiDex disponibile</strong>
+  <p id="app-update-text">Aggiorna quando vuoi: collezione, dati e accesso restano salvati.</p>
+  <div class="app-update-actions">
+   <button type="button" class="app-update-now" id="app-update-now">Aggiorna ora</button>
+   <button type="button" class="app-update-later" id="app-update-later">Più tardi</button>
   </div>
  </div>
 </div>
@@ -6161,7 +6184,7 @@ function appUpdateChanged(baseline,current){
 }
 /* NEWS-PURE-END */
 const NEWS_KEY='daqu dex_news_v1',NEWS_SETTINGS_KEY='daqu dex_settings_v1';
-const APP_VERSION='2026.12.14.34';
+const APP_VERSION='2026.12.14.35';
 /* Prodotti sigillati (box, ETB, buste): nessuna fonte gratuita affidabile trovata.
    Struttura pronta: quando ci sarà una fonte stabile, i prodotti andranno qui
    come {name,date,note} e compariranno nella sezione Novità senza altre modifiche. */
@@ -6336,7 +6359,7 @@ function initNewsSettings(){
 /* Aggiornamento dell'app stessa: se la pagina resta aperta a lungo e su
    GitHub Pages esce una versione nuova, invito discreto a ricaricare.
    Mai ricarica automatica: i dati in corso non si toccano. */
-let appUpdateBaseline=null,appUpdateNotified=false,appUpdateLastCheck=0;
+let appUpdateBaseline=null,appUpdateNotifiedKey='',appUpdateLastCheck=0;
 async function checkAppUpdate(){
   if(!/^https?:$/.test(location.protocol))return;
   appUpdateLastCheck=Date.now();
@@ -6346,22 +6369,21 @@ async function checkAppUpdate(){
     const key=r.headers.get('etag')||r.headers.get('last-modified')||'';
     if(!key)return;
     if(!appUpdateBaseline){appUpdateBaseline=key;return}
-    if(appUpdateChanged(appUpdateBaseline,key)&&!appUpdateNotified){
-      appUpdateNotified=true;
-      if(typeof achQueueToast==='function')achQueueToast({kind:'update',kicker:'✨ DaQuiDex aggiornato',
-        duration:9000,title:'C’è una nuova versione dell’app!',
-        phrase:'Tocca qui per ricaricare e usarla subito. La tua collezione resta dov’è.',
-        actionLabel:'Ricarica DaQuiDex con la nuova versione',
-        action:()=>location.reload()});
+    if(appUpdateChanged(appUpdateBaseline,key)&&appUpdateNotifiedKey!==key){
+      appUpdateNotifiedKey=key;
+      if(typeof window.__daquidexUpdateAvailable==='function'){
+        window.__daquidexUpdateAvailable({key:'page:'+key,source:'page'});
+      }
     }
   }catch(e){/* offline o host senza intestazioni: nessun avviso, nessun problema */}
 }
 function scheduleAppUpdateCheck(){
   setTimeout(checkAppUpdate,8000);
-  setInterval(checkAppUpdate,30*60*1000);
+  setInterval(checkAppUpdate,15*60*1000);
   document.addEventListener('visibilitychange',()=>{
-    if(!document.hidden&&Date.now()-appUpdateLastCheck>10*60*1000)checkAppUpdate();
+    if(!document.hidden&&Date.now()-appUpdateLastCheck>2*60*1000)checkAppUpdate();
   });
+  window.addEventListener('online',()=>setTimeout(checkAppUpdate,800));
 }
 
 // --- dettaglio espansione ---
@@ -8876,15 +8898,17 @@ function registerServiceWorker(){
   if(!('serviceWorker' in navigator)||!window.isSecureContext)return;
   navigator.serviceWorker.register('sw.js',{scope:'./',updateViaCache:'none'})
     .then(function(registration){
+      if(window.__daquidexWatchServiceWorker)window.__daquidexWatchServiceWorker(registration);
       var checkForUpdate=function(){
         if(registration&&typeof registration.update==='function'){
           registration.update().catch(function(){});
         }
       };
-      setInterval(checkForUpdate,60*60*1000);
+      setInterval(checkForUpdate,15*60*1000);
       document.addEventListener('visibilitychange',function(){
         if(!document.hidden)checkForUpdate();
       });
+      window.addEventListener('online',function(){setTimeout(checkForUpdate,800)});
     })
     .catch(function(error){
       /* Se la registrazione fallisce l'app continua a funzionare online
@@ -10257,6 +10281,233 @@ if(typeof showScanVariantChoice==='function'){
 window.__smartScanTest={detectQuad:detectQuad,qualityOf:qualityOf,
   fingerprint:fingerprint,fpSimilarity:fpSimilarity,parseCJK:parseCJK,
   smartConfidences:smartConfidences,finishSignals:finishSignals,analyzePhoto:analyzePhoto};
+})();
+</script>
+
+<script>
+/* --- Notifica aggiornamento app mentre l'utente è online ---
+ * Rileva: service worker in attesa (waiting/updatefound) e cambio della
+ * pagina pubblicata (controllo HEAD esistente). Mostra un banner discreto
+ * con Aggiorna ora / Più tardi. Mai ricarica automatica: se scan, camera,
+ * modali o operazioni sono in corso, l'avviso aspetta che l'UI sia libera.
+ * Dati e login non vengono toccati: si attiva il nuovo SW e si ricarica
+ * una sola volta solo dopo il tap dell'utente. */
+(function(){
+'use strict';
+var banner=document.getElementById('app-update-banner');
+var nowBtn=document.getElementById('app-update-now');
+var laterBtn=document.getElementById('app-update-later');
+var textEl=document.getElementById('app-update-text');
+if(!banner||!nowBtn||!laterBtn)return;
+var pending=null;          /* {key, worker, registration, source} */
+var shownKey='';
+var dismissedKey='';
+var snoozeUntil=0;
+var applying=false;
+var reloaded=false;
+var pollTimer=null;
+var watched=new WeakSet();
+var lastRegistration=null;
+var lastUpdateCheck=0;
+
+function uiBusy(){
+  if(document.hidden)return true;
+  if(document.documentElement.classList.contains('public-snapshot'))return true;
+  var ae=document.activeElement;
+  if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.type!=='file')return true;
+  var active=document.querySelector('.view.active');
+  if(active&&active.id==='scan')return true;
+  if(document.querySelector('.modal-backdrop.open'))return true;
+  var ids=['camera-session-modal','live-scan-modal','tutorial-modal','install-guide-modal','support-modal'];
+  for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&!el.hidden)return true;}
+  var batch=document.getElementById('scan-batch-panel');
+  if(batch&&!batch.hidden)return true;
+  if(document.querySelector('#ach-toast-root .ach-toast'))return true;
+  try{if(typeof batchScan!=='undefined'&&batchScan)return true;}catch(e){}
+  try{if(typeof camSession!=='undefined'&&camSession&&(camSession.open||camSession.starting||camSession.shooting))return true;}catch(e){}
+  try{if(typeof liveScan!=='undefined'&&liveScan)return true;}catch(e){}
+  try{if(typeof scanAdding!=='undefined'&&scanAdding)return true;}catch(e){}
+  try{if(typeof scanCandidateBusy!=='undefined'&&scanCandidateBusy)return true;}catch(e){}
+  try{if(typeof authBusy!=='undefined'&&authBusy)return true;}catch(e){}
+  try{if(typeof syncInFlight!=='undefined'&&syncInFlight)return true;}catch(e){}
+  try{if(typeof appStateSyncInFlight!=='undefined'&&appStateSyncInFlight)return true;}catch(e){}
+  try{if(typeof cloudApplying!=='undefined'&&cloudApplying)return true;}catch(e){}
+  try{if(typeof appStateApplying!=='undefined'&&appStateApplying)return true;}catch(e){}
+  try{if(typeof personalProfileBusy!=='undefined'&&personalProfileBusy)return true;}catch(e){}
+  try{if(typeof publicProfileBusy!=='undefined'&&publicProfileBusy)return true;}catch(e){}
+  return false;
+}
+function stopPoll(){if(pollTimer){clearInterval(pollTimer);pollTimer=null;}}
+function startPoll(){
+  if(pollTimer)return;
+  pollTimer=setInterval(maybeShow,2000);
+}
+function hideBanner(){banner.hidden=true;shownKey='';}
+function maybeShow(){
+  if(!pending||applying){stopPoll();return;}
+  if(pending.key===dismissedKey&&Date.now()<snoozeUntil){startPoll();return;}
+  if(uiBusy()){hideBanner();startPoll();return;}
+  if(shownKey===pending.key&&!banner.hidden){startPoll();return;}
+  shownKey=pending.key;
+  nowBtn.disabled=false;laterBtn.disabled=false;
+  nowBtn.textContent='Aggiorna ora';
+  if(textEl)textEl.textContent='Aggiorna quando vuoi: collezione, dati e accesso restano salvati.';
+  banner.hidden=false;
+  startPoll(); /* se parte scan/camera/modale, il banner si ritira da solo */
+}
+function offerUpdate(info){
+  if(!info||applying||reloaded)return;
+  var key=String(info.key||'update');
+  if(pending&&pending.key===key){
+    if(info.worker)pending.worker=info.worker;
+    if(info.registration)pending.registration=info.registration;
+    maybeShow();return;
+  }
+  /* Pagina cambiata e SW in attesa sono la stessa versione: unisci le
+   * informazioni senza riproporre un avviso già mostrato o rimandato. */
+  if(pending&&pending.source!==info.source&&
+     ((pending.source==='page'&&info.source==='sw')||(pending.source==='sw'&&info.source==='page'))){
+    var wasDismissed=dismissedKey===pending.key;
+    var wasShown=shownKey===pending.key&&!banner.hidden;
+    if(info.worker)pending.worker=info.worker;
+    if(info.registration)pending.registration=info.registration;
+    pending.key=key;pending.source=info.source;
+    if(wasDismissed)dismissedKey=key;
+    if(wasShown)shownKey=key;
+    maybeShow();return;
+  }
+  /* Stessa versione già rimandata: niente duplicati finché dura lo snooze. */
+  pending={key:key,worker:info.worker||null,registration:info.registration||lastRegistration,source:info.source||'sw'};
+  if(key!==dismissedKey)snoozeUntil=0;
+  maybeShow();
+}
+window.__daquidexUpdateAvailable=offerUpdate;
+
+function workerVersion(worker){
+  return new Promise(function(resolve){
+    if(!worker||typeof MessageChannel==='undefined'){resolve('');return;}
+    var done=false;
+    var channel=new MessageChannel();
+    var timer=setTimeout(function(){if(!done){done=true;resolve('');}},1200);
+    channel.port1.onmessage=function(event){
+      if(done)return;done=true;clearTimeout(timer);
+      resolve(event&&event.data&&event.data.version?String(event.data.version):'');
+    };
+    try{worker.postMessage({type:'GET_VERSION'},[channel.port2]);}
+    catch(e){clearTimeout(timer);resolve('');}
+  });
+}
+function offerWorker(worker,registration){
+  if(!worker)return;
+  /* Primo service worker in assoluto: nessun controller = non è un aggiornamento. */
+  if(!navigator.serviceWorker.controller)return;
+  workerVersion(worker).then(function(version){
+    offerUpdate({key:version?'sw:'+version:'sw:waiting',worker:worker,registration:registration,source:'sw'});
+  });
+}
+function watchRegistration(registration){
+  if(!registration)return;
+  lastRegistration=registration;
+  if(registration.waiting)offerWorker(registration.waiting,registration);
+  if(watched.has(registration))return;
+  watched.add(registration);
+  registration.addEventListener('updatefound',function(){
+    var installing=registration.installing;
+    if(!installing)return;
+    installing.addEventListener('statechange',function(){
+      if(installing.state==='installed'){
+        offerWorker(registration.waiting||installing,registration);
+      }
+    });
+  });
+}
+window.__daquidexWatchServiceWorker=watchRegistration;
+
+function checkServiceWorkerUpdate(force){
+  if(!('serviceWorker' in navigator))return Promise.resolve(null);
+  var now=Date.now();
+  if(!force&&now-lastUpdateCheck<60*1000)return Promise.resolve(lastRegistration);
+  lastUpdateCheck=now;
+  return navigator.serviceWorker.getRegistration().then(function(registration){
+    if(!registration)return null;
+    watchRegistration(registration);
+    if(registration.waiting)offerWorker(registration.waiting,registration);
+    return registration.update().then(function(){return registration;}).catch(function(){return registration;});
+  }).catch(function(){return null;});
+}
+function reloadOnce(){
+  if(reloaded)return;
+  reloaded=true;
+  location.reload();
+}
+function waitForWaiting(registration,timeoutMs){
+  return new Promise(function(resolve){
+    if(!registration){resolve(null);return;}
+    if(registration.waiting){resolve(registration.waiting);return;}
+    var started=Date.now();
+    var timer=setInterval(function(){
+      if(registration.waiting){clearInterval(timer);resolve(registration.waiting);}
+      else if(Date.now()-started>=timeoutMs){clearInterval(timer);resolve(null);}
+    },200);
+  });
+}
+function applyUpdate(){
+  if(applying||reloaded||!pending)return;
+  if(uiBusy()){hideBanner();startPoll();return;}
+  applying=true;
+  nowBtn.disabled=true;laterBtn.disabled=true;
+  nowBtn.textContent='Aggiornamento…';
+  if(textEl)textEl.textContent='Attivo la nuova versione: dati e accesso restano salvati.';
+  var registration=pending.registration||lastRegistration;
+  var worker=pending.worker||(registration&&registration.waiting);
+  var controllerChanged=false;
+  function onControllerChange(){
+    if(controllerChanged)return;
+    controllerChanged=true;
+    reloadOnce();
+  }
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.addEventListener('controllerchange',onControllerChange);
+  }
+  function activate(w){
+    if(w){
+      try{w.postMessage({type:'SKIP_WAITING'});}catch(e){}
+      /* Se controllerchange non arriva (già attivo o browser particolare),
+       * ricarica comunque una sola volta dopo una breve attesa. */
+      setTimeout(reloadOnce,3500);
+    }else{
+      reloadOnce();
+    }
+  }
+  if(worker){activate(worker);return;}
+  checkServiceWorkerUpdate(true).then(function(reg){
+    return waitForWaiting(reg||registration,2500);
+  }).then(activate).catch(function(){reloadOnce();});
+}
+nowBtn.addEventListener('click',applyUpdate);
+laterBtn.addEventListener('click',function(){
+  if(!pending)return;
+  dismissedKey=pending.key;
+  snoozeUntil=Date.now()+30*60*1000;
+  hideBanner();
+  startPoll();
+});
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden)return;
+  checkServiceWorkerUpdate(false);
+  maybeShow();
+});
+window.addEventListener('online',function(){
+  setTimeout(function(){checkServiceWorkerUpdate(true);maybeShow();},800);
+});
+setInterval(function(){checkServiceWorkerUpdate(false);},15*60*1000);
+if('serviceWorker' in navigator&&window.isSecureContext){
+  navigator.serviceWorker.getRegistration().then(watchRegistration).catch(function(){});
+  setTimeout(function(){checkServiceWorkerUpdate(false);},8000);
+}
+window.__daquidexUpdateTest={uiBusy:uiBusy,offerUpdate:offerUpdate,maybeShow:maybeShow,
+  state:function(){return{pending:pending&&pending.key,shownKey:shownKey,dismissedKey:dismissedKey,
+    snoozeUntil:snoozeUntil,applying:applying,reloaded:reloaded,bannerHidden:banner.hidden};}};
 })();
 </script>
 </body></html>

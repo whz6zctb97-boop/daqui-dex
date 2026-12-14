@@ -18,7 +18,7 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.14.34';
+const SW_VERSION = '2026.12.14.35';
 const CACHE_NAME = 'daquidex-shell-' + SW_VERSION;
 const RUNTIME_CACHE = 'daquidex-runtime-v2';
 let runtimePuts=0;
@@ -70,10 +70,15 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-/* Permette alla pagina di chiedere l'attivazione immediata in futuro,
- * senza ricariche automatiche imposte dal service worker. */
+/* La pagina chiede l'attivazione immediata solo dopo il tap su
+ * "Aggiorna ora": nessuna ricarica automatica imposta dal service worker.
+ * GET_VERSION permette di riconoscere/deduplicare la versione in attesa. */
 self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
+  if (!event.data) return;
+  if (event.data.type === 'SKIP_WAITING') self.skipWaiting();
+  if (event.data.type === 'GET_VERSION' && event.ports && event.ports[0]) {
+    event.ports[0].postMessage({ type: 'VERSION', version: SW_VERSION });
+  }
 });
 
 function offlineFallback() {
