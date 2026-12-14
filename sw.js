@@ -18,7 +18,7 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.14.35';
+const SW_VERSION = '2026.12.14.36';
 const CACHE_NAME = 'daquidex-shell-' + SW_VERSION;
 const RUNTIME_CACHE = 'daquidex-runtime-v2';
 let runtimePuts=0;
