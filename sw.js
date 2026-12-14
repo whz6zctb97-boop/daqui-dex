@@ -18,7 +18,7 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.14.22';
+const SW_VERSION = '2026.12.14.23';
 const CACHE_NAME = 'daquidex-shell-' + SW_VERSION;
 
 /* Percorsi relativi allo scope: funzionano sia in locale sia nel
