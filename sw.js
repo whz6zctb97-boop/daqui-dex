@@ -18,7 +18,7 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.14.18';
+const SW_VERSION = '2026.12.14.19';
 const CACHE_NAME = 'daquidex-shell-' + SW_VERSION;
 
 /* Percorsi relativi allo scope: funzionano sia in locale sia nel
@@ -42,8 +42,8 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) =>
       /* cache:'reload' evita di precaricare copie vecchie dalla cache HTTP */
-      cache.addAll(
-        APP_SHELL.map((path) => new Request(path, { cache: 'reload' }))
+      Promise.allSettled(
+        APP_SHELL.map((path) => cache.add(new Request(path, { cache: 'reload' })))
       )
     )
     /* Niente skipWaiting forzato qui: la nuova versione si attiva alla
@@ -93,10 +93,10 @@ async function handleNavigation(request) {
     /* no-cache: rivalida con il server, niente index vecchio dalla
      * cache HTTP di GitHub Pages. Si usa l'URL (non la Request di
      * navigazione, che non può essere ricostruita con opzioni). */
-    const response = await fetch(request.url, {
-      cache: 'no-cache',
-      credentials: 'same-origin'
-    });
+    const response = await Promise.race([
+      fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' }),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 3500))
+    ]);
     if (response && response.ok) {
       const copy = response.clone();
       caches.open(CACHE_NAME)
