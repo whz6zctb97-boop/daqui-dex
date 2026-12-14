@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101216"><meta name="description" content="DaQuiDex: organizza la tua collezione Pokémon."><meta name="daquidex-version" content="2026.12.14.20"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DaQuiDex"><meta name="application-name" content="DaQuiDex"><title>DaQuiDex — La tua collezione Pokémon</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101216"><meta name="description" content="DaQuiDex: organizza la tua collezione Pokémon."><meta name="daquidex-version" content="2026.12.14.21"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DaQuiDex"><meta name="application-name" content="DaQuiDex"><title>DaQuiDex — La tua collezione Pokémon</title>
 <style>
 :root{color-scheme:dark;--bg:#17191d;--surface:#22252b;--raised:#2b3038;--line:#3b414c;--yellow:#ffda45;--text:#f7f7f4;--muted:#a5aab4;--danger:#ff8585}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.app{width:min(100%,700px);margin:auto;padding:0 17px calc(100px + env(safe-area-inset-bottom))}header{display:flex;align-items:center;justify-content:space-between;padding:22px 0 18px}.brand{font-size:25px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--yellow)}.avatar{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--yellow);font-size:19px}.view{display:none}.view.active{display:block}.eyebrow{font-size:11px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase;color:var(--yellow)}.hero{position:relative;overflow:hidden;padding:24px;border:1px solid #51482b;border-radius:22px;background:linear-gradient(135deg,#393426,#25272d)}.hero:after{content:"◉";position:absolute;right:-8px;top:-15px;font-size:145px;color:#ffda4510}.hero h1{position:relative;max-width:360px;margin:12px 0 9px;font-size:30px;line-height:1.1;letter-spacing:-.8px}.hero p{position:relative;max-width:350px;margin:0;color:#c4c6cc;font-size:14px;line-height:1.55}.primary{margin-top:17px;padding:13px 17px;border:0;border-radius:12px;background:var(--yellow);color:#17191d;font-weight:850}.head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 13px}.head h2{margin:0;font-size:18px}.head small{color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat{padding:17px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.stat-label{font-size:12px;color:var(--muted)}.stat-value{margin-top:8px;font-size:25px;font-weight:850}.accent{color:var(--yellow)}.page-title{margin:13px 0 7px;font-size:27px;letter-spacing:-.6px}.desc{margin:0 0 19px;color:var(--muted);font-size:14px;line-height:1.5}.search,.control{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text);outline:none}.search:focus,.control:focus{border-color:var(--yellow)}.field-label{display:block;margin:14px 0 7px;color:var(--muted);font-size:12px;font-weight:750}.hint,.status{margin:13px 0;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:13px;line-height:1.5}.status.error{color:var(--danger);border-color:#754747}.results,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}.card{min-width:0;padding:11px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}.image-wrap{position:relative;width:100%;height:180px;border-radius:9px;overflow:hidden;background:#191b20}.card img{display:block;width:100%;height:100%;object-fit:contain;border-radius:9px;background:#191b20}.image-fallback{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px;text-align:center;color:var(--muted);background:linear-gradient(145deg,#292d35,#1c1f25)}.image-fallback[hidden]{display:none}.image-fallback span:first-child{font-size:34px}.image-fallback span:last-child{font-size:11px;line-height:1.35}.card-name{margin:9px 0 4px;font-size:13px;font-weight:800;line-height:1.3}.card-meta{min-height:29px;color:var(--muted);font-size:11px;line-height:1.35}.card button,.qty button{width:100%;margin-top:9px;padding:10px;border:0;border-radius:10px;background:var(--yellow);color:#17191d;font-size:12px;font-weight:850}.card button.secondary{background:#414650;color:#fff}.card .variant-panel{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.language-choice{width:100%;margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-size:12px}.match-row{margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised)}.match-name{font-size:12px;font-weight:750}.match-name span{color:var(--muted);font-weight:400}.match-row button{margin-top:7px}.variant-note{margin:7px 0;color:var(--muted);font-size:11px;line-height:1.4}.qty{display:flex;align-items:center;gap:8px;margin-top:9px}.qty button{width:36px;margin:0;padding:8px}.qty span{flex:1;text-align:center;font-weight:800}.empty{padding:25px 17px;text-align:center;border:1px dashed #4b515d;border-radius:17px;background:var(--surface)}.empty-icon{font-size:35px;margin-bottom:8px}.empty h3{margin:0 0 7px;font-size:16px}.empty p{max-width:350px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.55}.bottom{position:fixed;z-index:5;right:0;bottom:0;left:0;padding:9px 8px calc(9px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#1c1e23f7;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.nav{display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,700px);margin:auto}.nav button{padding:5px 2px;border:0;background:none;color:var(--muted);font-size:11px}.nav button span{display:block;margin-bottom:4px;font-size:20px}.nav button.active{color:var(--yellow);font-weight:850}.footer{text-align:center;color:#777e89;font-size:11px;margin:25px 0 0}.small-button{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-size:12px}@media(min-width:560px){.results,.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.image-wrap{height:205px}}
 
@@ -1387,7 +1387,7 @@ textarea.feedback-message{min-height:128px}
 <div class="feedback-actions"><button class="feedback-send" type="submit">✉️ Invia via email</button><div class="feedback-alt-row"><button class="feedback-alt" type="button" id="feedback-copy">📋 Copia feedback</button><button class="feedback-alt" type="button" id="feedback-share">🔗 Condividi</button></div></div>
 <p class="feedback-status" id="feedback-status" aria-live="polite"></p>
 <div class="feedback-draft-row"><span class="feedback-draft-note" id="feedback-draft-note">La bozza resta salvata solo su questo dispositivo finché non la invii o la copi.</span><button class="feedback-clear" type="button" id="feedback-clear">Cancella bozza</button></div>
-</form></div></section><section class="view" id="legal"><button class="pdq-back" type="button" data-view="home">← Indietro</button><p class="legal-eyebrow">Trasparenza, senza giri di parole</p><h1 class="page-title">⚖️ Privacy e Termini</h1><p class="desc">DaQuiDex è gratuita per tutti. Qui trovi, in italiano semplice, come vengono trattati i tuoi dati, le regole d’uso dell’app e la dicitura sull’app non ufficiale Pokémon.</p><p class="legal-updated">Ultimo aggiornamento: 14 dicembre 2026 · Versione app 2026.12.14.20</p><div class="legal-jump"><button type="button" data-legal-target="legal-unofficial">App non ufficiale</button><button type="button" data-legal-target="legal-privacy">Privacy</button><button type="button" data-legal-target="legal-terms">Termini d’uso</button></div>
+</form></div></section><section class="view" id="legal"><button class="pdq-back" type="button" data-view="home">← Indietro</button><p class="legal-eyebrow">Trasparenza, senza giri di parole</p><h1 class="page-title">⚖️ Privacy e Termini</h1><p class="desc">DaQuiDex è gratuita per tutti. Qui trovi, in italiano semplice, come vengono trattati i tuoi dati, le regole d’uso dell’app e la dicitura sull’app non ufficiale Pokémon.</p><p class="legal-updated">Ultimo aggiornamento: 14 dicembre 2026 · Versione app 2026.12.14.21</p><div class="legal-jump"><button type="button" data-legal-target="legal-unofficial">App non ufficiale</button><button type="button" data-legal-target="legal-privacy">Privacy</button><button type="button" data-legal-target="legal-terms">Termini d’uso</button></div>
 <div class="legal-card legal-unofficial" id="legal-unofficial"><h2>⭐ App non ufficiale Pokémon</h2><p><strong>DaQuiDex è un progetto indipendente e non ufficiale.</strong> Non è affiliato, approvato, sponsorizzato o in alcun modo collegato a Nintendo, Creatures Inc., GAME FREAK inc. o The Pokémon Company.</p><p>Pokémon, i nomi dei Pokémon, i nomi dei set e degli altri prodotti, i marchi, le immagini delle carte e gli altri contenuti protetti appartengono ai rispettivi proprietari. In DaQuiDex sono mostrati solo in modo descrittivo, per permetterti di riconoscere, organizzare e tenere sotto controllo la <strong>tua collezione personale</strong>.</p><p>DaQuiDex non vende carte Pokémon e non è un negozio ufficiale: è uno strumento gratuito per collezionisti, creato da Emanuele Raffa nell’ambito del progetto PARTO DA QUI.</p></div>
 <div class="legal-card" id="legal-privacy"><h2>🔒 Privacy</h2>
 <h3>Chi tratta i tuoi dati</h3><p>DaQuiDex è un progetto personale di <strong>Emanuele Raffa</strong> (PARTO DA QUI). Per qualsiasi domanda sulla privacy, o per esercitare i tuoi diritti, puoi scrivere a <a href="mailto:emanueleraffa@icloud.com">emanueleraffa@icloud.com</a>. Non vengono raccolti dati per pubblicità mirata e i tuoi dati non vengono venduti.</p>
@@ -3287,8 +3287,11 @@ async function recognize(blob){
       document.getElementById('scan-results').innerHTML='';
       return;
     }
+    lastScanRead=read;
     scanStatus('Ho letto: “'+(read.name||'?')+'”'+(read.number?' · n. '+read.number:'')
-      +(read.setCode?' · set '+read.setCode:'')+'. Cerco i candidati…');
+      +(read.printedSetCode?' · '+read.printedSetCode+(read.setLang?' '+read.setLang.toUpperCase():''):'')
+      +(read.hp?' · PS '+read.hp:'')
+      +(read.glareWarning?' · attenzione riflesso sleeve':'')+'. Cerco i candidati…');
     await findCandidates(read.name,read.number,seq,read);
   }catch(e){
     if(seq===scanSequence)scanStatus('Riconoscimento non riuscito: '+e.message+'. Inserisci nome e numero a mano qui sotto.');
@@ -3302,7 +3305,7 @@ document.getElementById('scan-manual')?.addEventListener('click',()=>{
 function normNum(n){return String(n||'').toUpperCase().replace(/^0+(?=\d)/,'').replace(/\/.*$/,'')}
 async function findCandidates(name,number,seq,readExtra){
   const box=document.getElementById('scan-results');box.innerHTML='';
-  const read={name:name||'',number:number||'',setCode:readExtra?.setCode||'',
+  const read={...(readExtra||{}),name:name||'',number:number||'',setCode:readExtra?.setCode||'',
     lang:readExtra?.lang||'',hp:readExtra?.hp||0,
     confidence:readExtra?.confidence||0,passes:readExtra?.passes||0,
     nameAgreement:readExtra?.nameAgreement||0,numberAgreement:readExtra?.numberAgreement||0};
@@ -3330,7 +3333,7 @@ async function findCandidates(name,number,seq,readExtra){
 }
 
 // ===== SCELTA VARIANTE DOPO LO SCAN =====
-let scanAdding=false,scanCandidateBusy=false;
+let scanAdding=false,scanCandidateBusy=false,lastScanRead=null;
 function addScanVariant(lang,id,d,variant){
   if(scanAdding)return false;
   scanAdding=true;
@@ -3360,11 +3363,15 @@ function addScanVariant(lang,id,d,variant){
   }finally{scanAdding=false}
 }
 function showScanVariantChoice(lang,id,d,variants){
-  const warning=variants.some(v=>v.source==='unknown')
+  const hint=lastScanRead?.visual?.variantHint==='full-art'
+    ?'Dalla foto sembra una full art / illustrazione rara (testo bianco, niente cornice colorata): controlla la finitura qui sotto. '
+    :lastScanRead?.visual?.variantHint==='cornice'
+      ?'Dalla foto ha la cornice colorata classica: potrebbe essere normale o reverse, controlla il riflesso. ':'';
+  const warning=hint+(variants.some(v=>v.source==='unknown')
     ?'Il catalogo non specifica la finitura per questa carta.'
     :variants.some(v=>v.source==='simple')
       ?'Il catalogo indica solo le finiture generali: scegli quella della tua carta.'
-      :'Scegli la finitura della tua carta: normale, holo, reverse o speciale.';
+      :'Scegli la finitura della tua carta: normale, holo, reverse o speciale.');
   const buttons=variants.map((v,i)=>{
     const owned=getOwned(lang,id,v.key);
     const price=pickPrice(d,v.key);
@@ -3473,6 +3480,96 @@ function scanFixNumberToken(tok){
     .replace(/[OQD]/g,'0').replace(/[IL|]/g,'1').replace(/Z/g,'2')
     .replace(/S(?=\d|\/)/g,'5').replace(/B(?=\d|\/)/g,'8').replace(/\s/g,'');
 }
+
+/* Codici stampati in basso a sinistra (es. "J  DLR IT  003/103") -> id set TCGdex.
+ * DLR = Dominio Delta (me06), verificato sulle foto di Emanuele:
+ * Masquerain 003/103 PS110 e Groudon 111/103 PS150, regulation mark J. */
+const PRINTED_SET_CODES={
+  MEG:'me01',PFL:'me02',ASC:'me03',POR:'me04',CRI:'me05',DLR:'me06',
+  SVI:'sv01',PAL:'sv02',OBF:'sv03',MEW:'sv03.5',PAR:'sv04',PAF:'sv04.5',
+  TEF:'sv05',TWM:'sv06',SFA:'sv06.5',SCR:'sv07',SSP:'sv08',PRE:'sv08.5',
+  JTG:'sv09',DRI:'sv10',BLK:'sv10.5b',WHT:'sv10.5w',
+  SSH:'swsh1',RCL:'swsh2',DAA:'swsh3',CPA:'swsh3.5',VIV:'swsh4',SHF:'swsh4.5',
+  BST:'swsh5',CRE:'swsh6',EVS:'swsh7',CEL:'cel25',FST:'swsh8',BRS:'swsh9',
+  ASR:'swsh10',PGO:'pgo',LOR:'swsh11',SIT:'swsh12',CRZ:'swsh12.5',
+  SUM:'sm1',GRI:'sm2',BUS:'sm3',SLG:'sm3.5',CIN:'sm4',UPR:'sm5',FLI:'sm6',
+  CES:'sm7',DRM:'sm7.5',LOT:'sm8',TEU:'sm9',UNB:'sm10',UNM:'sm11',HIF:'sm11.5',
+  CEC:'sm12',SSH2:'swsh1'
+};
+function scanPrintedSetId(code){
+  const c=String(code||'').toUpperCase().replace(/[^A-Z0-9.]/g,'');
+  return PRINTED_SET_CODES[c]||'';
+}
+/* Dettagli layout reale carte moderne IT/full art, letti dai crop angoli:
+ * alto sx BASE/FASE+n nome+evoluzione, alto dx PS+tipo, basso sx
+ * regulation+codice set+lingua+numero/rarità+illustratore. */
+function scanParseCornerDetails(text){
+  const raw=String(text||'');
+  const up=raw.toUpperCase().replace(/[|]/g,'I');
+  const out={printedSetCode:'',setLang:'',regulationMark:'',illustrator:'',
+    stage:'',evolvesFrom:'',dexNumber:'',weakness:'',retreat:-1,rarityHint:'',attacks:[]};
+  /* Codice set stampato + lingua: "J DLR IT", "DLRIT", OCR "D1R IT"/"DIR IT".
+   * Prima i codici noti, poi generico; la lettera singola prima è regulation. */
+  const knownCodes=Object.keys(PRINTED_SET_CODES).sort((a,b)=>b.length-a.length);
+  let km=null;
+  for(const kc of knownCodes){
+    const r=new RegExp('\\b(?:([A-Z])\\s+)?'+kc+'\\s*(IT|EN|FR|DE|ES|PT|JP|JA)?\\b');
+    const mm=up.match(r);
+    if(mm&&(mm[2]||/\d{1,3}\s*\//.test(up.slice(mm.index,mm.index+24)))){km={code:kc,lang:mm[2]||'',reg:mm[1]||''};break}
+  }
+  if(km){out.printedSetCode=km.code;out.setLang=km.lang?km.lang.toLowerCase():'';out.regulationMark=km.reg}
+  else{
+    const m=up.match(/\b(?:([A-Z])\s+)?([A-Z][A-Z0-9]{1,3})\s*(IT|EN|FR|DE|ES|PT|JP|JA)\b(?=[^\n]{0,14}\d{1,3}\s*\/)/)
+         ||up.match(/\b(?:([A-Z])\s+)?([A-Z]{2,4})\s*(IT|EN|FR|DE|ES|PT|JP|JA)\b/);
+    if(m){
+      let code=m[2].replace(/1/g,'L').replace(/0/g,'O');
+      /* Confusioni OCR verso codici noti a distanza 1 (DIR->DLR) */
+      if(!PRINTED_SET_CODES[code]){
+        const near=knownCodes.find(kc=>kc.length===code.length&&[...kc].filter((ch,i)=>ch!==code[i]).length===1);
+        if(near)code=near;
+      }
+      if(!/^(PS|HP|FASE|BASE)$/.test(code)){
+        out.printedSetCode=code;out.setLang=m[3].toLowerCase()==='ja'?'jp':m[3].toLowerCase();
+        out.regulationMark=m[1]||'';
+      }
+    }
+  }
+  /* Regulation mark: lettera singola prima del codice set (es. "J DLR IT") */
+  if(out.printedSetCode&&!out.regulationMark){
+    const rm=up.match(new RegExp('\\b([A-Z])\\s+'+out.printedSetCode.split('').join('\\s?')+'\\s*(?:IT|EN|FR|DE|ES|PT|JP|JA)?\\b'));
+    if(rm)out.regulationMark=rm[1];
+  }
+  const ill=raw.match(/\bIll\.?\s+([A-ZÀ-ÿ][A-Za-zÀ-ÿ' .-]{2,34})/)
+         ||raw.match(/\bIllustrator:?\s+([A-ZÀ-ÿ][A-Za-zÀ-ÿ' .-]{2,34})/i);
+  if(ill)out.illustrator=ill[1].replace(/\s+/g,' ').trim();
+  if(/\bFASE\s*2\b|\bSTAGE\s*2\b/i.test(raw))out.stage='2';
+  else if(/\bFASE\s*1\b|\bSTAGE\s*1\b/i.test(raw))out.stage='1';
+  else if(/\bBASE\b|\bBASIC\b/i.test(raw))out.stage='base';
+  const ev=raw.match(/Si evolve da\s+([A-ZÀ-ÿ][A-Za-zÀ-ÿ0-9' .-]{1,28})/i)
+        ||raw.match(/Evolves from\s+([A-ZÀ-ÿ][A-Za-zÀ-ÿ0-9' .-]{1,28})/i);
+  if(ev)out.evolvesFrom=ev[1].replace(/\s+/g,' ').trim();
+  const dex=raw.match(/\bN\.\s*0*(\d{1,4})\b/);
+  if(dex)out.dexNumber=dex[1];
+  if(/\bdebolezza\b|\bweakness\b/i.test(raw))out.weakness='presente';
+  const ret=raw.match(/\britirata\b[^\n]{0,24}/i)||raw.match(/\bretreat\b[^\n]{0,24}/i);
+  if(ret)out.retreat=(ret[0].match(/[★*✦]/g)||[]).length;
+  /* Rarità dal simbolo dopo numero/totale e da secret number */
+  const frac=up.match(/\b(\d{1,3})\s*\/\s*(\d{1,3})\s*([●•◆★*✦]?)/);
+  if(frac){
+    const num=Number(frac[1]),den=Number(frac[2]),sym=frac[3]||'';
+    if(num>den)out.rarityHint='secret';
+    else if(sym==='●'||sym==='•')out.rarityHint='comune';
+    else if(sym==='◆')out.rarityHint='non comune';
+    else if(sym==='★'||sym==='*'||sym==='✦')out.rarityHint='rara';
+  }
+  /* Attacchi: righe titolo con danno a destra (es. "Terre Spietate 100+") */
+  raw.split('\n').forEach(line=>{
+    const am=line.trim().match(/^([A-ZÀ-ÿ][A-Za-zÀ-ÿ' -]{2,30}?)\s+(\d{1,3}\+?|×\d+|\d+×)\s*$/);
+    if(am&&!/^(PS|HP|FASE|BASE)\b/i.test(am[1]))out.attacks.push(am[1].trim());
+  });
+  out.attacks=[...new Set(out.attacks)].slice(0,4);
+  return out;
+}
 function batchParseOCR(text,source){
   const raw=String(text||'');
   const clean=raw.replace(/[|]/g,'I')
@@ -3496,11 +3593,17 @@ function batchParseOCR(text,source){
   const code=clean.match(/\b(SV\d{1,2}(?:\.\d)?|SWSH\d{1,2}(?:\.\d)?|SM\d{1,2}|XY\d{1,2}|BW\d{1,2}|DP\d{1,2}|ME\d{1,2}|MEP|PAR|PAF|TEF|TWM|SFA|SCR|SSP|PRE|JTG|DRI|BLK|WHT|MEG|PFL|ASC|POR|CRI|PBL|CHA|OBF|MEW|PAL|SVI|BRS|ASR|LOR|SIT|CRZ|PGO|FST|EVS|CRE|BST|VIV|DAA|RCL|SSH|CEC|UNM|UNB|TEU|LOT|DRM|CES|FLI|UPR|CIN|BUS|GRI|SUM|EVO|STS|FCO|BKP|BKT|AOR|ROS|PRC|PHF|FFI|FLF|XYB|KSS|LTR|PLB|PLF|PLS|BCR|DRX|DEX|NXD|NVI|EPO|BLW|CL|TM|UL|HS|AR|SV|RR|PL|SF|LA|MD|GE|SW|MT|DP|PK|DF|CG|HP|LM|DS|UF|EM|DX|TRR|FRLG|HL|MA|DR|SS|RS|SK|AQ|EX|N4|N3|N2|N1|G2|G1|TR|FO|JU|BS)\b/);
   if(code)setCode=code[1].toUpperCase();
   let name=scanCleanName(base.name||'');
-  if(source==='bottom')name=''; /* la fascia bassa contiene attacchi/numero: nome inaffidabile */
+  const nameAfterStage=raw.match(/\b(?:BASE|BASIC|FASE\s*\d|STAGE\s*\d)\s+([A-ZÀ-ÿ][A-Za-zÀ-ÿ0-9'& .-]{2,32}?)(?=\s+(?:PS|HP)\b|\n|$)/i);
+  if(nameAfterStage)name=scanCleanName(nameAfterStage[1]);
+  if(source==='bottom'||source==='bottomLeft')name=''; /* fascia bassa: attacchi/numero, nome inaffidabile */
   if(name.length<3)name='';
   const hpMatch=clean.match(/\b(?:HP|PS)\s*(\d{2,3})\b/i)||clean.match(/\b(\d{2,3})\s*(?:HP|PS)\b/i);
-  return{name,number,setCode,lang:scanGuessLanguage(raw),
-    hp:hpMatch?Number(hpMatch[1]):0,source:source||'full'};
+  const det=scanParseCornerDetails(raw);
+  if(det.printedSetCode&&!setCode)setCode=scanPrintedSetId(det.printedSetCode)||det.printedSetCode;
+  else if(det.printedSetCode&&scanPrintedSetId(det.printedSetCode))setCode=scanPrintedSetId(det.printedSetCode);
+  return{name,number,setCode,
+    lang:det.setLang==='it'?'it':(det.setLang==='en'?'en':scanGuessLanguage(raw)),
+    hp:hpMatch?Number(hpMatch[1]):0,source:source||'full',...det};
 }
 function batchMergeReads(reads){
   const weighted=reads.map(r=>({...r,w:(Number(r.weight)||1)*(0.45+Math.min(100,Number(r.confidence)||0)/100)}));
@@ -3528,8 +3631,20 @@ function batchMergeReads(reads){
   const langVote=vote(weighted.filter(r=>r.lang).map(r=>({value:r.lang,w:r.w})),v=>v);
   const hpVote=vote(weighted.filter(r=>r.hp).map(r=>({value:String(r.hp),w:r.w})),v=>v);
   const confReads=reads.filter(r=>Number(r.confidence)>0);
+  const fieldVote=(key,boost)=>vote(weighted.filter(r=>r[key]).map(r=>({value:String(r[key]),w:r.w*(boost&&boost(r)?1.5:1)})),v=>v.toLowerCase()).v||'';
+  const attacks=[...new Set(weighted.flatMap(r=>r.attacks||[]))].slice(0,4);
+  const retreatVote=vote(weighted.filter(r=>Number(r.retreat)>=0).map(r=>({value:String(r.retreat),w:r.w})),v=>v);
   return{name,number:numVote.v||'',setCode:codeVote.v||'',lang:langVote.v||'',
     hp:hpVote.v?Number(hpVote.v):0,
+    printedSetCode:fieldVote('printedSetCode',r=>r.source==='bottomLeft'),
+    setLang:fieldVote('setLang',r=>r.source==='bottomLeft'),
+    regulationMark:fieldVote('regulationMark',r=>r.source==='bottomLeft'),
+    illustrator:fieldVote('illustrator',r=>r.source==='bottomLeft'||r.source==='bottom'),
+    stage:fieldVote('stage',r=>r.source==='topLeft'||r.source==='top'),
+    evolvesFrom:fieldVote('evolvesFrom',r=>r.source==='topLeft'||r.source==='top'),
+    dexNumber:fieldVote('dexNumber'),rarityHint:fieldVote('rarityHint',r=>r.source==='bottomLeft'),
+    weakness:fieldVote('weakness'),attacks,
+    retreat:retreatVote.v?Number(retreatVote.v):-1,
     nameAgreement,numberAgreement:numVote.count||0,
     confidence:confReads.length?Math.round(confReads.reduce((s,r)=>s+(Number(r.confidence)||0),0)/confReads.length):0,
     passes:reads.length};
@@ -3694,8 +3809,68 @@ async function batchPrepareImages(blob){
     rotTop=await make(R.x,R.y+R.h*0.74,R.w,R.h*0.26,1600,'gray',180);
     rotBottom=await make(R.x,R.y,R.w,R.h*0.28,1600,'gray',180);
   }
+  /* Crop mirati angoli sulla carta orientata: alto sx nome/fase, alto dx PS,
+   * basso sx codice set/numero/illustratore. Esclude carte vicine nel binder
+   * perché ritaglia dentro il rettangolo carta rilevato. */
+  let corners={},visual=null;
+  try{
+    const ow=1200,oh=Math.round(1200*(landscape?R.w/R.h:R.h/R.w));
+    const oc=document.createElement('canvas');oc.width=ow;oc.height=oh;
+    const octx=oc.getContext('2d',{willReadFrequently:true});
+    octx.imageSmoothingEnabled=true;octx.imageSmoothingQuality='high';
+    if(rot===90){octx.translate(ow,0);octx.rotate(Math.PI/2);octx.drawImage(bmp,R.x,R.y,R.w,R.h,0,0,oh,ow)}
+    else octx.drawImage(bmp,R.x,R.y,R.w,R.h,0,0,ow,oh);
+    const cropCorner=async(xf,yf,wf,hf,mode)=>{
+      const c=document.createElement('canvas');
+      const scale=Math.min(2.6,1500/(ow*wf));
+      c.width=Math.max(1,Math.round(ow*wf*scale));c.height=Math.max(1,Math.round(oh*hf*scale));
+      const ctx=c.getContext('2d',{willReadFrequently:true});
+      ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+      ctx.drawImage(oc,ow*xf,oh*yf,ow*wf,oh*hf,0,0,c.width,c.height);
+      batchEnhanceCanvas(ctx,c.width,c.height,mode);
+      const out=await batchCanvasBlob(c);c.width=c.height=1;return out;
+    };
+    corners={
+      topLeft:await cropCorner(0,0,0.74,0.20,'gray'),
+      topRight:await cropCorner(0.52,0,0.48,0.20,'gray'),
+      bottomLeft:await cropCorner(0,0.78,0.64,0.22,'gray'),
+      bottomLeftBin:await cropCorner(0,0.78,0.64,0.22,'binary'),
+      topLeftBin:await cropCorner(0,0,0.74,0.20,'binary')
+    };
+    /* Segnali visivi: riflesso sleeve, testo bianco full art, colore cornice->tipo */
+    const img=octx.getImageData(0,0,ow,oh).data;
+    let glare=0,whiteBL=0,blN=0,edgeSat=0,edgeN=0,hueBins={};
+    for(let y=0;y<oh;y+=4)for(let x=0;x<ow;x+=4){
+      const i=(y*ow+x)*4,r=img[i],g=img[i+1],b=img[i+2];
+      const mx=Math.max(r,g,b),mn=Math.min(r,g,b),sat=mx-mn;
+      if(mx>238&&sat<28)glare++;
+      if(y>oh*0.80&&x<ow*0.62){blN++;if(mx>225&&sat<45)whiteBL++}
+      const inFrame=((y>oh*0.08&&y<oh*0.15)||(y>oh*0.85&&y<oh*0.93))&&x>ow*0.08&&x<ow*0.92;
+      if(inFrame){edgeN++;edgeSat+=sat;
+        if(sat>55){let hue='altro';
+          if(g>r+25&&g>b+15)hue='Erba';else if(b>r+25&&b>g+10)hue='Acqua';
+          else if(r>g+45&&r>b+45)hue='Fuoco';else if(r>150&&g>110&&b<110)hue='Elettro';
+          else if(r>90&&b>90&&g<110)hue='Psico';else if(r>110&&g>60&&g<130&&b<90)hue='Lotta';
+          hueBins[hue]=(hueBins[hue]||0)+1}}
+    }
+    const samples=Math.ceil(ow/4)*Math.ceil(oh/4);
+    const glareRatio=glare/samples,whiteRatio=blN?whiteBL/blN:0;
+    const frameSat=edgeN?edgeSat/edgeN:0;
+    const typeHint=Object.entries(hueBins).sort((a,b)=>b[1]-a[1])[0]?.[0]||'';
+    /* Full art: illustrazione fino ai bordi, testo bianco contornato in basso,
+     * cornice colorata assente/debole. Normal/reverse: cornice colorata piena. */
+    const fullArtScore=Math.max(0,Math.min(1,
+      (whiteRatio>0.10?0.5:whiteRatio>0.05?0.3:whiteRatio>0.025?0.15:0)
+      +(frameSat<40?0.3:frameSat<65?0.12:0)));
+    visual={glareRatio:Math.round(glareRatio*1000)/1000,
+      whiteTextRatio:Math.round(whiteRatio*1000)/1000,
+      frameSaturation:Math.round(frameSat),fullArtScore:Math.round(fullArtScore*100)/100,
+      typeHint:typeHint==='altro'?'':typeHint,
+      variantHint:fullArtScore>=0.6?'full-art':(frameSat>=70?'cornice':'incerta')};
+    oc.width=oc.height=1;
+  }catch(e){corners={};visual=null}
   if(bmp.close)bmp.close();
-  return{full,top,bottom,topBin,bottomBin,rotTop,rotBottom,landscape};
+  return{full,top,bottom,topBin,bottomBin,rotTop,rotBottom,landscape,corners,visual};
 }
 async function batchRecognize(file,onStep){
   const imgs=await batchPrepareImages(file);
@@ -3710,22 +3885,28 @@ async function batchRecognize(file,onStep){
     &&(m.nameAgreement>=2||m.numberAgreement>=2);
   onStep?.('Leggo tutta la carta…');
   await add(imgs.full,6,'full',1);
-  onStep?.('Controllo numero e codice set in basso…');
-  await add(imgs.bottom,6,'bottom',1.25,{whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789/.- '});
+  onStep?.('Leggo codice set e numero in basso a sinistra…');
+  await add(imgs.corners?.bottomLeft||imgs.bottom,6,'bottomLeft',1.6,
+    {whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789/.- '});
+  onStep?.('Leggo nome e fase in alto a sinistra…');
+  await add(imgs.corners?.topLeft||imgs.top,7,'topLeft',1.5);
+  onStep?.('Leggo PS in alto a destra…');
+  await add(imgs.corners?.topRight,7,'topRight',1.2,
+    {whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 '});
   let merged=batchMergeReads(reads);
   if(!strong(merged)){
     onStep?.('Controllo il nome in alto…');
     await add(imgs.top,7,'top',1.35);
     merged=batchMergeReads(reads);
   }
-  if(!strong(merged)&&(!merged.number||merged.confidence<62)){
-    onStep?.('Rileggo il numero con contrasto rinforzato…');
-    await add(imgs.bottomBin,6,'bottom',1.15,{whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789/.- '});
+  if(!strong(merged)&&(!merged.number||!merged.printedSetCode||merged.confidence<62)){
+    onStep?.('Rileggo codice set e numero con contrasto rinforzato…');
+    await add(imgs.corners?.bottomLeftBin||imgs.bottomBin,6,'bottomLeft',1.4,{whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789/.- '});
     merged=batchMergeReads(reads);
   }
   if(!strong(merged)&&(!merged.name||merged.name.length<4||merged.confidence<58)){
     onStep?.('Rileggo il nome con contrasto rinforzato…');
-    await add(imgs.topBin,7,'top',1.2);
+    await add(imgs.corners?.topLeftBin||imgs.topBin,7,'topLeft',1.35);
     merged=batchMergeReads(reads);
   }
   if(!merged.name&&!merged.number&&imgs.rotTop){
@@ -3739,6 +3920,8 @@ async function batchRecognize(file,onStep){
     await add(imgs.full,11,'full',0.8);
     merged=batchMergeReads(reads);
   }
+  merged.visual=imgs.visual||null;
+  if(imgs.visual?.glareRatio>0.09)merged.glareWarning=true;
   return merged;
 }
 function scanNameSimilarity(a,b){
@@ -3777,7 +3960,51 @@ function batchRankCandidates(list,read,setTotals){
     if(read.lang&&c._lang===read.lang){score+=9;reasons.push(read.lang==='it'?'carta italiana':'carta inglese')}
     else if(read.lang)score-=4;
     if(c._lang==='it')score+=3;
-    if(read.hp&&c.hp&&Number(c.hp)===Number(read.hp)){score+=10;reasons.push(read.hp+' PS/HP')}
+    if(read.hp&&c.hp&&Number(c.hp)===Number(read.hp)){score+=16;reasons.push(read.hp+' PS')}
+    else if(read.hp&&c.hp)score-=10;
+    /* Codice stampato basso-sinistra (DLR IT) -> set TCGdex: segnale fortissimo */
+    const printedId=scanPrintedSetId(read.printedSetCode);
+    if(printedId&&setId===printedId){score+=70;reasons.push('codice stampato '+read.printedSetCode+(read.setLang?' '+read.setLang.toUpperCase():'')+' = '+setId)}
+    else if(printedId)score-=25;
+    if(read.regulationMark&&c.regulationMark){
+      if(String(c.regulationMark).toUpperCase()===read.regulationMark){score+=14;reasons.push('regulation mark '+read.regulationMark)}
+      else score-=12;
+    }
+    if(read.illustrator&&c.illustrator){
+      const isim=scanNameSimilarity(read.illustrator,c.illustrator);
+      if(isim>0.8){score+=22;reasons.push('illustratore '+c.illustrator)}
+      else if(isim>0.55)score+=9;else score-=8;
+    }
+    if(read.stage&&c.stage){
+      const cs=String(c.stage).toLowerCase();
+      const ok=(read.stage==='base'&&/base|basic/.test(cs))
+        ||(read.stage==='1'&&/1/.test(cs))||(read.stage==='2'&&/2/.test(cs));
+      if(ok){score+=10;reasons.push(read.stage==='base'?'BASE':'FASE '+read.stage)}else score-=10;
+    }
+    if(read.rarityHint&&c.rarity){
+      const cr=batchNormText(c.rarity);
+      const ok=(read.rarityHint==='comune'&&cr==='comune')
+        ||(read.rarityHint==='non comune'&&/non comune|uncommon/.test(cr))
+        ||(read.rarityHint==='rara'&&/rara|rare/.test(cr))
+        ||(read.rarityHint==='secret'&&/illustrazione|speciale|segreta|ultra|rara/.test(cr));
+      if(ok){score+=14;reasons.push('rarità '+c.rarity)}else if(read.rarityHint==='secret')score-=16;
+    }
+    if(read.visual?.typeHint&&Array.isArray(c.types)&&c.types.length){
+      if(c.types.some(t=>batchNormText(t)===batchNormText(read.visual.typeHint))){
+        score+=7;reasons.push('tipo '+c.types.join('/'))}
+    }
+    if(read.attacks?.length&&Array.isArray(c.attacks)&&c.attacks.length){
+      const hit=read.attacks.some(a=>c.attacks.some(ca=>scanNameSimilarity(a,ca.name||'')>0.78));
+      if(hit){score+=18;reasons.push('attacco riconosciuto')}
+    }
+    if(Number(read.retreat)>=0&&typeof c.retreat==='number'){
+      if(c.retreat===Number(read.retreat))score+=5;else score-=4;
+    }
+    /* Full art / secret: testo bianco + niente cornice colorata */
+    const secretNum=denNum&&parseInt(localId,10)>denNum;
+    if(read.visual?.variantHint==='full-art'&&(secretNum||/illustrazione|speciale/i.test(c.rarity||''))){
+      score+=16;reasons.push('aspetto full art / illustrazione')}
+    if(read.visual?.variantHint==='cornice'&&/illustrazione/i.test(c.rarity||''))score-=8;
     return{...c,_score:Math.round(score*10)/10,_sim:sim,_reasons:reasons,_setId:setId};
   }).sort((a,b)=>b._score-a._score);
 }
@@ -3840,6 +4067,19 @@ async function batchFindCandidates(read){
     });
   }));
   let list=batchRankCandidates([...found.values()],read,null);
+  /* Dettagli TCGdex dei migliori candidati: PS/tipo/fase/illustratore/
+   * rarità/regulation/attacchi per ranking al primo colpo */
+  try{
+    const topIds=new Set(list.slice(0,10).map(c=>c._lang+'::'+c.id));
+    await Promise.all([...found.values()].filter(c=>topIds.has(c._lang+'::'+c.id)).map(async c=>{
+      try{const d=await fetchCardDetail(c._lang,c.id);
+        Object.assign(c,{hp:d.hp,types:d.types,stage:d.stage,illustrator:d.illustrator,
+          rarity:d.rarity,regulationMark:d.regulationMark,attacks:d.attacks,
+          weaknesses:d.weaknesses,retreat:d.retreat,variants:d.variants});
+      }catch(e){}
+    }));
+    list=batchRankCandidates([...found.values()],read,null);
+  }catch(e){}
   /* Totale set dal denominatore: distingue set con stesso numero */
   const totals=await scanFetchSetTotals(list,read);
   if(totals.size)list=batchRankCandidates([...found.values()],read,totals);
@@ -3922,7 +4162,7 @@ async function batchProcessCurrent(retry){
     document.getElementById('scan-name').value=read.name||'';
     document.getElementById('scan-number').value=read.number||'';
     batchShowCurrent('Cerco i candidati nel catalogo italiano e inglese…');
-    b.currentCandidates=(read.name||read.number)?await batchFindCandidates(read):[];
+    lastScanRead=read;b.currentCandidates=(read.name||read.number)?await batchFindCandidates(read):[];
     if(batchScan!==b||b.token!==token)return;
     b.busy=false;
     batchPaintCandidates();
@@ -4229,7 +4469,7 @@ const LIVE_SCAN_MAX=30,LIVE_QUEUE_MAX=5,LIVE_INTERVAL_MS=1700,LIVE_MIN_START_MS=
 function liveReadSignature(read){
   if(!read)return'';
   const denom=String(read.number||'').split('/')[1]||'';
-  return batchNormText(read.name)+'|'+normNum(read.number)+'|'+denom+'|'+String(read.setCode||'').toUpperCase();
+  return batchNormText(read.name)+'|'+normNum(read.number)+'|'+denom+'|'+String(read.setCode||'').toUpperCase()+'|'+String(read.printedSetCode||'')+'|'+(read.hp||'');
 }
 function liveReadsMatch(a,b){
   if(!a||!b)return false;
@@ -4581,7 +4821,7 @@ async function liveHandleRead(read,thumb){
     if(s.candidateCache.has(sig))candidates=s.candidateCache.get(sig);
     else{
       liveReadout('Cerco i candidati nel catalogo…');
-      candidates=await batchFindCandidates(read);
+      lastScanRead=read;candidates=await batchFindCandidates(read);
       if(s.candidateCache.size>=40)s.candidateCache.delete(s.candidateCache.keys().next().value);
       s.candidateCache.set(sig,candidates);
     }
@@ -5393,7 +5633,7 @@ function appUpdateChanged(baseline,current){
 }
 /* NEWS-PURE-END */
 const NEWS_KEY='daqu dex_news_v1',NEWS_SETTINGS_KEY='daqu dex_settings_v1';
-const APP_VERSION='2026.12.14.20';
+const APP_VERSION='2026.12.14.21';
 /* Prodotti sigillati (box, ETB, buste): nessuna fonte gratuita affidabile trovata.
    Struttura pronta: quando ci sarà una fonte stabile, i prodotti andranno qui
    come {name,date,note} e compariranno nella sezione Novità senza altre modifiche. */
