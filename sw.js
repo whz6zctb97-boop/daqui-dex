@@ -18,7 +18,7 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.15.82';
+const SW_VERSION = '2026.12.15.83';
 const CACHE_NAME = 'daquidex-shell-' + SW_VERSION;
 const RUNTIME_CACHE = 'daquidex-images-v3';
 const API_CACHE = 'daquidex-api-v3';
@@ -29,6 +29,8 @@ let runtimePuts=0;
 const INDEX_URL = new URL('./index.html', self.registration.scope).href;
 const APP_SHELL = [
   './index.html',
+  './latest-reel.json',
+  './latest-reel-cover.jpg',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -49,7 +51,7 @@ self.addEventListener('install', (event) => {
       /* Solo essenziale in installazione: icone grandi si salvano quando
        * servono (stale-while-revalidate), senza rallentare il primo avvio. */
       await Promise.allSettled(
-        ['./manifest.webmanifest', './icons/icon-192.png']
+        ['./manifest.webmanifest', './icons/icon-192.png', './latest-reel.json', './latest-reel-cover.jpg']
           .map((path) => cache.add(new Request(path, { cache: 'reload' })))
       );
     })
@@ -215,6 +217,7 @@ async function handlePublicApi(request, event) {
   const network = fetch(request).then(async (response) => {
     if (response && response.ok) {
       const headers = new Headers(response.headers);
+      headers.delete('content-encoding');headers.delete('content-length');
       headers.set('x-daquidex-cached-at', String(Date.now()));
       const copy = new Response(await response.clone().arrayBuffer(), {
         status: response.status,
@@ -305,7 +308,8 @@ self.addEventListener('periodicsync', (event) => {
       const prevRes = await cache.match('known-sets');
       const prev = prevRes ? await prevRes.json() : null;
       await cache.put('known-sets', new Response(JSON.stringify(ids), { headers: { 'Content-Type': 'application/json' } }));
-      if (prev) {
+      const notifyRes=await cache.match('notify-new-sets');const notifyOn=!notifyRes||(await notifyRes.json().catch(()=>true))!==false;
+      if (prev&&prev.length&&notifyOn) {
         const fresh = ids.filter((id) => !prev.includes(id));
         if (fresh.length && self.registration.showNotification) {
           await self.registration.showNotification('🗂️ Novità in DaQuiDex', {
