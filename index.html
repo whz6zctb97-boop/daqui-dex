@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101216"><meta name="description" content="DaQuiDex: organizza la tua collezione Pokémon."><meta name="daquidex-version" content="2026.12.15.47"><link rel="manifest" href="manifest.webmanifest"><link rel="preconnect" href="https://api.tcgdex.net" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://assets.tcgdex.net"><link rel="dns-prefetch" href="https://aajejgsxngaeeejjloql.supabase.co"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DaQuiDex"><meta name="application-name" content="DaQuiDex"><title>DaQuiDex — La tua collezione Pokémon</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101216"><meta name="description" content="DaQuiDex: organizza la tua collezione Pokémon."><meta name="daquidex-version" content="2026.12.15.48"><link rel="manifest" href="manifest.webmanifest"><link rel="preconnect" href="https://api.tcgdex.net" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://assets.tcgdex.net"><link rel="dns-prefetch" href="https://aajejgsxngaeeejjloql.supabase.co"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DaQuiDex"><meta name="application-name" content="DaQuiDex"><title>DaQuiDex — La tua collezione Pokémon</title>
 <style>
 :root{color-scheme:dark;--bg:#17191d;--surface:#22252b;--raised:#2b3038;--line:#3b414c;--yellow:#ffda45;--text:#f7f7f4;--muted:#a5aab4;--danger:#ff8585}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.app{width:min(100%,700px);margin:auto;padding:0 17px calc(100px + env(safe-area-inset-bottom))}header{display:flex;align-items:center;justify-content:space-between;padding:22px 0 18px}.brand{font-size:25px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--yellow)}.avatar{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--yellow);font-size:19px}.view{display:none}.view.active{display:block}.eyebrow{font-size:11px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase;color:var(--yellow)}.hero{position:relative;overflow:hidden;padding:24px;border:1px solid #51482b;border-radius:22px;background:linear-gradient(135deg,#393426,#25272d)}.hero:after{content:"◉";position:absolute;right:-8px;top:-15px;font-size:145px;color:#ffda4510}.hero h1{position:relative;max-width:360px;margin:12px 0 9px;font-size:30px;line-height:1.1;letter-spacing:-.8px}.hero p{position:relative;max-width:350px;margin:0;color:#c4c6cc;font-size:14px;line-height:1.55}.primary{margin-top:17px;padding:13px 17px;border:0;border-radius:12px;background:var(--yellow);color:#17191d;font-weight:850}.head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 13px}.head h2{margin:0;font-size:18px}.head small{color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat{padding:17px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.stat-label{font-size:12px;color:var(--muted)}.stat-value{margin-top:8px;font-size:25px;font-weight:850}.accent{color:var(--yellow)}.page-title{margin:13px 0 7px;font-size:27px;letter-spacing:-.6px}.desc{margin:0 0 19px;color:var(--muted);font-size:14px;line-height:1.5}.search,.control{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text);outline:none}.search:focus,.control:focus{border-color:var(--yellow)}.field-label{display:block;margin:14px 0 7px;color:var(--muted);font-size:12px;font-weight:750}.hint,.status{margin:13px 0;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:13px;line-height:1.5}.status.error{color:var(--danger);border-color:#754747}.results,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}.card{min-width:0;padding:11px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}.image-wrap{position:relative;width:100%;height:180px;border-radius:9px;overflow:hidden;background:#191b20}.card img{display:block;width:100%;height:100%;object-fit:contain;border-radius:9px;background:#191b20}.image-fallback{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px;text-align:center;color:var(--muted);background:linear-gradient(145deg,#292d35,#1c1f25)}.image-fallback[hidden]{display:none}.image-fallback span:first-child{font-size:34px}.image-fallback span:last-child{font-size:11px;line-height:1.35}.card-name{margin:9px 0 4px;font-size:13px;font-weight:800;line-height:1.3}.card-meta{min-height:29px;color:var(--muted);font-size:11px;line-height:1.35}.card button,.qty button{width:100%;margin-top:9px;padding:10px;border:0;border-radius:10px;background:var(--yellow);color:#17191d;font-size:12px;font-weight:850}.card button.secondary{background:#414650;color:#fff}.card .variant-panel{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.language-choice{width:100%;margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-size:12px}.match-row{margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised)}.match-name{font-size:12px;font-weight:750}.match-name span{color:var(--muted);font-weight:400}.match-row button{margin-top:7px}.variant-note{margin:7px 0;color:var(--muted);font-size:11px;line-height:1.4}.qty{display:flex;align-items:center;gap:8px;margin-top:9px}.qty button{width:36px;margin:0;padding:8px}.qty span{flex:1;text-align:center;font-weight:800}.empty{padding:25px 17px;text-align:center;border:1px dashed #4b515d;border-radius:17px;background:var(--surface)}.empty-icon{font-size:35px;margin-bottom:8px}.empty h3{margin:0 0 7px;font-size:16px}.empty p{max-width:350px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.55}.bottom{position:fixed;z-index:5;right:0;bottom:0;left:0;padding:9px 8px calc(9px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#1c1e23f7;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.nav{display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,700px);margin:auto}.nav button{padding:5px 2px;border:0;background:none;color:var(--muted);font-size:11px}.nav button span{display:block;margin-bottom:4px;font-size:20px}.nav button.active{color:var(--yellow);font-weight:850}.footer{text-align:center;color:#777e89;font-size:11px;margin:25px 0 0}.small-button{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-size:12px}@media(min-width:560px){.results,.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.image-wrap{height:205px}}
 
@@ -196,6 +196,20 @@ label.big-btn{cursor:pointer;text-align:center;box-sizing:border-box;-webkit-tap
 .variant-choice b{font-size:16px;line-height:1.3}
 .variant-choice small{display:block;margin-top:3px;color:var(--muted);font-size:12px;font-weight:600}
 .variant-choice .variant-price{flex:0 0 auto;color:var(--yellow);font-size:16px;font-weight:900;white-space:nowrap}
+.variant-choice{flex-wrap:wrap;cursor:default}
+.variant-choice.selected{border-color:var(--yellow);box-shadow:0 0 0 1px rgba(255,210,63,.55)}
+.variant-main{flex:1 1 220px;display:flex;align-items:center;gap:12px;cursor:pointer;min-height:44px}
+.variant-check{flex:0 0 auto;width:28px;height:28px;accent-color:var(--yellow);cursor:pointer}
+.variant-qty-wrap{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;font-weight:800}
+.variant-qty{width:62px;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg,#171a20);color:var(--text);font-size:16px;font-weight:800;text-align:center}
+.variant-qty:disabled{opacity:.35}
+.variant-quick{min-height:44px;padding:10px 14px;border:1px solid var(--yellow);border-radius:12px;background:transparent;color:var(--yellow);font-weight:900;cursor:pointer}
+.variant-selected-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--raised)}
+.variant-selected-bar b{font-size:15px}
+.variant-selected-bar .big-btn{flex:1 1 220px;margin:0}
+.variant-selected-bar .big-btn:disabled{opacity:.45}
+.live-variant{flex-wrap:wrap;cursor:default}
+.live-variant.selected{border-color:var(--yellow);box-shadow:0 0 0 1px rgba(255,210,63,.55)}
 .scan-variant-head{display:flex;gap:13px;align-items:center}
 .scan-variant-head .image-wrap{width:74px;height:103px;flex:0 0 74px}
 .scan-variant-head h3{margin:0 0 5px;font-size:19px}
@@ -1616,7 +1630,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="feedback-actions"><button class="feedback-send" type="submit">✉️ Invia via email</button><div class="feedback-alt-row"><button class="feedback-alt" type="button" id="feedback-copy">📋 Copia feedback</button><button class="feedback-alt" type="button" id="feedback-share">🔗 Condividi</button></div></div>
 <p class="feedback-status" id="feedback-status" aria-live="polite"></p>
 <div class="feedback-draft-row"><span class="feedback-draft-note" id="feedback-draft-note">La bozza resta salvata solo su questo dispositivo finché non la invii o la copi.</span><button class="feedback-clear" type="button" id="feedback-clear">Cancella bozza</button></div>
-</form></div></section><section class="view" id="legal"><button class="pdq-back" type="button" data-back="1">← Indietro</button><p class="legal-eyebrow">Trasparenza, senza giri di parole</p><h1 class="page-title">⚖️ Privacy e Termini</h1><p class="desc">DaQuiDex è gratuita per tutti. Qui trovi, in italiano semplice, come vengono trattati i tuoi dati, le regole d’uso dell’app e la dicitura sull’app non ufficiale Pokémon.</p><p class="legal-updated">Ultimo aggiornamento: 15 dicembre 2026 · Versione app 2026.12.15.47</p><div class="legal-jump"><button type="button" data-legal-target="legal-unofficial">App non ufficiale</button><button type="button" data-legal-target="legal-privacy">Privacy</button><button type="button" data-legal-target="legal-terms">Termini d’uso</button></div>
+</form></div></section><section class="view" id="legal"><button class="pdq-back" type="button" data-back="1">← Indietro</button><p class="legal-eyebrow">Trasparenza, senza giri di parole</p><h1 class="page-title">⚖️ Privacy e Termini</h1><p class="desc">DaQuiDex è gratuita per tutti. Qui trovi, in italiano semplice, come vengono trattati i tuoi dati, le regole d’uso dell’app e la dicitura sull’app non ufficiale Pokémon.</p><p class="legal-updated">Ultimo aggiornamento: 15 dicembre 2026 · Versione app 2026.12.15.48</p><div class="legal-jump"><button type="button" data-legal-target="legal-unofficial">App non ufficiale</button><button type="button" data-legal-target="legal-privacy">Privacy</button><button type="button" data-legal-target="legal-terms">Termini d’uso</button></div>
 <div class="legal-card legal-unofficial" id="legal-unofficial"><h2>⭐ App non ufficiale Pokémon</h2><p><strong>DaQuiDex è un progetto indipendente e non ufficiale.</strong> Non è affiliato, approvato, sponsorizzato o in alcun modo collegato a Nintendo, Creatures Inc., GAME FREAK inc. o The Pokémon Company.</p><p>Pokémon, i nomi dei Pokémon, i nomi dei set e degli altri prodotti, i marchi, le immagini delle carte e gli altri contenuti protetti appartengono ai rispettivi proprietari. In DaQuiDex sono mostrati solo in modo descrittivo, per permetterti di riconoscere, organizzare e tenere sotto controllo la <strong>tua collezione personale</strong>.</p><p>DaQuiDex non vende carte Pokémon e non è un negozio ufficiale: è uno strumento gratuito per collezionisti, creato da Emanuele Raffa nell’ambito del progetto PARTO DA QUI.</p></div>
 <div class="legal-card" id="legal-privacy"><h2>🔒 Privacy</h2>
 <h3>Chi tratta i tuoi dati</h3><p>DaQuiDex è un progetto personale di <strong>Emanuele Raffa</strong> (PARTO DA QUI). Per qualsiasi domanda sulla privacy, o per esercitare i tuoi diritti, puoi scrivere a <a href="mailto:emanueleraffa@icloud.com">emanueleraffa@icloud.com</a>. Non vengono raccolti dati per pubblicità mirata e i tuoi dati non vengono venduti.</p>
@@ -3435,38 +3449,126 @@ function homeCompletionHTML(){
     +'<div class="stat"><div class="stat-label">Completamento medio set</div><div class="stat-value accent">'+fmt(avg)+'</div><div class="price nd">su '+done.length+' set con totale noto</div></div></div>';
 }
 
-function addCardVariantGeneric(lang,id,d,variant,fallbackSetId){
-  const entryKey=makeEntryKey(lang,id,variant.key);
-  const existing=collection.find(x=>x.entryKey===entryKey);
-  if(existing)existing.quantity=Math.min(9999,existing.quantity+1);
-  else collection.push({id:entryKey,entryKey,cardId:id,language:lang,variantKey:variant.key,variantLabel:variant.label,
-    name:String(d.name||'Carta senza nome'),image:cardImage(d),meta:cardMeta(d),quantity:1,
-    setName:d.set?.name||'',setId:d.set?.id||fallbackSetId||'',localId:String(d.localId||''),
-    priceEur:pickPrice(d,variant.key),priceUpdatedAt:new Date().toISOString()});
+function addCardVariantsGeneric(lang,id,d,items,fallbackSetId){
+  const clean=(items||[]).filter(x=>x&&x.variant).map(x=>({variant:x.variant,qty:Math.min(99,Math.max(1,Math.floor(Number(x.qty)||1)))}));
+  if(!clean.length)return false;
+  const snapshot=collection.map(x=>({...x}));
+  clean.forEach(({variant,qty})=>{
+    const entryKey=makeEntryKey(lang,id,variant.key);
+    const existing=collection.find(x=>x.entryKey===entryKey);
+    if(existing)existing.quantity=Math.min(9999,existing.quantity+qty);
+    else collection.push({id:entryKey,entryKey,cardId:id,language:lang,variantKey:variant.key,variantLabel:variant.label,
+      name:String(d.name||'Carta senza nome'),image:cardImage(d),meta:cardMeta(d),quantity:qty,
+      setName:d.set?.name||'',setId:d.set?.id||fallbackSetId||'',localId:String(d.localId||''),
+      priceEur:pickPrice(d,variant.key),priceUpdatedAt:new Date().toISOString()});
+  });
   if(saveCollection())return true;
-  if(existing)existing.quantity--;else collection=collection.filter(x=>x.entryKey!==entryKey);
-  return false;
+  collection=snapshot;return false;
+}
+function addCardVariantGeneric(lang,id,d,variant,fallbackSetId,qty){
+  return addCardVariantsGeneric(lang,id,d,[{variant,qty:qty||1}],fallbackSetId);
+}
+/* Scelta varianti multipla (richiesta Emanuele, screenshot Smoliv):
+ * checkbox normale+reverse (o più), quantità per variante, totale e
+ * pulsante "Aggiungi selezionate". Il tap rapido ×1 resta per chi ha
+ * una sola versione: nessuna schermata in più. */
+function variantChoiceRowsHTML(variants,d,lang,id,opts){
+  opts=opts||{};
+  const prefix=opts.prefix||'variant';
+  return variants.map((v,i)=>{
+    const owned=getOwned(lang,id,v.key);const price=pickPrice(d,v.key);
+    const isSug=opts.suggestedKey&&opts.suggestedKey===v.key;
+    const sel=opts.selection&&opts.selection[i];
+    const checked=sel?!!sel.checked:!!isSug;
+    const qty=sel?Math.min(99,Math.max(1,Math.floor(Number(sel.qty)||1))):1;
+    const cls=(opts.rowClass||'variant-choice')+(isSug?' suggested':'')+(checked?' selected':'');
+    return '<div class="'+cls+'" data-'+prefix+'-row="'+i+'">'
+      +'<label class="variant-main"><input type="checkbox" class="variant-check" data-'+prefix+'-check="'+i+'"'+(checked?' checked':'')+(opts.disabled?' disabled':'')
+      +' aria-label="Seleziona variante '+escapeHTML(v.label)+'">'
+      +'<span><b>'+escapeHTML(v.label)+'</b>'+(isSug?'<span class="variant-suggested-badge">Suggerita dalla foto · da confermare</span>':'')
+      +(owned?'<small>Già in collezione ×'+owned.quantity+'</small>':'<small>Seleziona se hai questa versione</small>')
+      +'</span></label>'
+      +'<span class="variant-price">'+escapeHTML(fmtEur(price))+'</span>'
+      +'<label class="variant-qty-wrap">Qtà <input type="number" class="variant-qty" data-'+prefix+'-qty="'+i+'" min="1" max="99" step="1" inputmode="numeric" value="'+qty+'"'+(checked&&!opts.disabled?'':' disabled')+' aria-label="Quantità variante '+escapeHTML(v.label)+'"></label>'
+      +'<button type="button" class="variant-quick" data-'+prefix+'-quick="'+i+'"'+(opts.disabled?' disabled':'')+'>＋ Aggiungi ×1</button>'
+      +'</div>';
+  }).join('');
+}
+function variantSelectionBarHTML(prefix){
+  return '<div class="variant-selected-bar"><b data-'+prefix+'-summary aria-live="polite"></b>'
+    +'<button type="button" class="big-btn" data-'+prefix+'-add-selected>Aggiungi selezionate</button></div>';
+}
+function readVariantSelection(root,variants,prefix){
+  const items=[];
+  root.querySelectorAll('[data-'+prefix+'-check]').forEach(chk=>{
+    if(!chk.checked)return;
+    const i=Number(chk.dataset[prefix+'Check']);
+    const qtyEl=root.querySelector('[data-'+prefix+'-qty="'+i+'"]');
+    const qty=Math.min(99,Math.max(1,Math.floor(Number(qtyEl&&qtyEl.value)||1)));
+    if(variants[i])items.push({variant:variants[i],qty,index:i});
+  });
+  return items;
+}
+function variantSelectionTotal(items,d){
+  let copies=0,total=0,priced=0;
+  items.forEach(({variant,qty})=>{copies+=qty;const p=pickPrice(d,variant.key);
+    if(typeof p==='number'&&isFinite(p)){total+=p*qty;priced+=qty}});
+  return{copies,total,priced};
+}
+function bindVariantSelection(root,variants,d,prefix,handlers){
+  const summary=root.querySelector('[data-'+prefix+'-summary]');
+  const addBtn=root.querySelector('[data-'+prefix+'-add-selected]');
+  const refresh=()=>{
+    root.querySelectorAll('[data-'+prefix+'-row]').forEach(row=>{
+      const i=row.dataset[prefix+'Row'];
+      const chk=root.querySelector('[data-'+prefix+'-check="'+i+'"]');
+      const qty=root.querySelector('[data-'+prefix+'-qty="'+i+'"]');
+      row.classList.toggle('selected',!!(chk&&chk.checked));
+      if(qty)qty.disabled=!(chk&&chk.checked);
+    });
+    const items=readVariantSelection(root,variants,prefix);
+    const t=variantSelectionTotal(items,d);
+    if(summary)summary.textContent=items.length
+      ?items.length+(items.length===1?' versione':' versioni')+' · '+t.copies+(t.copies===1?' copia':' copie')
+        +(t.priced?' · totale circa '+fmtEur(t.total)+(t.priced<t.copies?' (prezzo mancante per alcune)':''):' · prezzo non disponibile')
+      :'Seleziona una o più versioni';
+    if(addBtn){addBtn.disabled=!items.length;
+      addBtn.textContent=items.length>1?'Aggiungi entrambe le versioni ('+t.copies+')'
+        :items.length?'Aggiungi selezionata ('+t.copies+')':'Aggiungi selezionate';}
+    if(handlers&&handlers.onChange)handlers.onChange(items);
+    return items;
+  };
+  root.querySelectorAll('[data-'+prefix+'-check]').forEach(el=>el.addEventListener('change',refresh));
+  root.querySelectorAll('[data-'+prefix+'-qty]').forEach(el=>el.addEventListener('input',refresh));
+  root.querySelectorAll('[data-'+prefix+'-quick]').forEach(btn=>{
+    btn.onclick=()=>{const v=variants[Number(btn.dataset[prefix+'Quick'])];
+      if(v&&handlers&&handlers.onQuick)handlers.onQuick(v);};
+  });
+  if(addBtn)addBtn.onclick=()=>{
+    const items=readVariantSelection(root,variants,prefix);
+    if(items.length&&handlers&&handlers.onAddSelected)handlers.onAddSelected(items);
+  };
+  refresh();
+  return refresh;
 }
 function showGenericVariantChoice(lang,id,d,variants,fallbackSetId,onDone){
-  const buttons=variants.map((v,i)=>{
-    const owned=getOwned(lang,id,v.key);const price=pickPrice(d,v.key);
-    return '<button type="button" class="variant-choice" data-generic-variant="'+i+'"><span><b>'+escapeHTML(v.label)+'</b>'
-      +(owned?'<small>Già in collezione ×'+owned.quantity+' — tocca per aggiungerne una</small>':'<small>Tocca per aggiungere questa variante</small>')
-      +'</span><span class="variant-price">'+escapeHTML(fmtEur(price))+'</span></button>';
-  }).join('');
-  openModal('Quale variante hai?',
+  openModal('Quali varianti hai?',
     '<div class="scan-variant-head">'+imageMarkup(cardImage(d),d.name,d.id)
     +'<div><h3>'+escapeHTML(d.name||'Carta')+'</h3><div class="subtle">'+escapeHTML(languageName(lang))+(d.set?.name?' · '+escapeHTML(d.set.name):'')+(d.localId?' · N. '+escapeHTML(d.localId):'')+'</div></div></div>'
-    +'<p class="subtle">Scegli la finitura della tua carta: il prezzo è Cardmarket, se disponibile.</p>'
-    +'<div class="variant-choices">'+buttons+'</div>'
+    +'<p class="subtle">Seleziona una o più finiture (anche entrambe: normale e reverse), scegli la quantità e aggiungile insieme. Oppure tocca “Aggiungi ×1” per una sola copia. Prezzo Cardmarket, se disponibile.</p>'
+    +'<div class="variant-choices">'+variantChoiceRowsHTML(variants,d,lang,id,{prefix:'generic'})+'</div>'
+    +variantSelectionBarHTML('generic')
     +'<button type="button" class="big-btn alt" id="generic-variant-cancel">← Annulla</button>');
   const content=document.getElementById('modal-content');
   content.querySelector('#generic-variant-cancel').onclick=()=>{closeModal();if(onDone)onDone(false)};
-  content.querySelectorAll('[data-generic-variant]').forEach(btn=>{
-    btn.onclick=()=>{content.querySelectorAll('button').forEach(b=>b.disabled=true);
-      const variant=variants[Number(btn.dataset.genericVariant)];
-      const okAdd=variant&&addCardVariantGeneric(lang,id,d,variant,fallbackSetId);
-      closeModal();if(onDone)onDone(!!okAdd);};
+  const finish=items=>{
+    content.querySelectorAll('button,input').forEach(b=>b.disabled=true);
+    const okAdd=addCardVariantsGeneric(lang,id,d,items,fallbackSetId);
+    closeModal();if(onDone)onDone(!!okAdd);
+  };
+  bindVariantSelection(content,variants,d,'generic',{
+    onQuick:v=>finish([{variant:v,qty:1}]),
+    onAddSelected:items=>finish(items)
   });
 }
 // --- carte mancanti ---
@@ -3900,6 +4002,11 @@ async function findCandidates(name,number,seq,readExtra){
   }
   if(seq!==undefined&&seq!==scanSequence)return;
   window.lastScanCandidates=list;
+  if(list.length&&scanApplyExactCandidateName(read,list)){
+    const nameInput=document.getElementById('scan-name');
+    if(nameInput)nameInput.value=read.name;
+    if(lastScanRead)lastScanRead.name=read.name;
+  }
   if(!list.length){
     scanStatus('Nessun candidato trovato. Controlla nome/numero qui sotto o usa la ricerca normale.');
     box.innerHTML='<div class="empty"><div class="empty-icon">🤔</div><h3>Nessun candidato sicuro</h3><p>Correggi nome o numero e tocca “Cerca candidati”. Non aggiungo nulla in automatico.</p></div>';
@@ -3918,35 +4025,45 @@ async function findCandidates(name,number,seq,readExtra){
 
 // ===== SCELTA VARIANTE DOPO LO SCAN =====
 let scanAdding=false,scanCandidateBusy=false,lastScanRead=null;
-function addScanVariant(lang,id,d,variant){
+function addScanVariants(lang,id,d,items){
   if(scanAdding)return false;
+  const clean=(items||[]).filter(x=>x&&x.variant).map(x=>({variant:x.variant,qty:Math.min(99,Math.max(1,Math.floor(Number(x.qty)||1)))}));
+  if(!clean.length)return false;
   scanAdding=true;
   try{
-    const entryKey=makeEntryKey(lang,id,variant.key);
-    const existing=collection.find(x=>x.entryKey===entryKey);
-    const price=pickPrice(d,variant.key);
-    if(existing){
-      existing.quantity=Math.min(9999,existing.quantity+1);
-      if(typeof existing.priceEur!=='number'&&price!=null)existing.priceEur=price;
-      if(!existing.setName)existing.setName=d.set?.name||'';
-      if(!existing.setId)existing.setId=d.set?.id||'';
-      if(!existing.localId)existing.localId=String(d.localId||'');
-    }else{
-      collection.push({id:entryKey,entryKey,cardId:id,language:lang,variantKey:variant.key,variantLabel:variant.label,
-        name:String(d.name||'Carta senza nome'),image:cardImage(d),meta:cardMeta(d),quantity:1,
-        setName:d.set?.name||'',setId:d.set?.id||'',localId:String(d.localId||''),
-        priceEur:price,priceUpdatedAt:new Date().toISOString()});
-    }
-    if(!saveCollection()){if(existing)existing.quantity--;else collection=collection.filter(x=>x.entryKey!==entryKey);return false}
+    const snapshot=collection.map(x=>({...x}));
+    const added=[];
+    clean.forEach(({variant,qty})=>{
+      const entryKey=makeEntryKey(lang,id,variant.key);
+      const existing=collection.find(x=>x.entryKey===entryKey);
+      const price=pickPrice(d,variant.key);
+      if(existing){
+        existing.quantity=Math.min(9999,existing.quantity+qty);
+        if(typeof existing.priceEur!=='number'&&price!=null)existing.priceEur=price;
+        if(!existing.setName)existing.setName=d.set?.name||'';
+        if(!existing.setId)existing.setId=d.set?.id||'';
+        if(!existing.localId)existing.localId=String(d.localId||'');
+        added.push(variant.label+' ×'+qty+' (ora ×'+existing.quantity+')');
+      }else{
+        collection.push({id:entryKey,entryKey,cardId:id,language:lang,variantKey:variant.key,variantLabel:variant.label,
+          name:String(d.name||'Carta senza nome'),image:cardImage(d),meta:cardMeta(d),quantity:qty,
+          setName:d.set?.name||'',setId:d.set?.id||'',localId:String(d.localId||''),
+          priceEur:price,priceUpdatedAt:new Date().toISOString()});
+        added.push(variant.label+' ×'+qty);
+      }
+    });
+    if(!saveCollection()){collection=snapshot;return false}
     renderStats();renderCollection();
     closeModal();
-    scanStatus('✓ '+(d.name||'Carta')+' ('+variant.label+') aggiunta alla collezione'+(existing?' (quantità aggiornata a ×'+existing.quantity+')':'')+'. Scansiona la prossima!');
+    scanStatus('✓ '+(d.name||'Carta')+' aggiunta alla collezione: '+added.join(' + ')+'. Scansiona la prossima!');
     document.getElementById('scan-results').innerHTML='';
     document.getElementById('scan-preview').hidden=true;
     return true;
   }finally{scanAdding=false}
 }
-
+function addScanVariant(lang,id,d,variant,qty){
+  return addScanVariants(lang,id,d,[{variant,qty:qty||1}]);
+}
 /* Rarità/variante: suggerimento prudente dalla foto, mai certezza.
  * Holo = brilla illustrazione, reverse = brilla sfondo/cornice:
  * da foto ferma si conferma inclinando la carta alla luce. */
@@ -4003,40 +4120,33 @@ function showScanVariantChoice(lang,id,d,variants){
     ?'Il catalogo non specifica la finitura per questa carta.'
     :variants.some(v=>v.source==='simple')
       ?'Il catalogo indica solo le finiture generali: scegli quella della tua carta.'
-      :'Scegli la finitura della tua carta: normale, holo, reverse o speciale.');
-  const buttons=variants.map((v,i)=>{
-    const owned=getOwned(lang,id,v.key);
-    const price=pickPrice(d,v.key);
-    const isSug=suggested&&suggested.key===v.key;
-    return '<button type="button" class="variant-choice'+(isSug?' suggested':'')+'" data-scan-variant="'+i+'">'
-      +'<span><b>'+escapeHTML(v.label)+'</b>'+(isSug?'<span class="variant-suggested-badge">Suggerita dalla foto · da confermare</span>':'')
-      +(owned?'<small>Già in collezione ×'+owned.quantity+' — tocca per aggiungerne una</small>':'<small>Tocca per aggiungere questa variante</small>')
-      +'</span><span class="variant-price">'+escapeHTML(fmtEur(price))+'</span></button>';
-  }).join('');
-  openModal('Quale variante hai?',
+      :'Seleziona una o più finiture: se hai sia la normale sia la reverse, spuntale entrambe e aggiungile insieme.');
+  openModal('Quali varianti hai?',
     '<div class="scan-variant-head">'+imageMarkup(cardImage(d),d.name,d.id)
     +'<div><h3>'+escapeHTML(d.name||'Carta')+'</h3><div class="subtle">'
     +escapeHTML(languageName(lang))+(d.set?.name?' · '+escapeHTML(d.set.name):'')+(d.localId?' · N. '+escapeHTML(d.localId):'')
     +'</div></div></div>'
     +'<p class="subtle">'+escapeHTML(warning)+' Il prezzo è Cardmarket, se disponibile e indicativo.</p>'
     +'<p class="scan-finish-note">'+escapeHTML(scanFinishNote(lastScanRead,d))+'</p>'
-    +'<div class="variant-choices">'+buttons+'</div>'
+    +'<div class="variant-choices">'+variantChoiceRowsHTML(variants,d,lang,id,{prefix:'scan',suggestedKey:suggested?suggested.key:''})+'</div>'
+    +variantSelectionBarHTML('scan')
     +'<button type="button" class="big-btn alt" id="scan-variant-cancel">← Torna ai candidati</button>');
   const content=document.getElementById('modal-content');
   content.querySelector('#scan-variant-cancel').onclick=()=>{
     closeModal();
     scanStatus('Nessuna carta aggiunta. Tocca il candidato giusto o scansiona di nuovo.');
   };
-  content.querySelectorAll('[data-scan-variant]').forEach(btn=>{
-    btn.onclick=()=>{
-      if(scanAdding)return;
-      content.querySelectorAll('button').forEach(b=>b.disabled=true);
-      const variant=variants[Number(btn.dataset.scanVariant)];
-      if(!variant||!addScanVariant(lang,id,d,variant)){
-        content.querySelectorAll('button').forEach(b=>b.disabled=false);
-        scanStatus('Aggiunta non riuscita. Riprova.');
-      }
-    };
+  const finish=items=>{
+    if(scanAdding)return;
+    content.querySelectorAll('button,input').forEach(b=>b.disabled=true);
+    if(!addScanVariants(lang,id,d,items)){
+      content.querySelectorAll('button,input').forEach(b=>b.disabled=false);
+      scanStatus('Aggiunta non riuscita. Riprova.');
+    }
+  };
+  bindVariantSelection(content,variants,d,'scan',{
+    onQuick:v=>finish([{variant:v,qty:1}]),
+    onAddSelected:items=>finish(items)
   });
 }
 document.getElementById('scan-results')?.addEventListener('click',async e=>{
@@ -4150,7 +4260,18 @@ function scanNamePlausibility(raw){
    * "Allenamento di Tell e Pat"): non sono spazzatura OCR. */
   const connector=/^(di|e|a|il|lo|la|le|gli|del|della|dei|delle|da|in|con|su|per|ex|gx|x|y|mr\.?)$/i;
   const short=tokens.filter(t=>t.replace(/[^A-Za-zÀ-ÿ]/g,'').length<=2&&!connector.test(t));
+  /* Screenshot Smoliv 2026-12-15: "ARTE RA NE Pr CECA" passava come nome
+   * (due parole "forti" ARTE/CECA) e finiva nel campo Nome carta.
+   * I nomi stampati sono in Title Case: più parole quasi tutte maiuscole
+   * con frammenti corti (RA/NE/Pr) sono rumore OCR di sfondo/cornice,
+   * non un nome. Fuori da query, ranking e UI: decide numero+set. */
+  const upperRatio=(letters.match(/[A-ZÀ-Ÿ]/g)||[]).length/Math.max(1,letters.length);
+  const avgTokenLen=letters.length/tokens.length;
+  if(tokens.length>=3&&short.length>=2&&upperRatio>=0.6)return 0.15;
+  if(tokens.length>=4&&short.length>=3)return 0.1;
   let score=0.25;
+  if(upperRatio>=0.85&&tokens.length>=3)score-=0.4;
+  if(tokens.length>=4&&avgTokenLen<3.6&&short.length>=2)score-=0.45;
   if(strong.length)score+=0.45;
   if(tokens.length===1&&strong.length)score+=0.2;
   if(tokens.length===1&&letters.length===3){
@@ -4169,6 +4290,27 @@ function scanNamePlausibility(raw){
   return Math.max(0,Math.min(1,score));
 }
 function scanPlausibleName(raw){return scanNamePlausibility(raw)>=0.62}
+/* Nome da mostrare: se numero+set trovano un candidato esatto e il nome
+ * OCR è spazzatura o non somiglia al candidato, in UI va il nome vero
+ * del candidato (Smoliv), mai il garbage letto ("ARTE RA NE Pr CECA"). */
+function scanExactCandidateName(read,list){
+  const top=list&&list[0];if(!top||!top.name)return '';
+  const reasons=(top._reasons||[]).join(' · ');
+  const exactNumber=/numero esatto/.test(reasons)
+    ||(!!(read&&read.number)&&typeof normNum==='function'&&normNum(top.localId)===normNum(read.number));
+  const exactSet=/totale set esatto|codice stampato|set riconosciuto|set inferito/.test(reasons)
+    ||!!(top._signals&&top._signals.set&&top._signals.number);
+  if(!exactNumber||!exactSet)return '';
+  const readName=String((read&&read.name)||'').trim();
+  if(readName&&scanPlausibleName(readName)
+    &&typeof batchNameSimilarity==='function'&&batchNameSimilarity(readName,top.name)>=0.45)return '';
+  return top.name;
+}
+function scanApplyExactCandidateName(read,list){
+  const name=scanExactCandidateName(read,list);
+  if(name&&read)read.name=name;
+  return name;
+}
 /* Similarità frammento debole: "toso" può ancora suggerire Tropius,
  * ma con peso basso e mai sopra numero/totale esatti. */
 function scanWeakNameSimilarity(raw,candidate){
@@ -4929,6 +5071,11 @@ async function batchPrepareImages(blob){
       nameBandDown:lazy(()=>cropCorner(0.02,0.075,0.74,0.14,'gray',1700)),
       categoryDown:lazy(()=>cropCorner(0.045,0.145,0.72,0.105,'normthr',1400)),
       nameOnlyInset:lazy(()=>cropCorner(0.20,0.055,0.50,0.095,'normthr',1100)),
+      /* Nome corto (Smoliv): crop stretto alto-sinistra, meno sfondo
+       * colorato/icona tipo a destra che l'OCR trasforma in frammenti
+       * maiuscoli. Solo in retry se il nome è debole: caso buono invariato. */
+      nameShort:lazy(()=>cropCorner(0.165,0.018,0.34,0.082,'gray',1100)),
+      nameShortThr:lazy(()=>cropCorner(0.165,0.018,0.34,0.082,'normthr',1100)),
       codeLine:lazy(()=>cropCorner(SCAN_CARD_ROIS.codeLine.x,SCAN_CARD_ROIS.codeLine.y,SCAN_CARD_ROIS.codeLine.w,SCAN_CARD_ROIS.codeLine.h,'normthr',800)),
       /* 2° particolare intero: illustratore + J + DLR IT + 004/103 + ● */
       bottomPrimary:lazy(()=>cropCorner(SCAN_CARD_ROIS.bottomLeft.x,SCAN_CARD_ROIS.bottomLeft.y,SCAN_CARD_ROIS.bottomLeft.w,SCAN_CARD_ROIS.bottomLeft.h,'normthr',1000)),
@@ -5089,6 +5236,14 @@ async function batchRecognize(file,onStep){
     merged=batchMergeReads(reads);
     if(!merged.name||!scanPlausibleName(merged.name))
       await add(imgs.corners?.nameOnlyInset,7,'nameOnly',1.8,
+        {whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÀÈÉÌÒÙàèéìòù .'-&"});
+    merged=batchMergeReads(reads);
+    if(!merged.name||!scanPlausibleName(merged.name))
+      await add(imgs.corners?.nameShort,7,'nameOnly',1.85,
+        {whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÀÈÉÌÒÙàèéìòù .'-&"});
+    merged=batchMergeReads(reads);
+    if(!merged.name||!scanPlausibleName(merged.name))
+      await add(imgs.corners?.nameShortThr,7,'nameOnly',1.8,
         {whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÀÈÉÌÒÙàèéìòù .'-&"});
     if(!merged.number||!String(merged.number).includes('/'))
       await add(imgs.corners?.codeLineInset,6,'codeLine',1.8,
@@ -5776,6 +5931,9 @@ async function batchProcessCurrent(retry){
     batchShowCurrent('Cerco i candidati nel catalogo italiano e inglese…');
     lastScanRead=read;b.currentCandidates=(read.name||read.number)?await batchFindCandidates(read):[];
     if(batchScan!==b||b.token!==token)return;
+    if(scanApplyExactCandidateName(read,b.currentCandidates)){
+      document.getElementById('scan-name').value=read.name;
+    }
     b.busy=false;
     batchPaintCandidates();
     batchShowCurrent(b.currentCandidates.length?'Tocca la carta giusta qui sotto, poi scegli la variante':'Non riconosciuta con sicurezza: correggi, riprova o salta');
@@ -5856,11 +6014,11 @@ document.getElementById('scan-batch-file')?.addEventListener('change',e=>{
   if(files.length)batchStart(files);
 });
 /* Aggancio aggiunta: in coda, dopo conferma variante passa alla foto successiva */
-const _addScanVariantBatch=addScanVariant;
-addScanVariant=function(lang,id,d,variant){
-  const ok=_addScanVariantBatch(lang,id,d,variant);
+const _addScanVariantsBatch=addScanVariants;
+addScanVariants=function(lang,id,d,items){
+  const ok=_addScanVariantsBatch(lang,id,d,items);
   if(ok&&batchScan&&window.__daquiBatchActive){
-    batchScan.lastAddedName=(d.name||'Carta')+' ('+variant.label+')';
+    batchScan.lastAddedName=(d.name||'Carta')+' ('+(items||[]).map(x=>x.variant.label+' ×'+(x.qty||1)).join(' + ')+')';
     const tok=batchScan.token;setTimeout(()=>{if(batchScan&&batchScan.token===tok)batchAdvance('added')},60);
   }
   return ok;
@@ -6174,9 +6332,10 @@ function liveRenderMeta(){
 }
 function liveQueueItemHTML(item){
   const read=item.read||{};
+  const exactName=(typeof scanExactCandidateName==='function')?scanExactCandidateName(read,item.candidates||[]):'';
   const head='<div class="live-queue-item">'
     +(item.thumb?'<img class="live-queue-thumb" src="'+item.thumb+'" alt="Fotogramma della carta da confermare">':'<div class="live-queue-thumb" aria-hidden="true"></div>')
-    +'<div class="live-queue-read">Nome letto: <b>'+escapeHTML(read.name||'—')+'</b> · Numero: <b>'+escapeHTML(read.number||'—')+'</b>'
+    +'<div class="live-queue-read">Nome: <b>'+escapeHTML(exactName||read.name||'—')+'</b> · Numero: <b>'+escapeHTML(read.number||'—')+'</b>'
     +(read.setCode?' · Codice set: <b>'+escapeHTML(read.setCode)+'</b>':'')
     +'<br><span class="batch-confidence">'+escapeHTML(batchConfidenceLabel(read,item.candidates||[]))+'</span>'
     +' <span>OCR '+escapeHTML(read.confidence||0)+'%</span>'
@@ -6185,22 +6344,21 @@ function liveQueueItemHTML(item){
     const d=item.selected.detail,lang=item.selected.lang,id=item.selected.id;
     const variants=item.selected.variants||[];
     const suggested=scanSuggestedVariant(read,d,variants);
-    const buttons=variants.map((v,i)=>{
-      const owned=getOwned(lang,id,v.key);
-      const price=pickPrice(d,v.key);
-      const label=variants.length===1?'✓ Conferma e aggiungi: '+v.label:v.label;
-      const isSug=suggested&&suggested.key===v.key;
-      return '<button type="button" class="live-variant'+(isSug?' suggested':'')+'" data-live-variant="'+i+'"'+(liveScan.confirmBusy?' disabled':'')+'>'
-        +'<span><b>'+escapeHTML(label)+'</b>'+(isSug?'<span class="variant-suggested-badge">Suggerita dalla foto · da confermare</span>':'')
-        +(owned?'<small>Già in collezione ×'+owned.quantity+' — tocca per aggiungerne una</small>':'<small>Tocca per aggiungere questa variante</small>')
-        +'</span><span class="variant-price">'+escapeHTML(fmtEur(price))+'</span></button>';
-    }).join('');
+    if(!item.variantSelection){
+      item.variantSelection={};
+      variants.forEach((v,i)=>{if(suggested&&suggested.key===v.key)item.variantSelection[i]={checked:true,qty:1}});
+    }
+    const buttons=variantChoiceRowsHTML(variants,d,lang,id,{
+      prefix:'live',rowClass:'live-variant',
+      suggestedKey:suggested?suggested.key:'',
+      selection:item.variantSelection,disabled:!!liveScan.confirmBusy});
     return head
       +'<div class="live-queue-read" style="margin-top:10px">Hai scelto: <b>'+escapeHTML(d.name||'Carta')+'</b> · '
       +escapeHTML(languageName(lang))+(d.set?.name?' · '+escapeHTML(d.set.name):'')+(d.localId?' · N. '+escapeHTML(d.localId):'')
-      +'<br>Ora scegli la variante della tua carta:</div>'
+      +'<br>Seleziona una o più varianti (anche entrambe), oppure aggiungi ×1:</div>'
       +'<p class="scan-finish-note">'+escapeHTML(scanFinishNote(read,d))+'</p>'
       +'<div class="live-variants">'+buttons+'</div>'
+      +variantSelectionBarHTML('live')
       +'<div class="live-queue-actions">'
       +'<button type="button" data-live-action="back"'+(liveScan.confirmBusy?' disabled':'')+'>← Altri candidati</button>'
       +'<button type="button" class="danger" data-live-action="skip"'+(liveScan.confirmBusy?' disabled':'')+'>Salta questa carta</button></div>';
@@ -6251,6 +6409,7 @@ function liveRenderQueue(){
     +(waiting.length?'<div class="live-queue-waiting"><span>⏳ In attesa:</span>'
       +waiting.map(it=>'<span>'+escapeHTML((it.candidates&&it.candidates[0]&&it.candidates[0].name)||it.read.name||'Carta')+'</span>').join('')+'</div>':'')
     +liveQueueItemHTML(first);
+  if(first.stage==='variant'&&first.selected)liveSyncVariantSelection();
   liveRenderMeta();
 }
 function liveClearTimer(){
@@ -6586,7 +6745,7 @@ async function liveChooseCandidate(index){
   try{
     const detail=await fetchCardDetail(c._lang,c.id);
     if(!s.open||s.queue[0]!==item)return;
-    item.selected={lang:c._lang,id:c.id,detail,variants:extractVariants(detail)};
+    item.selected={lang:c._lang,id:c.id,detail,variants:extractVariants(detail)};item.variantSelection=null;
     item.stage='variant';
     liveStatus('Candidato scelto: ora tocca la variante della tua carta per aggiungerla.','stable');
   }catch(e){
@@ -6596,22 +6755,59 @@ async function liveChooseCandidate(index){
     if(s.open)liveRenderQueue();
   }
 }
+function liveSyncVariantSelection(){
+  const s=liveScan,item=s&&s.queue[0];
+  if(!item||!item.selected)return[];
+  const box=liveEl('live-scan-queue');if(!box)return[];
+  const variants=item.selected.variants||[];
+  const items=readVariantSelection(box,variants,'live');
+  item.variantSelection={};
+  box.querySelectorAll('[data-live-check]').forEach(chk=>{
+    const i=chk.dataset.liveCheck;
+    const qtyEl=box.querySelector('[data-live-qty="'+i+'"]');
+    item.variantSelection[i]={checked:!!chk.checked,
+      qty:Math.min(99,Math.max(1,Math.floor(Number(qtyEl&&qtyEl.value)||1)))};
+  });
+  /* Aggiorna totale/pulsante senza ridisegnare la coda (niente perdita focus) */
+  const summary=box.querySelector('[data-live-summary]');
+  const addBtn=box.querySelector('[data-live-add-selected]');
+  const t=variantSelectionTotal(items,item.selected.detail);
+  box.querySelectorAll('[data-live-row]').forEach(row=>{
+    const chk=box.querySelector('[data-live-check="'+row.dataset.liveRow+'"]');
+    const qty=box.querySelector('[data-live-qty="'+row.dataset.liveRow+'"]');
+    row.classList.toggle('selected',!!(chk&&chk.checked));
+    if(qty)qty.disabled=!(chk&&chk.checked)||!!s.confirmBusy;
+  });
+  if(summary)summary.textContent=items.length
+    ?items.length+(items.length===1?' versione':' versioni')+' · '+t.copies+(t.copies===1?' copia':' copie')
+      +(t.priced?' · totale circa '+fmtEur(t.total)+(t.priced<t.copies?' (prezzo mancante per alcune)':''):' · prezzo non disponibile')
+    :'Seleziona una o più versioni';
+  if(addBtn){addBtn.disabled=!items.length||!!s.confirmBusy;
+    addBtn.textContent=items.length>1?'Aggiungi entrambe le versioni ('+t.copies+')'
+      :items.length?'Aggiungi selezionata ('+t.copies+')':'Aggiungi selezionate';}
+  return items;
+}
+function liveChooseVariants(items){
+  const s=liveScan,item=s&&s.queue[0];
+  if(!item||!item.selected||s.confirmBusy||!items||!items.length)return;
+  s.confirmBusy=true;liveRenderQueue();
+  let ok=false;
+  try{ok=addScanVariants(item.selected.lang,item.selected.id,item.selected.detail,items)}
+  catch(e){ok=false}
+  s.confirmBusy=false;
+  if(ok){
+    s.lastAddedName=(item.selected.detail.name||'Carta')+' ('+items.map(x=>x.variant.label+' ×'+x.qty).join(' + ')+')';
+    liveRemoveFirst('added');
+  }else{
+    liveStatus('Aggiunta non riuscita: controlla lo spazio di salvataggio e riprova la variante.','');
+    liveRenderQueue();liveSyncVariantSelection();
+  }
+}
 function liveChooseVariant(index){
   const s=liveScan,item=s&&s.queue[0];
   if(!item||!item.selected||s.confirmBusy)return;
   const variant=(item.selected.variants||[])[index];if(!variant)return;
-  s.confirmBusy=true;liveRenderQueue();
-  let ok=false;
-  try{ok=addScanVariant(item.selected.lang,item.selected.id,item.selected.detail,variant)}
-  catch(e){ok=false}
-  s.confirmBusy=false;
-  if(ok){
-    s.lastAddedName=(item.selected.detail.name||'Carta')+' ('+variant.label+')';
-    liveRemoveFirst('added');
-  }else{
-    liveStatus('Aggiunta non riuscita: controlla lo spazio di salvataggio e riprova la variante.','');
-    liveRenderQueue();
-  }
+  liveChooseVariants([{variant,qty:1}]);
 }
 async function liveResearchFirst(){
   const s=liveScan,item=s&&s.queue[0];
@@ -6727,15 +6923,26 @@ document.getElementById('live-scan-retry-camera')?.addEventListener('click',()=>
 });
 document.getElementById('live-scan-fallback-gallery')?.addEventListener('click',()=>liveFallback('gallery'));
 document.getElementById('live-scan-fallback-native')?.addEventListener('click',()=>liveFallback('native'));
+document.getElementById('live-scan-queue')?.addEventListener('change',e=>{
+  if(e.target.closest('[data-live-check]'))liveSyncVariantSelection();
+});
+document.getElementById('live-scan-queue')?.addEventListener('input',e=>{
+  if(e.target.closest('[data-live-qty]'))liveSyncVariantSelection();
+});
 document.getElementById('live-scan-queue')?.addEventListener('click',e=>{
   const cand=e.target.closest('[data-live-candidate]');
   if(cand){liveChooseCandidate(Number(cand.dataset.liveCandidate));return}
-  const variant=e.target.closest('[data-live-variant]');
-  if(variant){liveChooseVariant(Number(variant.dataset.liveVariant));return}
+  const quick=e.target.closest('[data-live-quick]');
+  if(quick){liveChooseVariant(Number(quick.dataset.liveQuick));return}
+  if(e.target.closest('[data-live-add-selected]')){
+    const items=liveSyncVariantSelection();
+    if(items.length)liveChooseVariants(items);
+    return;
+  }
   const btn=e.target.closest('[data-live-action]');if(!btn||liveScan?.confirmBusy)return;
   const item=liveScan.queue[0];if(!item)return;
   if(btn.dataset.liveAction==='skip')liveRemoveFirst('skipped');
-  else if(btn.dataset.liveAction==='back'){item.stage='candidate';item.selected=null;liveRenderQueue()}
+  else if(btn.dataset.liveAction==='back'){item.stage='candidate';item.selected=null;item.variantSelection=null;liveRenderQueue()}
   else if(btn.dataset.liveAction==='more'){item.showAll=true;liveRenderQueue()}
   else if(btn.dataset.liveAction==='research')liveResearchFirst();
 });
@@ -7284,7 +7491,7 @@ function appUpdateChanged(baseline,current){
 }
 /* NEWS-PURE-END */
 const NEWS_KEY='daqu dex_news_v1',NEWS_SETTINGS_KEY='daqu dex_settings_v1';
-const APP_VERSION='2026.12.15.47';
+const APP_VERSION='2026.12.15.48';
 /* Prodotti sigillati (box, ETB, buste): nessuna fonte gratuita affidabile trovata.
    Struttura pronta: quando ci sarà una fonte stabile, i prodotti andranno qui
    come {name,date,note} e compariranno nella sezione Novità senza altre modifiche. */
@@ -7966,9 +8173,9 @@ refreshPrices=async function(force){
   checkAchievements();
   return done;
 };
-const _addScanVariantAch=addScanVariant;
-addScanVariant=function(lang,id,d,variant){
-  const ok=_addScanVariantAch(lang,id,d,variant);
+const _addScanVariantsAch=addScanVariants;
+addScanVariants=function(lang,id,d,items){
+  const ok=_addScanVariantsAch(lang,id,d,items);
   if(ok){
     const counters=achBumpCounter('scan');
     const res=checkAchievements({userEvent:true,silent:!!window.__daquiBatchActive});
