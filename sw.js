@@ -18,7 +18,7 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.15.78';
+const SW_VERSION = '2026.12.15.79';
 const CACHE_NAME = 'daquidex-shell-' + SW_VERSION;
 const RUNTIME_CACHE = 'daquidex-images-v3';
 const API_CACHE = 'daquidex-api-v3';
@@ -64,7 +64,11 @@ self.addEventListener('activate', (event) => {
     caches.keys()
       .then((names) => Promise.all(
         names
-          .filter((name) => (name.startsWith('daquidex-shell-') && name !== CACHE_NAME) || (name.startsWith('daquidex-runtime-') && name !== RUNTIME_CACHE))
+          .filter((name) =>
+            (name.startsWith('daquidex-shell-') && name !== CACHE_NAME) ||
+            (name.startsWith('daquidex-runtime-') && name !== RUNTIME_CACHE) ||
+            (name.startsWith('daquidex-images-') && name !== RUNTIME_CACHE) ||
+            (name.startsWith('daquidex-api-') && name !== API_CACHE))
           .map((name) => caches.delete(name))
       ))
       .then(() => self.clients.claim())
@@ -180,11 +184,44 @@ async function handlePublicImage(request, event) {
 
 /* Catalogo/prezzi pubblici: rete prima (dati freschi), cache solo se
  * la rete è lenta/offline. Mai usato per account o dati personali. */
+function shouldCachePublicApi(url) {
+  /* Mai cacheare ricerche libere: i termini resterebbero nelle chiavi
+   * Cache Storage sul dispositivo. Solo catalogo/set/serie/prezzi. */
+  if (url.searchParams.has('name') || url.searchParams.has('q')) return false;
+  if (url.hostname === 'api.tcgdex.net') {
+    return /^\/v2\/(?:it|en|ja|zh-tw|zh-cn)\/(?:sets|series)(?:\/|$)/.test(url.pathname) ||
+      /^\/v2\/(?:it|en|ja|zh-tw|zh-cn)\/cards\/[^/]+$/.test(url.pathname);
+  }
+  if (url.hostname === 'api.carddex.dev') {
+    return /^\/v1\/sealed(?:\/[^/]+(?:\/prices)?)?$/.test(url.pathname) &&
+      !url.searchParams.has('search');
+  }
+  return false;
+}
+
+async function cachedApiResponse(cache, request) {
+  const cached = await cache.match(request);
+  if (!cached) return null;
+  const at = Number(cached.headers.get('x-daquidex-cached-at') || 0);
+  if (!at || Date.now() - at > 7 * 24 * 3600 * 1000) {
+    await cache.delete(request).catch(() => {});
+    return null;
+  }
+  return cached;
+}
+
 async function handlePublicApi(request, event) {
   const cache = await caches.open(API_CACHE);
   const network = fetch(request).then(async (response) => {
     if (response && response.ok) {
-      await cache.put(request, response.clone()).catch(() => {});
+      const headers = new Headers(response.headers);
+      headers.set('x-daquidex-cached-at', String(Date.now()));
+      const copy = new Response(await response.clone().arrayBuffer(), {
+        status: response.status,
+        statusText: response.statusText,
+        headers
+      });
+      await cache.put(request, copy).catch(() => {});
       if (++runtimePuts % 20 === 0) trimRuntimeCache(cache, 160).catch(() => {});
     }
     return response;
@@ -195,11 +232,11 @@ async function handlePublicApi(request, event) {
       new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 2500))
     ]);
     if (response && response.ok) return response;
-    const cached = await cache.match(request);
+    const cached = await cachedApiResponse(cache, request);
     return cached || response;
   } catch (error) {
     event.waitUntil(network.catch(() => {}));
-    const cached = await cache.match(request);
+    const cached = await cachedApiResponse(cache, request);
     if (cached) return cached;
     throw error;
   }
@@ -224,7 +261,7 @@ self.addEventListener('fetch', (event) => {
     if (PUBLIC_IMAGE_HOSTS.has(url.hostname) &&
         (request.destination === 'image' || /\.(?:webp|png|jpe?g|gif)$/i.test(url.pathname))) {
       event.respondWith(handlePublicImage(request, event));
-    } else if (PUBLIC_API_HOSTS.has(url.hostname)) {
+    } else if (PUBLIC_API_HOSTS.has(url.hostname) && shouldCachePublicApi(url)) {
       event.respondWith(handlePublicApi(request, event));
     }
     return;
