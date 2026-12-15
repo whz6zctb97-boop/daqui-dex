@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101216"><meta name="description" content="DaQuiDex: organizza la tua collezione Pokémon."><meta name="daquidex-version" content="2026.12.15.56"><link rel="manifest" href="manifest.webmanifest"><link rel="preconnect" href="https://api.tcgdex.net" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://assets.tcgdex.net"><link rel="dns-prefetch" href="https://aajejgsxngaeeejjloql.supabase.co"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DaQuiDex"><meta name="application-name" content="DaQuiDex"><title>DaQuiDex — La tua collezione Pokémon</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101216"><meta name="description" content="DaQuiDex: organizza la tua collezione Pokémon."><meta name="daquidex-version" content="2026.12.15.58"><link rel="manifest" href="manifest.webmanifest"><link rel="preconnect" href="https://api.tcgdex.net" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://assets.tcgdex.net"><link rel="dns-prefetch" href="https://aajejgsxngaeeejjloql.supabase.co"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DaQuiDex"><meta name="application-name" content="DaQuiDex"><title>DaQuiDex — La tua collezione Pokémon</title>
 <style>
 :root{color-scheme:dark;--bg:#17191d;--surface:#22252b;--raised:#2b3038;--line:#3b414c;--yellow:#ffda45;--text:#f7f7f4;--muted:#a5aab4;--danger:#ff8585}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.app{width:min(100%,700px);margin:auto;padding:0 17px calc(100px + env(safe-area-inset-bottom))}header{display:flex;align-items:center;justify-content:space-between;padding:22px 0 18px}.brand{font-size:25px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--yellow)}.avatar{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--yellow);font-size:19px}.view{display:none}.view.active{display:block}.eyebrow{font-size:11px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase;color:var(--yellow)}.hero{position:relative;overflow:hidden;padding:24px;border:1px solid #51482b;border-radius:22px;background:linear-gradient(135deg,#393426,#25272d)}.hero:after{content:"◉";position:absolute;right:-8px;top:-15px;font-size:145px;color:#ffda4510}.hero h1{position:relative;max-width:360px;margin:12px 0 9px;font-size:30px;line-height:1.1;letter-spacing:-.8px}.hero p{position:relative;max-width:350px;margin:0;color:#c4c6cc;font-size:14px;line-height:1.55}.primary{margin-top:17px;padding:13px 17px;border:0;border-radius:12px;background:var(--yellow);color:#17191d;font-weight:850}.head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 13px}.head h2{margin:0;font-size:18px}.head small{color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat{padding:17px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.stat-label{font-size:12px;color:var(--muted)}.stat-value{margin-top:8px;font-size:25px;font-weight:850}.accent{color:var(--yellow)}.page-title{margin:13px 0 7px;font-size:27px;letter-spacing:-.6px}.desc{margin:0 0 19px;color:var(--muted);font-size:14px;line-height:1.5}.search,.control{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text);outline:none}.search:focus,.control:focus{border-color:var(--yellow)}.field-label{display:block;margin:14px 0 7px;color:var(--muted);font-size:12px;font-weight:750}.hint,.status{margin:13px 0;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:13px;line-height:1.5}.status.error{color:var(--danger);border-color:#754747}.results,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}.card{min-width:0;padding:11px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}.image-wrap{position:relative;width:100%;height:180px;border-radius:9px;overflow:hidden;background:#191b20}.card img{display:block;width:100%;height:100%;object-fit:contain;border-radius:9px;background:#191b20}.image-fallback{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px;text-align:center;color:var(--muted);background:linear-gradient(145deg,#292d35,#1c1f25)}.image-fallback[hidden]{display:none}.image-fallback span:first-child{font-size:34px}.image-fallback span:last-child{font-size:11px;line-height:1.35}.card-name{margin:9px 0 4px;font-size:13px;font-weight:800;line-height:1.3}.card-meta{min-height:29px;color:var(--muted);font-size:11px;line-height:1.35}.card button,.qty button{width:100%;margin-top:9px;padding:10px;border:0;border-radius:10px;background:var(--yellow);color:#17191d;font-size:12px;font-weight:850}.card button.secondary{background:#414650;color:#fff}.card .variant-panel{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.language-choice{width:100%;margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-size:12px}.match-row{margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised)}.match-name{font-size:12px;font-weight:750}.match-name span{color:var(--muted);font-weight:400}.match-row button{margin-top:7px}.variant-note{margin:7px 0;color:var(--muted);font-size:11px;line-height:1.4}.qty{display:flex;align-items:center;gap:8px;margin-top:9px}.qty button{width:36px;margin:0;padding:8px}.qty span{flex:1;text-align:center;font-weight:800}.empty{padding:25px 17px;text-align:center;border:1px dashed #4b515d;border-radius:17px;background:var(--surface)}.empty-icon{font-size:35px;margin-bottom:8px}.empty h3{margin:0 0 7px;font-size:16px}.empty p{max-width:350px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.55}.bottom{position:fixed;z-index:5;right:0;bottom:0;left:0;padding:9px 8px calc(9px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#1c1e23f7;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.nav{display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,700px);margin:auto}.nav button{padding:5px 2px;border:0;background:none;color:var(--muted);font-size:11px}.nav button span{display:block;margin-bottom:4px;font-size:20px}.nav button.active{color:var(--yellow);font-weight:850}.footer{text-align:center;color:#777e89;font-size:11px;margin:25px 0 0}.small-button{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-size:12px}@media(min-width:560px){.results,.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.image-wrap{height:205px}}
 
@@ -1582,9 +1582,27 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .exp-price-chip{position:absolute;right:4px;bottom:4px;background:rgba(255,255,255,.94);color:#17130a;font-weight:900;font-size:11px;border-radius:999px;padding:2px 7px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 .exp-wish-dot{position:absolute;left:4px;top:4px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:15px}
 .exp-wish-dot.on{color:#ff5d8f;background:rgba(255,255,255,.94)}
-.exp-card .inline-actions{flex-direction:row;gap:6px}
-.exp-card .inline-actions button{flex:1}
 .exp-card-rarity{font-size:10.5px;color:var(--yellow);font-weight:800;margin-top:2px;min-height:1.2em}
+/* Pulsanti griglia set: Aggiungi a tutta larghezza (testo intero anche a
+   320px in 3 colonne), cuore compatto sull'immagine dove c'era il dot. */
+.exp-card .inline-actions{display:block;margin-top:7px}
+.exp-card .exp-add-btn{display:block;width:100%;min-width:0;min-height:44px;margin:0;padding:9px 4px;font-size:12.5px;font-weight:850;letter-spacing:-.2px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.exp-card .exp-wish-btn{width:38px;height:38px;min-width:38px;min-height:38px;margin:0;padding:0;border:1px solid rgba(255,255,255,.35);font-family:inherit;line-height:1;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent}
+.exp-card .exp-wish-btn:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+@media(max-width:360px){.exp-cards{gap:6px}.exp-card{padding:4px}.exp-card .exp-add-btn{font-size:11.5px;padding-left:2px;padding-right:2px}}
+/* Segnalini versioni sotto ogni carta + leggendina sopra la griglia */
+.exp-variant-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:10px 0 2px;padding:9px 11px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--muted);font-size:11.5px;line-height:1.35}
+.exp-variant-legend>span{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.exp-variant-legend-note{flex-basis:100%}
+.exp-variant-chips{display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start;margin-top:7px;min-height:34px}
+.exp-variant-chip{display:inline-flex;align-items:center;justify-content:center;gap:4px;max-width:100%;min-width:0;min-height:34px;margin:0;padding:6px 8px;border:1px solid #454c59;border-radius:999px;background:rgba(255,255,255,.04);color:#9aa1ad;font-family:inherit;font-size:10.5px;font-weight:800;line-height:1.15;text-align:center;white-space:normal;overflow-wrap:anywhere;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.exp-variant-chip.owned{background:var(--yellow);border-color:var(--yellow);color:#17130a;box-shadow:0 3px 10px rgba(255,218,69,.22)}
+.exp-variant-chip.missing{opacity:.78}
+.exp-variant-chip.loading{cursor:default;opacity:.65}
+.exp-variant-chip.demo{min-height:28px;padding:5px 8px;font-style:normal;cursor:default;pointer-events:none}
+.exp-variant-chip b{font-weight:950;white-space:nowrap}
+.exp-variant-chip:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.exp-variant-chip:disabled{opacity:.55;cursor:wait}
 </style>
 </head>
 <body><script>try{if(/(?:^|[#&?])p=[a-z][0-9]\.[A-Za-z0-9_-]+/.test(location.hash))document.documentElement.classList.add('public-snapshot')}catch(e){}</script><div class="app"><header><div class="brand">DaQui<span>Dex</span><small>Parto da qui · Collezione</small></div><button class="notif-btn" id="notif-open" type="button" aria-label="Centro avvisi">🔔<span class="notif-count" id="notif-count" hidden>0</span></button><button class="avatar" id="header-avatar" type="button" data-view="profile" aria-label="Profilo" title="Profilo"><span id="header-avatar-initials">D</span><img id="header-avatar-photo" alt="" hidden></button></header><main>
@@ -1601,7 +1619,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <p class="shop-note" style="border:0;margin:0;padding:0">Privacy: la posizione viene chiesta solo se tocchi il pulsante, usata solo per questa ricerca e <strong>non viene salvata</strong> da DaQuiDex. Città/CAP e coordinate dell’area cercata vengono inviati a OpenStreetMap (Nominatim, Overpass/Photon) per trovare i negozi.</p></form>
 <div class="shop-places" id="shops-places" aria-live="polite"></div><div class="status" id="shops-status" aria-live="polite">Scrivi una città o un CAP e tocca “Cerca negozi”.</div>
 <div class="shop-filters" id="shops-filters" hidden><button type="button" data-shop-filter="all" class="active">Tutti</button><button type="button" data-shop-filter="pokemon">Pokémon / carte</button><button type="button" data-shop-filter="comics">Fumetterie</button><button type="button" data-shop-filter="games">Giochi</button><button type="button" data-shop-filter="toys">Giocattoli</button><button type="button" data-shop-filter="media">Elettronica / media</button></div>
-<div class="shop-list" id="shops-list"></div><p class="shop-note">Fonte gratuita: © OpenStreetMap contributors (ODbL), tramite Nominatim, Overpass e Photon. I negozi sono quelli mappati dalla comunità OpenStreetMap come rivenditori Pokémon/carte, fumetterie, negozi di giochi o giocattoli: la presenza in lista non garantisce che abbiano prodotti Pokémon disponibili in questo momento.</p></section><section class="view" id="expansion-detail"><button class="exp-back" type="button" id="exp-detail-back">← Espansioni</button><div id="exp-detail-head"></div><div class="exp-controls"><input class="search" id="exp-detail-search" type="search" placeholder="Cerca una carta nel set" autocomplete="off" aria-label="Cerca una carta nel set"></div><div class="exp-chips" id="exp-detail-filters"><button type="button" data-exp-detail-filter="all" class="active">Tutte</button><button type="button" data-exp-detail-filter="owned">Possedute</button><button type="button" data-exp-detail-filter="missing">Mancanti</button></div><div class="status" id="exp-detail-status" aria-live="polite"></div><div id="exp-detail-cards"></div></section>
+<div class="shop-list" id="shops-list"></div><p class="shop-note">Fonte gratuita: © OpenStreetMap contributors (ODbL), tramite Nominatim, Overpass e Photon. I negozi sono quelli mappati dalla comunità OpenStreetMap come rivenditori Pokémon/carte, fumetterie, negozi di giochi o giocattoli: la presenza in lista non garantisce che abbiano prodotti Pokémon disponibili in questo momento.</p></section><section class="view" id="expansion-detail"><button class="exp-back" type="button" id="exp-detail-back">← Espansioni</button><div id="exp-detail-head"></div><div class="exp-controls"><input class="search" id="exp-detail-search" type="search" placeholder="Cerca una carta nel set" autocomplete="off" aria-label="Cerca una carta nel set"></div><div class="exp-chips" id="exp-detail-filters"><button type="button" data-exp-detail-filter="all" class="active">Tutte</button><button type="button" data-exp-detail-filter="owned">Possedute</button><button type="button" data-exp-detail-filter="missing">Mancanti</button></div><div class="status" id="exp-detail-status" aria-live="polite"></div><div id="exp-detail-legend"></div><div id="exp-detail-cards"></div></section>
 <section class="view" id="scan"><h1 class="page-title">Scansiona una carta</h1><p class="desc">Scanner intelligente: rilevo carta e angoli, correggo la prospettiva, leggo nome/numero/codice set (anche giapponese e cinese), confronto l’illustrazione con il catalogo e ti mostro affidabilità separate per carta, espansione, stampa, lingua e variante. Ti mostro i candidati: tocca la carta giusta, scegli la variante (normale, holo, reverse…) ed entra direttamente nella collezione.</p><button class="rarity-scan-link" type="button" data-view="rarity-guide">⭐ Holo, reverse o full art?<small>Guida rapida: simbolo di rarità, numero secret e trucco per distinguere le varianti inclinando la carta alla luce.</small></button><div class="scan-box"><video id="scan-video" playsinline muted hidden></video><img id="scan-preview" alt="Foto della carta" hidden><label class="big-btn scan-main" for="scan-camera">📷 Scatta foto alla carta</label><input class="file-input" type="file" id="scan-camera" accept="image/*" capture="environment"><label class="big-btn alt" for="scan-file">🖼️ Scegli dalla galleria</label><input class="file-input" type="file" id="scan-file" accept="image/*"><button class="big-btn" id="scan-live-open" type="button">🎥 Scan live continuo</button><div class="scan-help">Fotocamera nell’app: metti una carta alla volta nella cornice, la leggo da solo senza scattare e la metto in coda. Confermi candidato e variante, poi passi alla prossima. Massimo 30 carte per sessione, con pausa quando vuoi.</div><button class="big-btn" id="scan-session-open" type="button">📷 Scatta fino a 30 foto</button><div class="scan-help">Apri la fotocamera nell’app, scatta le carte una dopo l’altra senza uscire, poi tocca “Fine”: le sistemo in coda nel set e nella numerazione giusta, chiedendoti conferma per ognuna.</div><label class="big-btn alt" for="scan-batch-file">🖼️ Carica più foto (max 30)</label><input class="file-input" type="file" id="scan-batch-file" accept="image/*" multiple><div class="scan-help">Puoi selezionare fino a 30 foto insieme dalla galleria. Le leggo una alla volta e ti chiedo sempre conferma prima di aggiungere ogni carta.</div><button class="big-btn alt" id="scan-start" type="button">Prova fotocamera live</button><button class="big-btn" id="scan-shoot" type="button" hidden>Scatta e riconosci</button><div class="scan-help">Tocca “Scatta foto alla carta”: si apre la fotocamera del telefono.</div><div class="status" id="scan-status" aria-live="polite">Consiglio: carta dritta e intera nella foto, luce buona senza riflessi, nome e numero ben visibili. Leggo nome, numero, codice set e simbolo di rarità con più controlli e ti mostro perché ho scelto ogni candidato. Holo o reverse da una foto ferma è solo un suggerimento: conferma inclinando la carta alla luce.</div></div><div class="batch-panel" id="scan-batch-panel" hidden aria-live="polite"></div><div class="head"><h2>Non la riconosce?</h2><small>inserisci a mano</small></div><label class="field-label" for="scan-name">Nome carta</label><input class="search" id="scan-name" placeholder="Es. Pikachu"><label class="field-label" for="scan-number">Numero (es. 025/165 o TG12)</label><input class="search" id="scan-number" placeholder="Es. 025/165"><button class="big-btn alt" id="scan-manual">Cerca candidati</button><div class="head"><h2 id="scan-candidates-title">Candidati</h2><small id="scan-candidates-hint">tocca la carta giusta</small></div><div class="results" id="scan-results"></div></section>
 <section class="view" id="binders"><h1 class="page-title">Raccoglitori</h1><p class="desc">Organizza le carte in raccoglitori personali. Le carte già presenti restano nella tua collezione.</p><label class="field-label" for="binder-name">Nuovo raccoglitore</label><div class="meta-grid"><input class="search" id="binder-name" maxlength="40" placeholder="Es. Set base, Pikachu…"><button class="primary" id="create-binder" style="margin-top:0">＋ Crea</button></div><div id="binder-list" class="feature-list"></div></section>
 <section class="view" id="wishlist"><h1 class="page-title">Lista desideri</h1><p class="desc">Tieni da parte le carte che vuoi cercare o acquistare.</p><div class="hint">Aggiungi una carta dai risultati della ricerca con il pulsante “☆ Desideri”.</div><div id="wishlist-list" class="cards"></div></section>
@@ -1676,7 +1694,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="feedback-actions"><button class="feedback-send" type="submit">✉️ Invia via email</button><div class="feedback-alt-row"><button class="feedback-alt" type="button" id="feedback-copy">📋 Copia feedback</button><button class="feedback-alt" type="button" id="feedback-share">🔗 Condividi</button></div></div>
 <p class="feedback-status" id="feedback-status" aria-live="polite"></p>
 <div class="feedback-draft-row"><span class="feedback-draft-note" id="feedback-draft-note">La bozza resta salvata solo su questo dispositivo finché non la invii o la copi.</span><button class="feedback-clear" type="button" id="feedback-clear">Cancella bozza</button></div>
-</form></div></section><section class="view" id="legal"><button class="pdq-back" type="button" data-back="1">← Indietro</button><p class="legal-eyebrow">Trasparenza, senza giri di parole</p><h1 class="page-title">⚖️ Privacy e Termini</h1><p class="desc">DaQuiDex è gratuita per tutti. Qui trovi, in italiano semplice, come vengono trattati i tuoi dati, le regole d’uso dell’app e la dicitura sull’app non ufficiale Pokémon.</p><p class="legal-updated">Ultimo aggiornamento: 15 dicembre 2026 · Versione app 2026.12.15.56</p><div class="legal-jump"><button type="button" data-legal-target="legal-unofficial">App non ufficiale</button><button type="button" data-legal-target="legal-privacy">Privacy</button><button type="button" data-legal-target="legal-terms">Termini d’uso</button></div>
+</form></div></section><section class="view" id="legal"><button class="pdq-back" type="button" data-back="1">← Indietro</button><p class="legal-eyebrow">Trasparenza, senza giri di parole</p><h1 class="page-title">⚖️ Privacy e Termini</h1><p class="desc">DaQuiDex è gratuita per tutti. Qui trovi, in italiano semplice, come vengono trattati i tuoi dati, le regole d’uso dell’app e la dicitura sull’app non ufficiale Pokémon.</p><p class="legal-updated">Ultimo aggiornamento: 15 dicembre 2026 · Versione app 2026.12.15.58</p><div class="legal-jump"><button type="button" data-legal-target="legal-unofficial">App non ufficiale</button><button type="button" data-legal-target="legal-privacy">Privacy</button><button type="button" data-legal-target="legal-terms">Termini d’uso</button></div>
 <div class="legal-card legal-unofficial" id="legal-unofficial"><h2>⭐ App non ufficiale Pokémon</h2><p><strong>DaQuiDex è un progetto indipendente e non ufficiale.</strong> Non è affiliato, approvato, sponsorizzato o in alcun modo collegato a Nintendo, Creatures Inc., GAME FREAK inc. o The Pokémon Company.</p><p>Pokémon, i nomi dei Pokémon, i nomi dei set e degli altri prodotti, i marchi, le immagini delle carte e gli altri contenuti protetti appartengono ai rispettivi proprietari. In DaQuiDex sono mostrati solo in modo descrittivo, per permetterti di riconoscere, organizzare e tenere sotto controllo la <strong>tua collezione personale</strong>.</p><p>DaQuiDex non vende carte Pokémon e non è un negozio ufficiale: è uno strumento gratuito per collezionisti, creato da Emanuele Raffa nell’ambito del progetto PARTO DA QUI.</p></div>
 <div class="legal-card" id="legal-privacy"><h2>🔒 Privacy</h2>
 <h3>Chi tratta i tuoi dati</h3><p>DaQuiDex è un progetto personale di <strong>Emanuele Raffa</strong> (PARTO DA QUI). Per qualsiasi domanda sulla privacy, o per esercitare i tuoi diritti, puoi scrivere a <a href="mailto:emanueleraffa@icloud.com">emanueleraffa@icloud.com</a>. Non vengono raccolti dati per pubblicità mirata e i tuoi dati non vengono venduti.</p>
@@ -3569,6 +3587,20 @@ function variantActionLabel(v){
     .replace(/^Reverse Holo\b/i,'Reverse')
     .replace(/^Olografica \(Holo\)/i,'Holo');
 }
+function variantCanonKey(key,label,type){
+  const k=String(key||'').toLowerCase(),t=String(type||'').toLowerCase(),l=String(label||'').toLowerCase();
+  if(['normal','holo','reverse','metal','lenticular'].includes(k))return k;
+  if(k==='firstedition')return 'firstEdition';
+  const text=t+' '+k+' '+l;
+  if(/reverse/.test(text))return 'reverse';
+  if(/prima edizione|first.?edition/.test(text))return 'firstEdition';
+  if(/olografica|\bholo\b/.test(text))return 'holo';
+  if(/metallo|\bmetal\b/.test(text))return 'metal';
+  if(/lenticolare|lenticular/.test(text))return 'lenticular';
+  if(/normale|\bnormal\b|standard/.test(text))return 'normal';
+  if(/legacy|unspecified|non specificata/.test(text))return 'unspecified';
+  return k||'unspecified';
+}
 function variantOwnedText(owned){
   return owned?'In collezione ×'+owned.quantity+' · tocca per aggiungerne 1':'Non posseduta · tocca per aggiungerla';
 }
@@ -3652,13 +3684,14 @@ function bindVariantSelection(root,variants,d,prefix,handlers){
   refresh();
   return refresh;
 }
-function showGenericVariantChoice(lang,id,d,variants,fallbackSetId,onDone){
+function showGenericVariantChoice(lang,id,d,variants,fallbackSetId,onDone,opts){
   /* Pannello inferiore come nel video di Emanuele (Surskit 002/103):
    * tap carta in qualsiasi set -> Quantità, Condizione, Lingua,
    * Versione Standard/Reverse/Holo documentate, Annulla / Aggiungi.
    * Aggiungi aggiunge quella versione e chiude. Sotto restano i
    * pulsanti rapidi +Standard/+Reverse/+Holo e "Entrambe". */
   let curLang=lang,curD=d,curVariants=variants,addedAny=false;
+  let preselectKey=opts&&opts.preselectKey?String(opts.preselectKey):'';
   const conditions=['Mint','Near Mint','Excellent','Good','LP','Played','Poor'];
   const languages=[['it','🇮🇹 Italiano'],['en','🇬🇧 Inglese'],['ja','🇯🇵 Giapponese'],['zh-tw','Cinese tradizionale'],['zh-cn','Cinese semplificato']];
   const raritySym=r=>({Common:'●',Uncommon:'◆',Rare:'★','Double rare':'★★','Ultra rare':'★★','Illustration rare':'★','Special illustration rare':'★★','Hyper rare':'★★★'})[r]||'';
@@ -3671,13 +3704,13 @@ function showGenericVariantChoice(lang,id,d,variants,fallbackSetId,onDone){
       +'<div><label for="add-sheet-qty">Quantità</label><input id="add-sheet-qty" type="number" min="1" max="99" step="1" inputmode="numeric" value="1"></div>'
       +'<div><label for="add-sheet-cond">Condizione</label><select class="control" id="add-sheet-cond">'+conditions.map(c=>'<option value="'+c+'"'+(c==='Near Mint'?' selected':'')+'>'+c+'</option>').join('')+'</select></div>'
       +'<div><label for="add-sheet-lang">Lingua</label><select class="control" id="add-sheet-lang">'+languages.map(([code,name])=>'<option value="'+code+'"'+(code===curLang?' selected':'')+'>'+name+'</option>').join('')+'</select></div>'
-      +'<div><label for="add-sheet-version">Versione</label><select class="control" id="add-sheet-version">'+curVariants.map((v,i)=>'<option value="'+i+'">'+escapeHTML(variantActionLabel(v))+(getOwned(curLang,id,v.key)?' · in collezione ×'+getOwned(curLang,id,v.key).quantity:'')+'</option>').join('')+'</select></div>'
+      +'<div><label for="add-sheet-version">Versione</label><select class="control" id="add-sheet-version">'+curVariants.map((v,i)=>'<option value="'+i+'"'+(v.key===preselectKey?' selected':'')+'>'+escapeHTML(variantActionLabel(v))+(getOwned(curLang,id,v.key)?' · in collezione ×'+getOwned(curLang,id,v.key).quantity:'')+'</option>').join('')+'</select></div>'
       +'</div>'
       +'<div class="variant-action-feedback" id="generic-variant-feedback" aria-live="polite"></div>'
       +'<div class="add-sheet-actions"><button type="button" class="add-sheet-cancel" id="add-sheet-cancel">Annulla</button>'
       +'<button type="button" class="add-sheet-confirm" id="add-sheet-confirm">Aggiungi</button></div>'
       +'<div class="add-sheet-quick"><p class="subtle"><b>Aggiunta rapida:</b> tocca ＋ Standard, ＋ Reverse o ＋ Holo e viene aggiunta subito +1. Se le hai entrambe, spunta “Entrambe” e aggiungile insieme.</p>'
-      +'<div class="variant-choices">'+variantChoiceRowsHTML(curVariants,curD,curLang,id,{prefix:'generic'})+'</div>'
+      +'<div class="variant-choices">'+variantChoiceRowsHTML(curVariants,curD,curLang,id,{prefix:'generic',selection:curVariants.map(v=>({checked:v.key===preselectKey,qty:1}))})+'</div>'
       +variantSelectionBarHTML('generic')+'</div>');
     const content=document.getElementById('modal-content');
     const feedback=content.querySelector('#generic-variant-feedback');
@@ -3696,13 +3729,20 @@ function showGenericVariantChoice(lang,id,d,variants,fallbackSetId,onDone){
       const qty=Math.min(99,Math.max(1,Math.floor(Number(content.querySelector('#add-sheet-qty').value)||1)));
       if(v)addItems([{variant:v,qty}],true);
     };
+    content.querySelector('#add-sheet-version').onchange=e=>{const v=curVariants[Number(e.target.value)];if(v)preselectKey=v.key};
     content.querySelector('#add-sheet-lang').onchange=async e=>{
       const next=e.target.value;if(next===curLang)return;
       e.target.disabled=true;if(feedback)feedback.textContent='Carico la carta in '+languageName(next)+'…';
       try{
         const nd=await fetchCardDetail(next,id);
         if(!nd||String(nd.id)!==String(id))throw new Error('carta non presente in questa lingua');
-        curLang=next;curD=nd;curVariants=extractVariants(nd);render();
+        const oldVariant=curVariants.find(v=>v.key===preselectKey);
+        curLang=next;curD=nd;curVariants=extractVariants(nd);
+        if(oldVariant&&!curVariants.some(v=>v.key===preselectKey)){
+          const match=curVariants.find(v=>variantCanonKey(v.key,v.label,v.type)===variantCanonKey(oldVariant.key,oldVariant.label,oldVariant.type));
+          if(match)preselectKey=match.key;
+        }
+        render();
       }catch(err){
         e.target.value=curLang;e.target.disabled=false;
         if(feedback)feedback.textContent='Carta non disponibile in '+languageName(next)+' nel catalogo: resto in '+languageName(curLang)+'.';
@@ -3761,7 +3801,7 @@ document.getElementById('modal-content').addEventListener('click',async e=>{
       const variants=extractVariants(d);
       const done=okAdd=>{renderStats();renderCollection();openMissing(lang,setId)};
       showGenericVariantChoice(lang,id,d,variants,setId,done);
-    }catch(err){if(add&&add.isConnected){add.disabled=false;add.textContent='＋ Aggiungi'}alert('Varianti non caricate: '+err.message)}
+    }catch(err){if(add&&add.isConnected){add.disabled=false;add.textContent='+ Aggiungi'}if(chip&&chip.isConnected){chip.disabled=false;chip.removeAttribute('aria-busy')}alert('Varianti non caricate: '+err.message)}
   }
 });
 // --- andamento valore + avvisi prezzo wishlist ---
@@ -8084,7 +8124,7 @@ function appUpdateChanged(baseline,current){
 }
 /* NEWS-PURE-END */
 const NEWS_KEY='daqu dex_news_v1',NEWS_SETTINGS_KEY='daqu dex_settings_v1';
-const APP_VERSION='2026.12.15.56';
+const APP_VERSION='2026.12.15.58';
 /* Prodotti sigillati (box, ETB, buste): nessuna fonte gratuita affidabile trovata.
    Struttura pronta: quando ci sarà una fonte stabile, i prodotti andranno qui
    come {name,date,note} e compariranno nella sezione Novità senza altre modifiche. */
@@ -8382,7 +8422,7 @@ function expPersistCardMeta(setId){
 }
 async function enrichExpansionMeta(setId,cards,priorityCount){
   if(!setId||!Array.isArray(cards)||_expMetaPending.has(setId))return;
-  const todo=cards.filter(c=>c&&c.id&&(c.rarity===undefined||c.priceEur===undefined));
+  const todo=cards.filter(c=>c&&c.id&&(c.rarity===undefined||c.priceEur===undefined||c.variantsInfo===undefined));
   if(!todo.length)return;
   _expMetaPending.add(setId);
   const ordered=[...todo.slice(0,priorityCount||60),...todo.slice(priorityCount||60)];
@@ -8395,9 +8435,10 @@ async function enrichExpansionMeta(setId,cards,priorityCount){
         const d=await fetchCardDetail('it',card.id);
         card.rarity=d.rarity||'';
         const variants=extractVariants(d);
+        card.variantsInfo=variants.filter(v=>v.source!=='unknown').map(v=>({key:v.key,label:v.label,type:v.type||''}));
         const normal=variants.find(v=>/normale|normal/i.test(v.label+' '+v.key))||variants[0];
         card.priceEur=normal?pickPrice(d,normal.key):pickPrice(d,'normal');
-      }catch(e){card.rarity=card.rarity||'';if(card.priceEur===undefined)card.priceEur=null}
+      }catch(e){card.rarity=card.rarity||'';if(card.priceEur===undefined)card.priceEur=null;if(card.variantsInfo===undefined)card.variantsInfo=null}
       done++;
       if(done%16===0&&expDetailSetId===setId){expPersistCardMeta(setId);renderExpansionDetail(true)}
       /* Oltre le visibili: ritmo gentile, niente raffica su set enormi. */
@@ -8408,13 +8449,55 @@ async function enrichExpansionMeta(setId,cards,priorityCount){
   finally{_expMetaPending.delete(setId);expPersistCardMeta(setId);if(expDetailSetId===setId)renderExpansionDetail(true)}
 }
 let expDetailShown=60;
+function expOwnedVariantMap(setId,index){
+  const map=new Map();
+  collection.forEach(i=>{
+    if(deriveSetId(i,index)!==setId)return;
+    let local=i.localId;
+    if(!local&&i.cardId){const cut=String(i.cardId).lastIndexOf('-');if(cut>0)local=String(i.cardId).slice(cut+1)}
+    const key=normLocalId(local);if(!key)return;
+    if(!map.has(key))map.set(key,{exact:new Map(),canon:new Map(),unspecified:0});
+    const entry=map.get(key),qty=Math.max(0,Number(i.quantity)||0);
+    const canon=variantCanonKey(i.variantKey,i.variantLabel);
+    if(i.variantKey)entry.exact.set(i.variantKey,(entry.exact.get(i.variantKey)||0)+qty);
+    entry.canon.set(canon,(entry.canon.get(canon)||0)+qty);
+    if(canon==='unspecified')entry.unspecified+=qty;
+  });
+  return map;
+}
+function expVariantChipsHTML(card,ownedVariantMap){
+  if(card.variantsInfo===undefined)
+    return '<div class="exp-variant-chips" aria-label="Versioni in caricamento"><span class="exp-variant-chip loading">Versioni…</span></div>';
+  const variants=Array.isArray(card.variantsInfo)?card.variantsInfo:[];
+  if(!variants.length)return '';
+  const owned=ownedVariantMap.get(normLocalId(card.localId));
+  const canonCounts={};
+  variants.forEach(v=>{const c=variantCanonKey(v.key,v.label,v.type);canonCounts[c]=(canonCounts[c]||0)+1});
+  let allOwned=true;
+  const chips=variants.map(v=>{
+    const canon=variantCanonKey(v.key,v.label,v.type);
+    let qty=0;
+    if(owned){
+      qty=canonCounts[canon]===1?(owned.canon.get(canon)||0):(owned.exact.get(v.key)||0);
+      if(variants.length===1)qty+=owned.unspecified||0;
+    }
+    if(!qty)allOwned=false;
+    const fullLabel=variantActionLabel(v);
+    const parts=fullLabel.split(' · ');
+    const label=canonCounts[canon]>1&&parts.length>1?fullLabel:parts[0];
+    return '<button type="button" class="exp-variant-chip '+(qty?'owned':'missing')+'" data-exp-variant="'+escapeHTML(card.id)+'" data-exp-variant-key="'+escapeHTML(v.key)+'" aria-label="'+escapeHTML(card.name)+': versione '+escapeHTML(fullLabel)+(qty?', posseduta ×'+qty:', mancante')+'. Tocca per aprire il pannello di questa versione">'
+      +escapeHTML(label)+(qty?'<b>✓×'+qty+'</b>':'')+'</button>';
+  }).join('');
+  return '<div class="exp-variant-chips'+(allOwned?' all-owned':'')+'" aria-label="Versioni documentate: '+(allOwned?'le hai tutte':'ne manca almeno una')+'">'+chips+'</div>';
+}
 function renderExpansionDetail(keepScroll){
-  const head=document.getElementById('exp-detail-head'),box=document.getElementById('exp-detail-cards'),status=document.getElementById('exp-detail-status');
+  const head=document.getElementById('exp-detail-head'),box=document.getElementById('exp-detail-cards'),status=document.getElementById('exp-detail-status'),legend=document.getElementById('exp-detail-legend');
   if(!head||!expDetailSetId)return;
   const _scrollY=keepScroll?window.scrollY:0;
   const index=expansionsData?expSetIndex(expansionsData):null;
   const set=index?.byId.get(expDetailSetId)||{id:expDetailSetId,name:expDetailSetId,total:0,serieName:''};
   const ownedKeys=ownedKeysForSet(expDetailSetId);
+  const ownedVariantMap=expOwnedVariantMap(expDetailSetId,index||{byId:new Map(),byName:new Map()});
   const sorted=expDetailCards?expSortCards(expDetailCards):null;
   const total=set.total||(sorted?sorted.length:0);
   const owned=sorted&&sorted.length
@@ -8441,6 +8524,7 @@ function renderExpansionDetail(keepScroll){
     +'<div class="exp-set-stat"><small>Valore set completo</small><b>'+(priced.length?fmtEur(setValue):'— €')+'</b><span>'+(sorted&&priced.length<sorted.length?'prezzi '+priced.length+'/'+sorted.length+' carte':'prezzo base Cardmarket')+'</span></div>'
     +'</div>'+rarityHTML
     +'<div class="set-progress" style="padding:12px 0 0"><div class="exp-bar"><div class="exp-fill'+(total&&owned>=total?' complete':'')+'" style="width:'+expPct(owned,total)+'%"></div></div></div></div>';
+  if(legend)legend.innerHTML='<div class="exp-variant-legend" aria-label="Legenda segnalini versioni"><span><i class="exp-variant-chip owned demo">Standard <b>✓×1</b></i> versione posseduta</span><span><i class="exp-variant-chip missing demo">Reverse</i> versione mancante</span><span class="exp-variant-legend-note">Tocca un segnalino per aggiungere quella versione.</span></div>';
   if(expDetailCards===null){status.textContent='Carico le carte del set…';box.innerHTML='';return}
   if(!expDetailCards.length){status.textContent='';box.innerHTML='<div class="empty"><p>Carte del set non disponibili. Controlla la connessione e riprova.</p><button class="primary" id="exp-detail-retry">Riprova</button></div>';
     document.getElementById('exp-detail-retry')?.addEventListener('click',()=>openExpansion(expDetailSetId));return}
@@ -8462,11 +8546,11 @@ function renderExpansionDetail(keepScroll){
     const _src=cardImage(card);const img=_src?'<img src="'+escapeHTML(_src.replace('/high.webp','/low.webp'))+'" alt="'+escapeHTML(card.name)+'" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer" data-fallback-card="'+escapeHTML(card.id)+'" onerror="this.style.visibility=\'hidden\';queueCardImageFallbacks(this.parentElement)">':'<img alt="'+escapeHTML(card.name)+'" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer" data-fallback-card="'+escapeHTML(card.id)+'" style="visibility:hidden">';
     const price=typeof card.priceEur==='number'?fmtEur(card.priceEur):'— €';
     return '<article class="exp-card '+(qty?'owned':'missing')+'" data-exp-card="'+escapeHTML(card.id)+'" tabindex="0" role="button" aria-label="Apri pannello aggiungi per '+escapeHTML(card.name)+' numero '+escapeHTML(card.localId)+(qty?', posseduta':' , mancante')+'">'
-      +'<div class="exp-card-media">'+(qty?'<span class="exp-badge">✓ ×'+qty+'</span>':'')+'<span class="exp-wish-dot'+(wished?' on':'')+'" aria-hidden="true">'+(wished?'♥':'♡')+'</span>'+img+'<span class="exp-price-chip">'+escapeHTML(price)+'</span></div>'
+      +'<div class="exp-card-media">'+(qty?'<span class="exp-badge">✓ ×'+qty+'</span>':'')+'<button type="button" class="exp-wish-dot exp-wish-btn'+(wished?' on':'')+'" data-exp-wish="'+escapeHTML(card.id)+'" data-exp-name="'+escapeHTML(card.name)+'" data-exp-image="'+escapeHTML(cardImage(card))+'" aria-pressed="'+(wished?'true':'false')+'" aria-label="'+(wished?'Rimuovi dai desideri':'Aggiungi ai desideri')+'">'+(wished?'♥':'♡')+'</button>'+img+'<span class="exp-price-chip">'+escapeHTML(price)+'</span></div>'
       +'<div class="exp-card-name">'+escapeHTML(card.name)+'</div><div class="exp-card-num">N. '+escapeHTML(card.localId)+(qty?' · ✓ Posseduta ×'+qty:' · Mancante')+'</div>'
       +'<div class="exp-card-rarity">'+(card.rarity?expRaritySymbol(card.rarity)+' '+escapeHTML(card.rarity):'')+'</div>'
-      +'<div class="inline-actions"><button type="button" data-exp-add="'+escapeHTML(card.id)+'">＋ Aggiungi</button>'
-      +'<button type="button" class="alt" data-exp-wish="'+escapeHTML(card.id)+'" data-exp-name="'+escapeHTML(card.name)+'" data-exp-image="'+escapeHTML(cardImage(card))+'" aria-label="'+(wished?'Rimuovi dai desideri':'Aggiungi ai desideri')+'">'+(wished?'♥':'♡')+'</button></div></article>';
+      +expVariantChipsHTML(card,ownedVariantMap)
+      +'<div class="inline-actions"><button type="button" class="exp-add-btn" data-exp-add="'+escapeHTML(card.id)+'">+ Aggiungi</button></div></article>';
   }).join('')+'</div>'+(rows.length>expDetailShown?'<button type="button" class="dq-more" data-exp-more>Mostra altre carte ('+(rows.length-expDetailShown)+' restanti)</button>':''):'<div class="empty"><p>Nessuna carta con questi filtri.</p></div>';
   queueCardImageFallbacks(box);
   if(keepScroll&&_scrollY)window.scrollTo(0,_scrollY);
@@ -8487,19 +8571,24 @@ document.getElementById('exp-detail-cards')?.addEventListener('click',async e=>{
     if(wishlist.some(w=>w.id===wishId)){wishlist=wishlist.filter(w=>w.id!==wishId);wish.textContent='♡';renderExpansionDetail(true)}else{wishlist.push({id:wishId,cardId:id,language:'it',name:wish.dataset.expName,image:wish.dataset.expImage,setId:expDetailSetId});wish.textContent='♥';renderExpansionDetail(true)}
     writeStore(WISHLIST_KEY,wishlist);renderWishlist();return;
   }
+  const chip=e.target.closest('[data-exp-variant]');
   const add=e.target.closest('[data-exp-add]');
   const cardEl=e.target.closest('[data-exp-card]');
-  if(add||cardEl){
-    const id=add?add.dataset.expAdd:cardEl.dataset.expCard;
-    if(add){add.disabled=true;add.textContent='Carico varianti…'}
+  if(chip||add||cardEl){
+    const id=chip?chip.dataset.expVariant:add?add.dataset.expAdd:cardEl.dataset.expCard;
+    const preselectKey=chip?chip.dataset.expVariantKey:'';
+    if(add){add.disabled=true;add.textContent='Carico…'}
+    if(chip){chip.disabled=true;chip.setAttribute('aria-busy','true')}
     try{
       const d=await fetchCardDetail('it',id);
       const variants=extractVariants(d);
-      const done=okAdd=>{if(okAdd){renderStats();renderCollection();renderExpansionDetail()}else if(add&&add.isConnected){add.disabled=false;add.textContent='＋ Aggiungi'}};
+      const gridCard=(expDetailCards||[]).find(c=>String(c.id)===String(id));
+      if(gridCard)gridCard.variantsInfo=variants.filter(v=>v.source!=='unknown').map(v=>({key:v.key,label:v.label,type:v.type||''}));
+      const done=okAdd=>{if(okAdd){renderStats();renderCollection();renderExpansionDetail()}else{if(add&&add.isConnected){add.disabled=false;add.textContent='+ Aggiungi'}if(chip&&chip.isConnected){chip.disabled=false;chip.removeAttribute('aria-busy')}}};
       /* Toccare la carta nel set apre sempre le varianti documentate
          (standard/holo/reverse/altre), anche se è una sola: quantità,
          prezzo e stato posseduta restano visibili prima di aggiungere. */
-      showGenericVariantChoice('it',id,d,variants,expDetailSetId,done);
+      showGenericVariantChoice('it',id,d,variants,expDetailSetId,done,{preselectKey});
     }catch(err){if(add&&add.isConnected){add.disabled=false;add.textContent='＋ Aggiungi'}alert('Varianti non caricate: '+err.message)}
   }
 });
