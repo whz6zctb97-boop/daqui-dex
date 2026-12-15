@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101216"><meta name="description" content="DaQuiDex: organizza la tua collezione Pokémon."><meta name="daquidex-version" content="2026.12.15.61"><link rel="manifest" href="manifest.webmanifest"><link rel="preconnect" href="https://api.tcgdex.net" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://assets.tcgdex.net"><link rel="dns-prefetch" href="https://aajejgsxngaeeejjloql.supabase.co"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DaQuiDex"><meta name="application-name" content="DaQuiDex"><title>DaQuiDex — La tua collezione Pokémon</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101216"><meta name="description" content="DaQuiDex: organizza la tua collezione Pokémon."><meta name="daquidex-version" content="2026.12.15.62"><link rel="manifest" href="manifest.webmanifest"><link rel="preconnect" href="https://api.tcgdex.net" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://assets.tcgdex.net"><link rel="dns-prefetch" href="https://aajejgsxngaeeejjloql.supabase.co"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DaQuiDex"><meta name="application-name" content="DaQuiDex"><title>DaQuiDex — La tua collezione Pokémon</title>
 <style>
 :root{color-scheme:dark;--bg:#17191d;--surface:#22252b;--raised:#2b3038;--line:#3b414c;--yellow:#ffda45;--text:#f7f7f4;--muted:#a5aab4;--danger:#ff8585}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.app{width:min(100%,700px);margin:auto;padding:0 17px calc(100px + env(safe-area-inset-bottom))}header{display:flex;align-items:center;justify-content:space-between;padding:22px 0 18px}.brand{font-size:25px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--yellow)}.avatar{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--yellow);font-size:19px}.view{display:none}.view.active{display:block}.eyebrow{font-size:11px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase;color:var(--yellow)}.hero{position:relative;overflow:hidden;padding:24px;border:1px solid #51482b;border-radius:22px;background:linear-gradient(135deg,#393426,#25272d)}.hero:after{content:"◉";position:absolute;right:-8px;top:-15px;font-size:145px;color:#ffda4510}.hero h1{position:relative;max-width:360px;margin:12px 0 9px;font-size:30px;line-height:1.1;letter-spacing:-.8px}.hero p{position:relative;max-width:350px;margin:0;color:#c4c6cc;font-size:14px;line-height:1.55}.primary{margin-top:17px;padding:13px 17px;border:0;border-radius:12px;background:var(--yellow);color:#17191d;font-weight:850}.head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 13px}.head h2{margin:0;font-size:18px}.head small{color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat{padding:17px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.stat-label{font-size:12px;color:var(--muted)}.stat-value{margin-top:8px;font-size:25px;font-weight:850}.accent{color:var(--yellow)}.page-title{margin:13px 0 7px;font-size:27px;letter-spacing:-.6px}.desc{margin:0 0 19px;color:var(--muted);font-size:14px;line-height:1.5}.search,.control{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text);outline:none}.search:focus,.control:focus{border-color:var(--yellow)}.field-label{display:block;margin:14px 0 7px;color:var(--muted);font-size:12px;font-weight:750}.hint,.status{margin:13px 0;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:13px;line-height:1.5}.status.error{color:var(--danger);border-color:#754747}.results,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}.card{min-width:0;padding:11px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}.image-wrap{position:relative;width:100%;height:180px;border-radius:9px;overflow:hidden;background:#191b20}.card img{display:block;width:100%;height:100%;object-fit:contain;border-radius:9px;background:#191b20}.image-fallback{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px;text-align:center;color:var(--muted);background:linear-gradient(145deg,#292d35,#1c1f25)}.image-fallback[hidden]{display:none}.image-fallback span:first-child{font-size:34px}.image-fallback span:last-child{font-size:11px;line-height:1.35}.card-name{margin:9px 0 4px;font-size:13px;font-weight:800;line-height:1.3}.card-meta{min-height:29px;color:var(--muted);font-size:11px;line-height:1.35}.card button,.qty button{width:100%;margin-top:9px;padding:10px;border:0;border-radius:10px;background:var(--yellow);color:#17191d;font-size:12px;font-weight:850}.card button.secondary{background:#414650;color:#fff}.card .variant-panel{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.language-choice{width:100%;margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-size:12px}.match-row{margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised)}.match-name{font-size:12px;font-weight:750}.match-name span{color:var(--muted);font-weight:400}.match-row button{margin-top:7px}.variant-note{margin:7px 0;color:var(--muted);font-size:11px;line-height:1.4}.qty{display:flex;align-items:center;gap:8px;margin-top:9px}.qty button{width:36px;margin:0;padding:8px}.qty span{flex:1;text-align:center;font-weight:800}.empty{padding:25px 17px;text-align:center;border:1px dashed #4b515d;border-radius:17px;background:var(--surface)}.empty-icon{font-size:35px;margin-bottom:8px}.empty h3{margin:0 0 7px;font-size:16px}.empty p{max-width:350px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.55}.bottom{position:fixed;z-index:5;right:0;bottom:0;left:0;padding:9px 8px calc(9px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#1c1e23f7;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.nav{display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,700px);margin:auto}.nav button{padding:5px 2px;border:0;background:none;color:var(--muted);font-size:11px}.nav button span{display:block;margin-bottom:4px;font-size:20px}.nav button.active{color:var(--yellow);font-weight:850}.footer{text-align:center;color:#777e89;font-size:11px;margin:25px 0 0}.small-button{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-size:12px}@media(min-width:560px){.results,.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.image-wrap{height:205px}}
 
@@ -1708,7 +1708,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="feedback-actions"><button class="feedback-send" type="submit">✉️ Invia via email</button><div class="feedback-alt-row"><button class="feedback-alt" type="button" id="feedback-copy">📋 Copia feedback</button><button class="feedback-alt" type="button" id="feedback-share">🔗 Condividi</button></div></div>
 <p class="feedback-status" id="feedback-status" aria-live="polite"></p>
 <div class="feedback-draft-row"><span class="feedback-draft-note" id="feedback-draft-note">La bozza resta salvata solo su questo dispositivo finché non la invii o la copi.</span><button class="feedback-clear" type="button" id="feedback-clear">Cancella bozza</button></div>
-</form></div></section><section class="view" id="legal"><button class="pdq-back" type="button" data-back="1">← Indietro</button><p class="legal-eyebrow">Trasparenza, senza giri di parole</p><h1 class="page-title">⚖️ Privacy e Termini</h1><p class="desc">DaQuiDex è gratuita per tutti. Qui trovi, in italiano semplice, come vengono trattati i tuoi dati, le regole d’uso dell’app e la dicitura sull’app non ufficiale Pokémon.</p><p class="legal-updated">Ultimo aggiornamento: 15 dicembre 2026 · Versione app 2026.12.15.61</p><div class="legal-jump"><button type="button" data-legal-target="legal-unofficial">App non ufficiale</button><button type="button" data-legal-target="legal-privacy">Privacy</button><button type="button" data-legal-target="legal-terms">Termini d’uso</button></div>
+</form></div></section><section class="view" id="legal"><button class="pdq-back" type="button" data-back="1">← Indietro</button><p class="legal-eyebrow">Trasparenza, senza giri di parole</p><h1 class="page-title">⚖️ Privacy e Termini</h1><p class="desc">DaQuiDex è gratuita per tutti. Qui trovi, in italiano semplice, come vengono trattati i tuoi dati, le regole d’uso dell’app e la dicitura sull’app non ufficiale Pokémon.</p><p class="legal-updated">Ultimo aggiornamento: 15 dicembre 2026 · Versione app 2026.12.15.62</p><div class="legal-jump"><button type="button" data-legal-target="legal-unofficial">App non ufficiale</button><button type="button" data-legal-target="legal-privacy">Privacy</button><button type="button" data-legal-target="legal-terms">Termini d’uso</button></div>
 <div class="legal-card legal-unofficial" id="legal-unofficial"><h2>⭐ App non ufficiale Pokémon</h2><p><strong>DaQuiDex è un progetto indipendente e non ufficiale.</strong> Non è affiliato, approvato, sponsorizzato o in alcun modo collegato a Nintendo, Creatures Inc., GAME FREAK inc. o The Pokémon Company.</p><p>Pokémon, i nomi dei Pokémon, i nomi dei set e degli altri prodotti, i marchi, le immagini delle carte e gli altri contenuti protetti appartengono ai rispettivi proprietari. In DaQuiDex sono mostrati solo in modo descrittivo, per permetterti di riconoscere, organizzare e tenere sotto controllo la <strong>tua collezione personale</strong>.</p><p>DaQuiDex non vende carte Pokémon e non è un negozio ufficiale: è uno strumento gratuito per collezionisti, creato da Emanuele Raffa nell’ambito del progetto PARTO DA QUI.</p></div>
 <div class="legal-card" id="legal-privacy"><h2>🔒 Privacy</h2>
 <h3>Chi tratta i tuoi dati</h3><p>DaQuiDex è un progetto personale di <strong>Emanuele Raffa</strong> (PARTO DA QUI). Per qualsiasi domanda sulla privacy, o per esercitare i tuoi diritti, puoi scrivere a <a href="mailto:emanueleraffa@icloud.com">emanueleraffa@icloud.com</a>. Non vengono raccolti dati per pubblicità mirata e i tuoi dati non vengono venduti.</p>
@@ -4100,7 +4100,7 @@ async function refreshWishlistPrices(force=false){
   if(changed){renderWishlist();renderStats()}
 }
 function scheduleWishlistPrices(){clearTimeout(_wishPriceTimer);_wishPriceTimer=setTimeout(()=>refreshWishlistPrices(),700)}
-const _renderWishlist=renderWishlist;let wishlistShown=120;
+const _renderWishlist=renderWishlist;let wishlistShown=60;
 renderWishlist=function(){
   const el=document.getElementById('wishlist-list');if(!el){_renderWishlist();return}
   if(!wishlist.length){_renderWishlist();return}
@@ -4112,7 +4112,7 @@ renderWishlist=function(){
   scheduleWishlistPrices();
 };
 document.getElementById('wishlist-list')?.addEventListener('click',e=>{
-  if(e.target.closest('[data-wishlist-more]')){wishlistShown+=120;renderWishlist();return}
+  if(e.target.closest('[data-wishlist-more]')){wishlistShown+=60;renderWishlist();return}
   const seen=e.target.closest('[data-wish-alert-seen]');if(seen)markWishAlertSeen(seen.dataset.wishAlertSeen);
 });
 document.getElementById('home-stats')?.addEventListener('click',e=>{
@@ -4141,7 +4141,7 @@ renderStats=function(){
     +'</div>'+(priced<collection.length?'<div class="price nd" style="margin-top:8px">Valore calcolato su '+priced+' di '+collection.length+' voci con prezzo disponibile.</div>':'')+'</div></div>':wishlistAlertsHTML()+valueHistoryHTML();
 };
 // --- collezione raggruppata per set ---
-const collapsedSets=new Set();let collectionShown=120;
+const collapsedSets=new Set();let collectionShown=60;
 
 /* Selettore variante evidente su ogni carta salvata: solo varianti
  * documentate dal catalogo (Standard/Holo/Reverse e altre). Le opzioni
@@ -4192,8 +4192,10 @@ function _runVariantQueue(){
     const job=_variantQueue.shift();_variantQueueRunning++;
     fetchCardDetail(job.lang,job.id).then(d=>{
       _variantOptionsCache.set(job.key,{detail:d,variants:extractVariants(d)});
+      if(!document.getElementById('collection')?.classList.contains('active')&&!document.querySelector('.modal-backdrop.open'))return;
+      const _byEntry=new Map(collection.map(x=>[x.entryKey,x]));
       document.querySelectorAll('[data-variant-actions-entry]').forEach(box=>{
-        const entry=collection.find(x=>x.entryKey===box.dataset.variantActionsEntry);
+        const entry=_byEntry.get(box.dataset.variantActionsEntry);
         if(entry&&((entry.language||'it')+'::'+entry.cardId)===job.key){
           const wrap=document.createElement('div');wrap.innerHTML=variantActionButtonsHTML(entry);
           box.replaceWith(wrap.firstElementChild);
@@ -4359,14 +4361,14 @@ renderCollection=function(){
   queueVariantSelectors(t);
 };
 document.getElementById('collection-list').addEventListener('click',e=>{
-  if(e.target.closest('[data-collection-more]')){collectionShown+=120;renderCollection();return}
+  if(e.target.closest('[data-collection-more]')){collectionShown+=60;renderCollection();return}
   const miss=e.target.closest('[data-missing]');
   if(miss){const [lang,setId]=miss.dataset.missing.split('::');openMissing(lang,setId);return}
   const h=e.target.closest('[data-set-toggle]');if(!h)return;
   const name=h.dataset.setToggle;collapsedSets.has(name)?collapsedSets.delete(name):collapsedSets.add(name);renderCollection();
 });
-document.getElementById('set-filter')?.addEventListener('change',()=>{collectionShown=120;renderCollection()});
-document.getElementById('sort-mode')?.addEventListener('change',()=>{collectionShown=120;renderCollection()});
+document.getElementById('set-filter')?.addEventListener('change',()=>{collectionShown=60;renderCollection()});
+document.getElementById('sort-mode')?.addEventListener('change',()=>{collectionShown=60;renderCollection()});
 // --- dettagli con prezzo ---
 const _openCardInfo=openCardInfo;
 openCardInfo=async function(lang,id,name){
@@ -8303,7 +8305,7 @@ function appUpdateChanged(baseline,current){
 }
 /* NEWS-PURE-END */
 const NEWS_KEY='daqu dex_news_v1',NEWS_SETTINGS_KEY='daqu dex_settings_v1';
-const APP_VERSION='2026.12.15.61';
+const APP_VERSION='2026.12.15.62';
 /* Prodotti sigillati (box, ETB, buste): nessuna fonte gratuita affidabile trovata.
    Struttura pronta: quando ci sarà una fonte stabile, i prodotti andranno qui
    come {name,date,note} e compariranno nella sezione Novità senza altre modifiche. */
@@ -8627,7 +8629,7 @@ async function enrichExpansionMeta(setId,cards,priorityCount){
   try{await Promise.all(Array.from({length:Math.min(4,ordered.length)},worker))}
   finally{_expMetaPending.delete(setId);expPersistCardMeta(setId);if(expDetailSetId===setId)renderExpansionDetail(true)}
 }
-let expDetailShown=60;
+let expDetailShown=48;
 function expOwnedVariantMap(setId,index){
   const map=new Map();
   collection.forEach(i=>{
@@ -8735,15 +8737,15 @@ function renderExpansionDetail(keepScroll){
   if(keepScroll&&_scrollY)window.scrollTo(0,_scrollY);
 }
 document.getElementById('exp-detail-back')?.addEventListener('click',()=>showView('expansions'));
-let _expDetailTimer=null;document.getElementById('exp-detail-search')?.addEventListener('input',e=>{expDetailQuery=e.target.value;expDetailShown=60;clearTimeout(_expDetailTimer);_expDetailTimer=setTimeout(renderExpansionDetail,140)});
+let _expDetailTimer=null;document.getElementById('exp-detail-search')?.addEventListener('input',e=>{expDetailQuery=e.target.value;expDetailShown=48;clearTimeout(_expDetailTimer);_expDetailTimer=setTimeout(renderExpansionDetail,140)});
 document.getElementById('exp-detail-filters')?.addEventListener('click',e=>{
   const b=e.target.closest('[data-exp-detail-filter]');if(!b)return;
-  expDetailFilter=b.dataset.expDetailFilter;expDetailShown=60;
+  expDetailFilter=b.dataset.expDetailFilter;expDetailShown=48;
   document.querySelectorAll('#exp-detail-filters button').forEach(x=>x.classList.toggle('active',x===b));
   renderExpansionDetail();
 });
 document.getElementById('exp-detail-cards')?.addEventListener('click',async e=>{
-  if(e.target.closest('[data-exp-more]')){expDetailShown+=60;renderExpansionDetail();return}
+  if(e.target.closest('[data-exp-more]')){expDetailShown+=48;renderExpansionDetail();return}
   const wish=e.target.closest('[data-exp-wish]');
   if(wish){
     const id=wish.dataset.expWish,wishId='it::'+id;
@@ -13153,4 +13155,138 @@ select{max-width:100%;text-overflow:ellipsis}
 }
 @media (min-width:900px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
+
+<style id="fluid-62">
+/* ===== Fluidità v62: scroll, pagine, tap, pannelli (solo transform/opacity) ===== */
+:root{--dq-ease:cubic-bezier(.22,.61,.36,1);--dq-fast:.14s;--dq-med:.22s}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
+button,a,[role="button"],input,select,textarea{touch-action:manipulation}
+button,a{-webkit-tap-highlight-color:transparent}
+/* Scroll: inerzia iOS, contenimento nei pannelli, niente catene di scroll */
+.modal,.live-scan,.live-scan-queue,.adv-table-wrap,.cam-session{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable}
+/* Header sticky + barra inferiore: blur leggero, fondo più opaco (il blur forte
+   sopra contenuto che scorre è la prima causa di scatti su iOS/Android) */
+header{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:linear-gradient(180deg,rgba(16,18,22,.96),rgba(16,18,22,.88) 72%,rgba(16,18,22,.55))}
+.bottom{backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);background:rgba(20,22,27,.94)}
+.hero-tile{backdrop-filter:none;-webkit-backdrop-filter:none}
+/* Cambio pagina: breve, GPU, mai bloccante */
+.view.active{animation:dqViewIn var(--dq-med) var(--dq-ease) both}
+@keyframes dqViewIn{from{opacity:0;transform:translate3d(0,6px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.hero-tile{animation-duration:.34s}
+.hero-tile:nth-child(2){animation-delay:.02s}.hero-tile:nth-child(3){animation-delay:.04s}
+.hero-tile:nth-child(4){animation-delay:.06s}.hero-tile:nth-child(5){animation-delay:.08s}
+.hero-tile:nth-child(6){animation-delay:.10s}.hero-tile:nth-child(7){animation-delay:.12s}
+/* Riflesso hero: transform invece di left (niente layout a ogni frame) */
+.hero .scan-cta::after{animation:dqShine 4.8s ease-in-out infinite}
+@keyframes dqShine{0%,58%{transform:translate3d(0,0,0) skewX(-18deg)}82%,100%{transform:translate3d(420%,0,0) skewX(-18deg)}}
+/* Durante lo scroll e a scheda nascosta: pausa animazioni infinite */
+body.dq-scrolling .hero::before,body.dq-scrolling .hero .scan-cta::after,
+body.dq-hidden .hero::before,body.dq-hidden .hero .scan-cta::after{animation-play-state:paused}
+/* Tap: feedback immediato, solo transform/opacity/colore */
+button{transition:transform var(--dq-fast) var(--dq-ease),opacity var(--dq-fast) ease,background-color var(--dq-fast) ease,border-color var(--dq-fast) ease,color var(--dq-fast) ease}
+button:active{transform:scale(.97)}
+.nav button{transition:transform var(--dq-fast) var(--dq-ease),background-color var(--dq-fast) ease,color var(--dq-fast) ease}
+.nav button:active{transform:scale(.94)}
+.nav button span{transition:transform var(--dq-med) var(--dq-ease)}
+.nav button.active span{transform:translate3d(0,-1px,0) scale(1.06)}
+.card,.exp-card,.hero-tile,.candidate{transition:transform var(--dq-fast) var(--dq-ease),border-color var(--dq-fast) ease}
+.exp-card:active,.candidate:active{transform:scale(.985)}
+.variant-chip,.exp-chips button,.value-range button{transition:transform var(--dq-fast) var(--dq-ease),background-color var(--dq-fast) ease,color var(--dq-fast) ease,border-color var(--dq-fast) ease}
+.variant-chip:active{transform:scale(.95)}
+/* Pannelli e modali: entrata dal basso con transform/opacity */
+.modal-backdrop.open .modal,.modal-backdrop:not([hidden]) .modal{animation:dqSheetIn .26s var(--dq-ease) both}
+@keyframes dqSheetIn{from{opacity:0;transform:translate3d(0,18px,0) scale(.99)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+/* Griglie lunghe: salta paint fuori schermo, altezza stimata vicina al vero
+   per non far saltare la barra di scroll */
+.card{content-visibility:auto;contain-intrinsic-size:auto 410px}
+.exp-card{content-visibility:auto;contain-intrinsic-size:auto 300px}
+.candidate,.sg-card,.rel-row,.shop-card,.ach-card{content-visibility:auto;contain-intrinsic-size:auto 320px}
+/* Barre di progresso: transizione breve */
+[class*="progress"]>*,[class*="bar-fill"],.tutorial-progress i{transition-duration:.25s}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .view.active,.hero-tile,.modal-backdrop .modal{animation:none!important}
+  button:active,.nav button:active,.exp-card:active,.candidate:active,.variant-chip:active{transform:none!important}
+}
+</style>
+<script id="fluid-62-js">
+/* Fluidità v62: il tap risponde subito, il render pesante parte al frame dopo;
+   lavoro non visibile (varianti, immagini fallback) differito e vicino allo schermo. */
+(function(){
+  'use strict';
+  var reduceMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* 1) Cambio pagina: feedback nav immediato, render coalescente nel frame dopo */
+  if(typeof showView==='function'){
+    var _showView=showView,_pending=null,_raf=0;
+    showView=function(name,fromBack){
+      if(typeof views==='undefined'||!views.includes(name))return _showView(name,fromBack);
+      document.querySelectorAll('.nav button').forEach(function(x){
+        var a=x.dataset.view===name;x.classList.toggle('active',a);
+        if(a)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');
+      });
+      _pending=[name,fromBack];
+      if(_raf)return;
+      _raf=requestAnimationFrame(function(){
+        _raf=0;var p=_pending;_pending=null;
+        if(p)_showView(p[0],p[1]);
+      });
+    };
+  }
+  /* 2) Selettori variante: dopo il primo paint, in idle, max 6; al tap si carica quella carta */
+  if(typeof queueVariantSelectors==='function'){
+    var _queueVariantSelectors=queueVariantSelectors,_vqTimer=0,_vqRoot=null;
+    queueVariantSelectors=function(root,limit){
+      _vqRoot=root||_vqRoot;
+      if(_vqTimer)return;
+      var run=function(){
+        _vqTimer=0;
+        if(document.body.classList.contains('dq-scrolling')){_vqTimer=setTimeout(run,300);return}
+        var root=_vqRoot;_vqRoot=null;
+        if(root&&root.isConnected&&!root.closest('.view:not(.active)'))
+          _queueVariantSelectors(root,Math.min(limit||6,6));
+      };
+      if('requestIdleCallback' in window)_vqTimer=requestIdleCallback(run,{timeout:1500});
+      else _vqTimer=setTimeout(run,250);
+    };
+  }
+  /* 3) Immagini fallback: risolvi solo quelle vicine allo schermo */
+  if(typeof queueCardImageFallbacks==='function'&&'IntersectionObserver' in window){
+    var _queueCardImageFallbacks=queueCardImageFallbacks;
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){io.unobserve(en.target);_queueCardImageFallbacks(en.target.parentElement||en.target)}
+      });
+    },{rootMargin:'600px 0px'});
+    queueCardImageFallbacks=function(root){
+      var scope=root||document;
+      var imgs=scope.matches&&scope.matches('img[data-fallback-card]')?[scope]:scope.querySelectorAll('img[data-fallback-card]:not([data-fallback-queued])');
+      imgs.forEach(function(img){
+        img.decoding='async';img.loading='lazy';
+        if(img.dataset.fallbackQueued)return;
+        if(img.getAttribute('src')&&!(img.complete&&img.naturalWidth===0))return;
+        io.observe(img);
+      });
+    };
+  }
+  /* 4) Immagini già in pagina: decoding async, lazy fuori dalla hero */
+  document.querySelectorAll('img').forEach(function(img){
+    img.decoding='async';
+    if(!img.closest('.hero')&&!img.closest('header'))img.loading='lazy';
+  });
+  /* 5) Pausa animazioni infinite durante scroll e a scheda nascosta */
+  var scrollTick=false,scrollEnd=0;
+  window.addEventListener('scroll',function(){
+    if(!scrollTick){scrollTick=true;requestAnimationFrame(function(){
+      document.body.classList.add('dq-scrolling');scrollTick=false;
+    })}
+    clearTimeout(scrollEnd);
+    scrollEnd=setTimeout(function(){document.body.classList.remove('dq-scrolling')},140);
+  },{passive:true});
+  document.addEventListener('visibilitychange',function(){
+    document.body.classList.toggle('dq-hidden',document.hidden);
+  });
+  window.__dqFluid62={reduceMotion:!!reduceMotion};
+})();
+</script>
 </body></html>
