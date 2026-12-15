@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101216"><meta name="description" content="DaQuiDex: organizza la tua collezione Pokémon."><meta name="daquidex-version" content="2026.12.15.49"><link rel="manifest" href="manifest.webmanifest"><link rel="preconnect" href="https://api.tcgdex.net" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://assets.tcgdex.net"><link rel="dns-prefetch" href="https://aajejgsxngaeeejjloql.supabase.co"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DaQuiDex"><meta name="application-name" content="DaQuiDex"><title>DaQuiDex — La tua collezione Pokémon</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101216"><meta name="description" content="DaQuiDex: organizza la tua collezione Pokémon."><meta name="daquidex-version" content="2026.12.15.51"><link rel="manifest" href="manifest.webmanifest"><link rel="preconnect" href="https://api.tcgdex.net" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://assets.tcgdex.net"><link rel="dns-prefetch" href="https://aajejgsxngaeeejjloql.supabase.co"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DaQuiDex"><meta name="application-name" content="DaQuiDex"><title>DaQuiDex — La tua collezione Pokémon</title>
 <style>
 :root{color-scheme:dark;--bg:#17191d;--surface:#22252b;--raised:#2b3038;--line:#3b414c;--yellow:#ffda45;--text:#f7f7f4;--muted:#a5aab4;--danger:#ff8585}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.app{width:min(100%,700px);margin:auto;padding:0 17px calc(100px + env(safe-area-inset-bottom))}header{display:flex;align-items:center;justify-content:space-between;padding:22px 0 18px}.brand{font-size:25px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--yellow)}.avatar{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--yellow);font-size:19px}.view{display:none}.view.active{display:block}.eyebrow{font-size:11px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase;color:var(--yellow)}.hero{position:relative;overflow:hidden;padding:24px;border:1px solid #51482b;border-radius:22px;background:linear-gradient(135deg,#393426,#25272d)}.hero:after{content:"◉";position:absolute;right:-8px;top:-15px;font-size:145px;color:#ffda4510}.hero h1{position:relative;max-width:360px;margin:12px 0 9px;font-size:30px;line-height:1.1;letter-spacing:-.8px}.hero p{position:relative;max-width:350px;margin:0;color:#c4c6cc;font-size:14px;line-height:1.55}.primary{margin-top:17px;padding:13px 17px;border:0;border-radius:12px;background:var(--yellow);color:#17191d;font-weight:850}.head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 13px}.head h2{margin:0;font-size:18px}.head small{color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat{padding:17px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.stat-label{font-size:12px;color:var(--muted)}.stat-value{margin-top:8px;font-size:25px;font-weight:850}.accent{color:var(--yellow)}.page-title{margin:13px 0 7px;font-size:27px;letter-spacing:-.6px}.desc{margin:0 0 19px;color:var(--muted);font-size:14px;line-height:1.5}.search,.control{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text);outline:none}.search:focus,.control:focus{border-color:var(--yellow)}.field-label{display:block;margin:14px 0 7px;color:var(--muted);font-size:12px;font-weight:750}.hint,.status{margin:13px 0;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:13px;line-height:1.5}.status.error{color:var(--danger);border-color:#754747}.results,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}.card{min-width:0;padding:11px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}.image-wrap{position:relative;width:100%;height:180px;border-radius:9px;overflow:hidden;background:#191b20}.card img{display:block;width:100%;height:100%;object-fit:contain;border-radius:9px;background:#191b20}.image-fallback{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px;text-align:center;color:var(--muted);background:linear-gradient(145deg,#292d35,#1c1f25)}.image-fallback[hidden]{display:none}.image-fallback span:first-child{font-size:34px}.image-fallback span:last-child{font-size:11px;line-height:1.35}.card-name{margin:9px 0 4px;font-size:13px;font-weight:800;line-height:1.3}.card-meta{min-height:29px;color:var(--muted);font-size:11px;line-height:1.35}.card button,.qty button{width:100%;margin-top:9px;padding:10px;border:0;border-radius:10px;background:var(--yellow);color:#17191d;font-size:12px;font-weight:850}.card button.secondary{background:#414650;color:#fff}.card .variant-panel{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.language-choice{width:100%;margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-size:12px}.match-row{margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised)}.match-name{font-size:12px;font-weight:750}.match-name span{color:var(--muted);font-weight:400}.match-row button{margin-top:7px}.variant-note{margin:7px 0;color:var(--muted);font-size:11px;line-height:1.4}.qty{display:flex;align-items:center;gap:8px;margin-top:9px}.qty button{width:36px;margin:0;padding:8px}.qty span{flex:1;text-align:center;font-weight:800}.empty{padding:25px 17px;text-align:center;border:1px dashed #4b515d;border-radius:17px;background:var(--surface)}.empty-icon{font-size:35px;margin-bottom:8px}.empty h3{margin:0 0 7px;font-size:16px}.empty p{max-width:350px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.55}.bottom{position:fixed;z-index:5;right:0;bottom:0;left:0;padding:9px 8px calc(9px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#1c1e23f7;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.nav{display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,700px);margin:auto}.nav button{padding:5px 2px;border:0;background:none;color:var(--muted);font-size:11px}.nav button span{display:block;margin-bottom:4px;font-size:20px}.nav button.active{color:var(--yellow);font-weight:850}.footer{text-align:center;color:#777e89;font-size:11px;margin:25px 0 0}.small-button{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-size:12px}@media(min-width:560px){.results,.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.image-wrap{height:205px}}
 
@@ -1120,6 +1120,12 @@ button,label.big-btn,.pdq-follow,.support-amount,.support-free{
 .live-scan-readout{background:rgba(10,11,14,.82);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .candidate{border-color:transparent}
 .candidate:hover,.candidate:focus-visible{border-color:rgba(255,210,63,.58)}
+/* Screenshot Sewaddle 2026-12-15: la carta esatta c'era già tra i
+ * candidati ma non si capiva che fosse trovata. Evidenza inequivocabile. */
+.candidate.exact-found{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,210,63,.28),0 14px 34px rgba(0,0,0,.42);background:linear-gradient(165deg,rgba(255,210,63,.13),rgba(255,210,63,.03) 55%),var(--card,#1d2026)}
+.exact-found-badge{display:block;margin:2px 0 10px;padding:8px 10px;border-radius:999px;background:var(--yellow);color:#17130a;font-weight:900;font-size:13px;text-align:center;letter-spacing:.02em}
+.live-candidate.exact-found{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,210,63,.25)}
+.live-candidate .exact-found-badge{margin:0 0 6px;padding:5px 8px;font-size:11.5px}
 
 /* Obiettivi, sealed, gradate, statistiche */
 .ach-badge{border-radius:21px}
@@ -1556,7 +1562,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="shop-places" id="shops-places" aria-live="polite"></div><div class="status" id="shops-status" aria-live="polite">Scrivi una città o un CAP e tocca “Cerca negozi”.</div>
 <div class="shop-filters" id="shops-filters" hidden><button type="button" data-shop-filter="all" class="active">Tutti</button><button type="button" data-shop-filter="pokemon">Pokémon / carte</button><button type="button" data-shop-filter="comics">Fumetterie</button><button type="button" data-shop-filter="games">Giochi</button><button type="button" data-shop-filter="toys">Giocattoli</button><button type="button" data-shop-filter="media">Elettronica / media</button></div>
 <div class="shop-list" id="shops-list"></div><p class="shop-note">Fonte gratuita: © OpenStreetMap contributors (ODbL), tramite Nominatim, Overpass e Photon. I negozi sono quelli mappati dalla comunità OpenStreetMap come rivenditori Pokémon/carte, fumetterie, negozi di giochi o giocattoli: la presenza in lista non garantisce che abbiano prodotti Pokémon disponibili in questo momento.</p></section><section class="view" id="expansion-detail"><button class="exp-back" type="button" id="exp-detail-back">← Espansioni</button><div id="exp-detail-head"></div><div class="exp-controls"><input class="search" id="exp-detail-search" type="search" placeholder="Cerca una carta nel set" autocomplete="off" aria-label="Cerca una carta nel set"></div><div class="exp-chips" id="exp-detail-filters"><button type="button" data-exp-detail-filter="all" class="active">Tutte</button><button type="button" data-exp-detail-filter="owned">Possedute</button><button type="button" data-exp-detail-filter="missing">Mancanti</button></div><div class="status" id="exp-detail-status" aria-live="polite"></div><div id="exp-detail-cards"></div></section>
-<section class="view" id="scan"><h1 class="page-title">Scansiona una carta</h1><p class="desc">Scanner intelligente: rilevo carta e angoli, correggo la prospettiva, leggo nome/numero/codice set (anche giapponese e cinese), confronto l’illustrazione con il catalogo e ti mostro affidabilità separate per carta, espansione, stampa, lingua e variante. Ti mostro i candidati: tocca la carta giusta, scegli la variante (normale, holo, reverse…) ed entra direttamente nella collezione.</p><button class="rarity-scan-link" type="button" data-view="rarity-guide">⭐ Holo, reverse o full art?<small>Guida rapida: simbolo di rarità, numero secret e trucco per distinguere le varianti inclinando la carta alla luce.</small></button><div class="scan-box"><video id="scan-video" playsinline muted hidden></video><img id="scan-preview" alt="Foto della carta" hidden><label class="big-btn scan-main" for="scan-camera">📷 Scatta foto alla carta</label><input class="file-input" type="file" id="scan-camera" accept="image/*" capture="environment"><label class="big-btn alt" for="scan-file">🖼️ Scegli dalla galleria</label><input class="file-input" type="file" id="scan-file" accept="image/*"><button class="big-btn" id="scan-live-open" type="button">🎥 Scan live continuo</button><div class="scan-help">Fotocamera nell’app: metti una carta alla volta nella cornice, la leggo da solo senza scattare e la metto in coda. Confermi candidato e variante, poi passi alla prossima. Massimo 30 carte per sessione, con pausa quando vuoi.</div><button class="big-btn" id="scan-session-open" type="button">📷 Scatta fino a 30 foto</button><div class="scan-help">Apri la fotocamera nell’app, scatta le carte una dopo l’altra senza uscire, poi tocca “Fine”: le sistemo in coda nel set e nella numerazione giusta, chiedendoti conferma per ognuna.</div><label class="big-btn alt" for="scan-batch-file">🖼️ Carica più foto (max 30)</label><input class="file-input" type="file" id="scan-batch-file" accept="image/*" multiple><div class="scan-help">Puoi selezionare fino a 30 foto insieme dalla galleria. Le leggo una alla volta e ti chiedo sempre conferma prima di aggiungere ogni carta.</div><button class="big-btn alt" id="scan-start" type="button">Prova fotocamera live</button><button class="big-btn" id="scan-shoot" type="button" hidden>Scatta e riconosci</button><div class="scan-help">Tocca “Scatta foto alla carta”: si apre la fotocamera del telefono.</div><div class="status" id="scan-status" aria-live="polite">Consiglio: carta dritta e intera nella foto, luce buona senza riflessi, nome e numero ben visibili. Leggo nome, numero, codice set e simbolo di rarità con più controlli e ti mostro perché ho scelto ogni candidato. Holo o reverse da una foto ferma è solo un suggerimento: conferma inclinando la carta alla luce.</div></div><div class="batch-panel" id="scan-batch-panel" hidden aria-live="polite"></div><div class="head"><h2>Non la riconosce?</h2><small>inserisci a mano</small></div><label class="field-label" for="scan-name">Nome carta</label><input class="search" id="scan-name" placeholder="Es. Pikachu"><label class="field-label" for="scan-number">Numero (es. 025/165 o TG12)</label><input class="search" id="scan-number" placeholder="Es. 025/165"><button class="big-btn alt" id="scan-manual">Cerca candidati</button><div class="head"><h2>Candidati</h2><small>tocca la carta giusta</small></div><div class="results" id="scan-results"></div></section>
+<section class="view" id="scan"><h1 class="page-title">Scansiona una carta</h1><p class="desc">Scanner intelligente: rilevo carta e angoli, correggo la prospettiva, leggo nome/numero/codice set (anche giapponese e cinese), confronto l’illustrazione con il catalogo e ti mostro affidabilità separate per carta, espansione, stampa, lingua e variante. Ti mostro i candidati: tocca la carta giusta, scegli la variante (normale, holo, reverse…) ed entra direttamente nella collezione.</p><button class="rarity-scan-link" type="button" data-view="rarity-guide">⭐ Holo, reverse o full art?<small>Guida rapida: simbolo di rarità, numero secret e trucco per distinguere le varianti inclinando la carta alla luce.</small></button><div class="scan-box"><video id="scan-video" playsinline muted hidden></video><img id="scan-preview" alt="Foto della carta" hidden><label class="big-btn scan-main" for="scan-camera">📷 Scatta foto alla carta</label><input class="file-input" type="file" id="scan-camera" accept="image/*" capture="environment"><label class="big-btn alt" for="scan-file">🖼️ Scegli dalla galleria</label><input class="file-input" type="file" id="scan-file" accept="image/*"><button class="big-btn" id="scan-live-open" type="button">🎥 Scan live continuo</button><div class="scan-help">Fotocamera nell’app: metti una carta alla volta nella cornice, la leggo da solo senza scattare e la metto in coda. Confermi candidato e variante, poi passi alla prossima. Massimo 30 carte per sessione, con pausa quando vuoi.</div><button class="big-btn" id="scan-session-open" type="button">📷 Scatta fino a 30 foto</button><div class="scan-help">Apri la fotocamera nell’app, scatta le carte una dopo l’altra senza uscire, poi tocca “Fine”: le sistemo in coda nel set e nella numerazione giusta, chiedendoti conferma per ognuna.</div><label class="big-btn alt" for="scan-batch-file">🖼️ Carica più foto (max 30)</label><input class="file-input" type="file" id="scan-batch-file" accept="image/*" multiple><div class="scan-help">Puoi selezionare fino a 30 foto insieme dalla galleria. Le leggo una alla volta e ti chiedo sempre conferma prima di aggiungere ogni carta.</div><button class="big-btn alt" id="scan-start" type="button">Prova fotocamera live</button><button class="big-btn" id="scan-shoot" type="button" hidden>Scatta e riconosci</button><div class="scan-help">Tocca “Scatta foto alla carta”: si apre la fotocamera del telefono.</div><div class="status" id="scan-status" aria-live="polite">Consiglio: carta dritta e intera nella foto, luce buona senza riflessi, nome e numero ben visibili. Leggo nome, numero, codice set e simbolo di rarità con più controlli e ti mostro perché ho scelto ogni candidato. Holo o reverse da una foto ferma è solo un suggerimento: conferma inclinando la carta alla luce.</div></div><div class="batch-panel" id="scan-batch-panel" hidden aria-live="polite"></div><div class="head"><h2>Non la riconosce?</h2><small>inserisci a mano</small></div><label class="field-label" for="scan-name">Nome carta</label><input class="search" id="scan-name" placeholder="Es. Pikachu"><label class="field-label" for="scan-number">Numero (es. 025/165 o TG12)</label><input class="search" id="scan-number" placeholder="Es. 025/165"><button class="big-btn alt" id="scan-manual">Cerca candidati</button><div class="head"><h2 id="scan-candidates-title">Candidati</h2><small id="scan-candidates-hint">tocca la carta giusta</small></div><div class="results" id="scan-results"></div></section>
 <section class="view" id="binders"><h1 class="page-title">Raccoglitori</h1><p class="desc">Organizza le carte in raccoglitori personali. Le carte già presenti restano nella tua collezione.</p><label class="field-label" for="binder-name">Nuovo raccoglitore</label><div class="meta-grid"><input class="search" id="binder-name" maxlength="40" placeholder="Es. Set base, Pikachu…"><button class="primary" id="create-binder" style="margin-top:0">＋ Crea</button></div><div id="binder-list" class="feature-list"></div></section>
 <section class="view" id="wishlist"><h1 class="page-title">Lista desideri</h1><p class="desc">Tieni da parte le carte che vuoi cercare o acquistare.</p><div class="hint">Aggiungi una carta dai risultati della ricerca con il pulsante “☆ Desideri”.</div><div id="wishlist-list" class="cards"></div></section>
 <section class="view" id="profile"><h1 class="page-title">Profilo</h1><p class="desc">Il tuo profilo personale e le informazioni sul progetto.</p><div class="hint auth-panel-hero" id="auth-panel" aria-labelledby="auth-title"><p class="auth-eyebrow">👤 Account gratuito</p><h2 class="auth-title" id="auth-title">Crea il tuo account o accedi</h2><p class="auth-intro" id="auth-intro"><strong>È il primo passo:</strong> con la tua email e password la raccolta è personale, separata dagli altri e sincronizzata sui tuoi dispositivi.</p><p class="subtle" id="auth-status" aria-live="polite">Controllo della sessione…</p><button type="button" class="small-button" id="auth-retry" hidden>↻ Riprova</button><div class="auth-confirmation" id="auth-confirmation" role="status" aria-live="polite" tabindex="-1" hidden><h3 id="auth-confirmation-title">📩 Controlla la tua email</h3><p id="auth-confirmation-text">Vai nella tua email e schiaccia il link o pulsante di conferma account. Controlla anche Spam o Posta indesiderata. Dopo la conferma, torna qui e accedi.</p><div class="auth-confirmation-actions"><button type="button" id="auth-confirmation-login">Ho confermato: accedi</button><button type="button" id="auth-resend-confirmation">Invia di nuovo l’email</button></div></div><label class="field-label" for="auth-email">Email</label><input class="control" id="auth-email" type="email" autocomplete="email" placeholder="nome@email.com" inputmode="email" spellcheck="false"><label class="field-label" for="auth-password">Password</label><input class="control" id="auth-password" type="password" autocomplete="current-password" minlength="8" placeholder="Almeno 8 caratteri"><div class="auth-main-actions"><button type="button" class="primary-action" id="auth-signup">✨ Crea account gratuito</button><button type="button" id="auth-login">Accedi</button></div><p class="legal-auth-note">Creando un account accetti i <button type="button" data-view="legal">Termini d’uso</button> e dichiari di aver letto la <button type="button" data-view="legal">Privacy</button> di DaQuiDex, app non ufficiale Pokémon.</p><div class="inline-actions"><button type="button" id="auth-reset">Password dimenticata?</button><button type="button" id="auth-update-password" hidden>Aggiorna password</button><button type="button" id="auth-logout" hidden>Esci</button></div><button type="button" class="small-button" id="auth-import" hidden>Importa la raccolta locale nel cloud</button><button type="button" class="small-button" id="auth-skip-import" hidden>Non importare: continua con questo account</button><div class="hint" id="cloud-sync-card" style="margin-top:12px"><strong>Sincronizzazione completa</strong><p class="subtle" id="cloud-sync-status" aria-live="polite">Accedi per sincronizzare anche prodotti sigillati, carte gradate, obiettivi, storico valore, foto profilo e dettagli di collezione e desideri.</p><button type="button" id="cloud-sync-now" style="width:100%">☁️ Sincronizza ora</button></div></div><div class="hint personal-profile-card" id="personal-profile-card"><div class="personal-profile-head"><div class="personal-avatar" aria-hidden="true"><span id="personal-avatar-initials">D</span><img id="personal-avatar-photo" alt="" hidden></div><div class="personal-profile-main"><small>Il mio profilo</small><strong id="personal-profile-name">Il mio profilo</strong><p id="personal-profile-subtitle">Aggiungi foto e informazioni per personalizzarlo.</p><div class="personal-profile-details" id="personal-profile-details"></div></div></div><p class="personal-profile-bio" id="personal-profile-bio" hidden></p><p class="personal-privacy">Tutti i campi sono facoltativi e non vengono pubblicati automaticamente: diventano visibili solo se attivi tu il profilo pubblico qui sotto e condividi il link, e solo per i campi che scegli. Se accedi, le informazioni testuali si sincronizzano con il tuo account; la foto compressa si sincronizza quando la sincronizzazione completa è attiva (vedi “Sincronizzazione completa” qui sotto), altrimenti resta su questo dispositivo.</p><button type="button" id="personal-profile-edit">Modifica profilo</button><form class="personal-profile-form" id="personal-profile-form" hidden novalidate><div class="personal-photo-row"><div class="personal-avatar small" aria-hidden="true"><span id="personal-form-initials">D</span><img id="personal-form-photo" alt="" hidden></div><div class="personal-photo-actions"><label class="personal-photo-btn" for="personal-photo-camera">📷 Scatta foto</label><input class="file-input" type="file" id="personal-photo-camera" accept="image/*" capture="user"><label class="personal-photo-btn" for="personal-photo-gallery">🖼️ Scegli foto</label><input class="file-input" type="file" id="personal-photo-gallery" accept="image/*"><button type="button" id="personal-photo-remove" hidden>Rimuovi foto</button></div></div><p class="personal-photo-note">La foto viene ritagliata al centro in formato quadrato e compressa a massimo 512 × 512 pixel, così occupa poco spazio.</p><div class="meta-grid"><div><label class="field-label" for="personal-first-name">Nome</label><input class="control" id="personal-first-name" maxlength="60" autocomplete="given-name" placeholder="Es. Emanuele"></div><div><label class="field-label" for="personal-last-name">Cognome</label><input class="control" id="personal-last-name" maxlength="60" autocomplete="family-name" placeholder="Es. Raffa"></div></div><div class="meta-grid"><div><label class="field-label" for="personal-alias">Alias / nickname</label><input class="control" id="personal-alias" maxlength="40" autocomplete="nickname" placeholder="Es. PartoDaQui"></div><div><label class="field-label" for="personal-gender">Sesso / genere</label><select class="control" id="personal-gender"><option value="">Preferisco non specificarlo ora</option><option value="male">Maschio</option><option value="female">Femmina</option><option value="other">Altro</option><option value="prefer-not-to-say">Preferisco non dirlo</option></select></div></div><div class="meta-grid"><div><label class="field-label" for="personal-city">Città</label><input class="control" id="personal-city" maxlength="80" autocomplete="address-level2" placeholder="Es. Brescia"></div><div><label class="field-label" for="personal-favorite-pokemon">Pokémon preferito</label><input class="control" id="personal-favorite-pokemon" maxlength="60" placeholder="Es. Pikachu"></div></div><label class="field-label" for="personal-instagram">Username Instagram (facoltativo)</label><input class="control" id="personal-instagram" maxlength="31" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Es. @partodaqui.it"><label class="field-label" for="personal-bio">Breve bio</label><textarea class="control" id="personal-bio" maxlength="240" rows="3" placeholder="Racconta in poche parole chi sei e cosa collezioni."></textarea><div class="inline-actions"><button type="submit" class="primary-action" id="personal-profile-save">Salva profilo</button><button type="button" id="personal-profile-cancel">Annulla</button></div></form><p class="personal-profile-status" id="personal-profile-status" aria-live="polite"></p></div><div class="hint public-profile-card" id="public-profile-card">
@@ -1630,7 +1636,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="feedback-actions"><button class="feedback-send" type="submit">✉️ Invia via email</button><div class="feedback-alt-row"><button class="feedback-alt" type="button" id="feedback-copy">📋 Copia feedback</button><button class="feedback-alt" type="button" id="feedback-share">🔗 Condividi</button></div></div>
 <p class="feedback-status" id="feedback-status" aria-live="polite"></p>
 <div class="feedback-draft-row"><span class="feedback-draft-note" id="feedback-draft-note">La bozza resta salvata solo su questo dispositivo finché non la invii o la copi.</span><button class="feedback-clear" type="button" id="feedback-clear">Cancella bozza</button></div>
-</form></div></section><section class="view" id="legal"><button class="pdq-back" type="button" data-back="1">← Indietro</button><p class="legal-eyebrow">Trasparenza, senza giri di parole</p><h1 class="page-title">⚖️ Privacy e Termini</h1><p class="desc">DaQuiDex è gratuita per tutti. Qui trovi, in italiano semplice, come vengono trattati i tuoi dati, le regole d’uso dell’app e la dicitura sull’app non ufficiale Pokémon.</p><p class="legal-updated">Ultimo aggiornamento: 15 dicembre 2026 · Versione app 2026.12.15.49</p><div class="legal-jump"><button type="button" data-legal-target="legal-unofficial">App non ufficiale</button><button type="button" data-legal-target="legal-privacy">Privacy</button><button type="button" data-legal-target="legal-terms">Termini d’uso</button></div>
+</form></div></section><section class="view" id="legal"><button class="pdq-back" type="button" data-back="1">← Indietro</button><p class="legal-eyebrow">Trasparenza, senza giri di parole</p><h1 class="page-title">⚖️ Privacy e Termini</h1><p class="desc">DaQuiDex è gratuita per tutti. Qui trovi, in italiano semplice, come vengono trattati i tuoi dati, le regole d’uso dell’app e la dicitura sull’app non ufficiale Pokémon.</p><p class="legal-updated">Ultimo aggiornamento: 15 dicembre 2026 · Versione app 2026.12.15.51</p><div class="legal-jump"><button type="button" data-legal-target="legal-unofficial">App non ufficiale</button><button type="button" data-legal-target="legal-privacy">Privacy</button><button type="button" data-legal-target="legal-terms">Termini d’uso</button></div>
 <div class="legal-card legal-unofficial" id="legal-unofficial"><h2>⭐ App non ufficiale Pokémon</h2><p><strong>DaQuiDex è un progetto indipendente e non ufficiale.</strong> Non è affiliato, approvato, sponsorizzato o in alcun modo collegato a Nintendo, Creatures Inc., GAME FREAK inc. o The Pokémon Company.</p><p>Pokémon, i nomi dei Pokémon, i nomi dei set e degli altri prodotti, i marchi, le immagini delle carte e gli altri contenuti protetti appartengono ai rispettivi proprietari. In DaQuiDex sono mostrati solo in modo descrittivo, per permetterti di riconoscere, organizzare e tenere sotto controllo la <strong>tua collezione personale</strong>.</p><p>DaQuiDex non vende carte Pokémon e non è un negozio ufficiale: è uno strumento gratuito per collezionisti, creato da Emanuele Raffa nell’ambito del progetto PARTO DA QUI.</p></div>
 <div class="legal-card" id="legal-privacy"><h2>🔒 Privacy</h2>
 <h3>Chi tratta i tuoi dati</h3><p>DaQuiDex è un progetto personale di <strong>Emanuele Raffa</strong> (PARTO DA QUI). Per qualsiasi domanda sulla privacy, o per esercitare i tuoi diritti, puoi scrivere a <a href="mailto:emanueleraffa@icloud.com">emanueleraffa@icloud.com</a>. Non vengono raccolti dati per pubblicità mirata e i tuoi dati non vengono venduti.</p>
@@ -3926,19 +3932,33 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopCamera(
   stopCamera();showPreview(URL.createObjectURL(f));recognize(f);
 }));
 function showPreview(url){if(previewURL&&previewURL.startsWith('blob:'))URL.revokeObjectURL(previewURL);previewURL=url;const img=document.getElementById('scan-preview');img.src=url;img.hidden=false}
+/* Pill sinistra testata (BASE/FASE 1/STAGE 2 e simili, tutte le lingue):
+ * NON fa parte del nome. OCR la attacca spesso al nome ("FASE1 Mega
+ * Golisopod ex", "STAGE1 ...") o la legge con 1=I/l: va tolta prima di
+ * filtro righe, pulizia e plausibilita, altrimenti la riga nome veniva
+ * scartata (conteneva "fase") o il token "1" penalizzava il nome vero.
+ * Lo stadio resta segnale separato in scanParseCornerDetails. */
+function scanStripStagePill(raw){
+  let s=String(raw||'').replace(/\s+/g,' ').trim();
+  if(!s)return s;
+  s=s.replace(/^(?:たね|1\s*進化|2\s*進化|一階進化|二階進化|1階進化|2階進化|基礎|基础|一阶进化|二阶进化|1阶进化|2阶进化|기본|1\s*진화|2\s*진화)\s*[:\-]?\s*/,'');
+  const pill=/^(?:basic|base|b[aá]sico|basis|f[a4]se|st[a4]ge|phase|niveau|est[aá]gio)\s*[- ]?\s*(?:[12]|i|l|\|)?(?=\s|$|[:\-]|[A-ZÀ-Ÿ])\s*[:\-]?\s*/i;
+  for(let i=0;i<2&&pill.test(s);i++)s=s.replace(pill,'').trim();
+  return s;
+}
 function parseOCR(text){
   const numMatch=text.match(/\b([A-Z]{0,3}\d{1,3})\s*\/\s*([A-Z]{0,3}\d{1,3})\b/i)||text.match(/\b(TG|GG|SV|RC|SWSH|SM|XY|BW|DP|HGSS|SVP)\s?(\d{1,3})\b/i);
   let number='';
   if(numMatch)number=(numMatch[1]+(numMatch[2]&&numMatch[0].includes('/')?'/'+numMatch[2]:numMatch[2]||'')).toUpperCase().replace(/\s/g,'');
-  const lines=text.split('\n').map(l=>l.replace(/[^A-Za-zÀ-ÿ0-9'& .-]/g,' ').replace(/\s+/g,' ').trim())
+  const lines=text.split('\n').map(l=>scanStripStagePill(l.replace(/[^A-Za-zÀ-ÿ0-9'& .-]/g,' ').replace(/\s+/g,' ').trim()))
     .filter(l=>l.length>=3&&(/[A-Za-zÀ-ÿ]{3}/.test(l)||/[A-Za-zÀ-ÿ]{2}[-'][A-Za-zÀ-ÿ]/.test(l)) /* Ho-Oh, Farfetch'd */
-      &&!/\b(basic|stage|fase|evolves|evolve|si evolve|pokemon|pokémon|trainer|allenatore|energia|energy|supporter|stadium|stadio|item|strumento)\b/i.test(l)
+      &&!/\b(evolves|evolve|si evolve|pokemon|pokémon|trainer|allenatore|energia|energy|supporter|stadium|stadio|item|strumento)\b/i.test(l)
       &&!/\b(peso|weight|altezza|height|kg|lbs|debolezza|weakness|resistenza|resistance|ritirata|retreat|illustratore|illustrator|danni|damage|mazzo|deck)\b/i.test(l)
       &&!/^N\.?\s*\d+/i.test(l));
   /* Non la prima riga a ogni costo: la fascia nome è in alto, ma OCR full
    * può pescare riga Pokédex/attacco. Vince la riga più plausibile. */
   const scored=lines.slice(0,8).map((l,i)=>{
-    const cand=l.replace(/^(basic|base|fase\s*\d|stage\s*\d)\s+/i,'').replace(/\b(HP|PS|PV)\b.*$/i,'').trim();
+    const cand=scanStripStagePill(l).replace(/\b(HP|PS|PV)\b.*$/i,'').trim();
     const plaus=(typeof scanNamePlausibility==='function')?scanNamePlausibility(cand):0.5;
     return{cand,score:plaus*10-i*0.7+(/[A-ZÀ-Ÿ]/.test(cand)?0.4:0)};
   }).sort((a,b)=>b.score-a.score);
@@ -4007,20 +4027,38 @@ async function findCandidates(name,number,seq,readExtra){
     if(nameInput)nameInput.value=read.name;
     if(lastScanRead)lastScanRead.name=read.name;
   }
+  if(list.length&&scanApplyExactCandidateNumber(read,list)){
+    const numberInput=document.getElementById('scan-number');
+    if(numberInput)numberInput.value=read.number;
+    if(lastScanRead)lastScanRead.number=read.number;
+  }
+  const exactFound=list.length?scanExactFoundCandidate(read,list):null;
+  const exactLabel=exactFound?scanExactFoundLabel(read,list):'';
+  scanPaintCandidatesTitle(exactLabel);
   if(!list.length){
     scanStatus('Nessun candidato trovato. Controlla nome/numero qui sotto o usa la ricerca normale.');
     box.innerHTML='<div class="empty"><div class="empty-icon">🤔</div><h3>Nessun candidato sicuro</h3><p>Correggi nome o numero e tocca “Cerca candidati”. Non aggiungo nulla in automatico.</p></div>';
     return;
   }
-  scanStatus(batchConfidenceLabel(read,list)
+  scanStatus(exactLabel
+    ?exactLabel+'. Tocca la carta evidenziata: poi scegli la variante e viene aggiunta alla collezione.'
+    :batchConfidenceLabel(read,list)
     +(read.confidence?' · OCR '+read.confidence+'% · '+read.passes+' letture':'')
     +'. Tocca la carta giusta: poi scegli la variante e viene aggiunta alla collezione.');
-  box.innerHTML=list.map(c=>'<article class="card candidate" data-scan-add="'+escapeHTML(c._lang)+'::'+escapeHTML(c.id)+'">'
+  box.innerHTML=list.map(c=>{
+    const isExact=!!exactFound&&c===exactFound;
+    return '<article class="card candidate'+(isExact?' exact-found':'')+'" data-scan-add="'+escapeHTML(c._lang)+'::'+escapeHTML(c.id)+'">'
+    +(isExact?'<span class="exact-found-badge">✅ Carta trovata</span>':'')
     +imageMarkup(cardImage(c),c.name,c.id)+'<div class="card-name">'+escapeHTML(c.name)+'</div>'
-    +'<div class="card-meta">'+escapeHTML(languageName(c._lang))+(c.localId?' · N. '+escapeHTML(c.localId):'')
-    +'<br>Set: '+escapeHTML(c._setId||String(c.id).slice(0,String(c.id).lastIndexOf('-'))||c.id)
+    +'<div class="card-meta">'+escapeHTML(languageName(c._lang))
+    +(c.localId?' · N. '+escapeHTML(isExact?scanFormatCollectorNumber(c,read):c.localId):'')
+    +'<br>Set: '+escapeHTML(isExact&&read.printedSetCode
+      ?String(read.printedSetCode).toUpperCase()+' ('+scanCandidateSetId(c)+')'
+      :(c._setId||String(c.id).slice(0,String(c.id).lastIndexOf('-'))||c.id))
     +(c._reasons?.length?'<br>✓ '+escapeHTML(c._reasons.join(' · ')):'')
-    +'</div>'+(window.smartConfidenceHTML?smartConfidenceHTML(c,read,list):'')+'<button type="button">Scegli questa carta</button></article>').join('');
+    +'</div>'+(window.smartConfidenceHTML?smartConfidenceHTML(c,read,list):'')
+    +'<button type="button">'+(isExact?'✅ Aggiungi questa carta':'Scegli questa carta')+'</button></article>';
+  }).join('');
 }
 
 // ===== SCELTA VARIANTE DOPO LO SCAN =====
@@ -4057,6 +4095,7 @@ function addScanVariants(lang,id,d,items){
     closeModal();
     scanStatus('✓ '+(d.name||'Carta')+' aggiunta alla collezione: '+added.join(' + ')+'. Scansiona la prossima!');
     document.getElementById('scan-results').innerHTML='';
+    scanPaintCandidatesTitle('');
     document.getElementById('scan-preview').hidden=true;
     return true;
   }finally{scanAdding=false}
@@ -4216,9 +4255,9 @@ function scanStripEdgeGarbage(words){
   return out;
 }
 function scanCleanName(raw){
-  let name=String(raw||'')
+  let name=scanStripStagePill(String(raw||'')
     .replace(/[|]/g,'I').replace(/[“”«»]/g,'').replace(/\s+/g,' ').trim()
-    .replace(/^(basic|base|fase\s*\d|stage\s*\d|megaevoluzione|mega evolution)\s+/i,'')
+    .replace(/^(megaevoluzione|mega evolution)\s+/i,''))
     .replace(/\b(HP|PS)\s*\d+.*$/i,'')
     .replace(/\b\d{2,3}\s*(HP|PS)\b.*$/i,'')
     .replace(/\s+\d{2,3}$/,'')
@@ -4230,7 +4269,7 @@ function scanCleanName(raw){
     .replace(/\brn(?=[a-z])/g,'m')
     .replace(/([a-zà-ÿ]{4,})ex\b/g,'$1 ex').replace(/\bEx\b/g,'ex').replace(/\bEX\b/g,'ex').replace(/\bGX\b/g,'GX').replace(/\bVmax\b/gi,'VMAX')
     .replace(/\bVstar\b/gi,'VSTAR').replace(/\bVunion\b/gi,'V-UNION');
-  const stop=/^(pokemon|pokémon|trainer|allenatore|energia|energy|supporter|supporto|aiuto|stadium|stadio|item|strumento|basic|base|stage|fase)$/i;
+  const stop=/^(pokemon|pokémon|trainer|allenatore|energia|energy|supporter|supporto|aiuto|stadium|stadio|item|strumento|basic|base|b[aá]sico|basis|stage|fase|phase|niveau|est[aá]gio|[12])$/i;
   const words=scanStripEdgeGarbage(name.split(' ').filter(w=>w&&!stop.test(w)));
   /* Tieni fino a 4 parole: nomi con forme/suffissi (es. "Mega Charizard X ex") */
   return words.slice(0,5).join(' ').trim(); /* 5: "Allenamento di Tell e Pat" */
@@ -4240,7 +4279,7 @@ function scanCleanName(raw){
  * Un nome spazzatura inquina query e ranking: va scartato (o tenuto solo
  * come frammento debole) e la ricerca deve appoggiarsi a numero/totale. */
 function scanNamePlausibility(raw){
-  const name=scanStripEdgeGarbage(String(raw||'').replace(/\s+/g,' ').trim().split(' ').filter(Boolean)).join(' ');
+  const name=scanStripEdgeGarbage(scanStripStagePill(String(raw||'').replace(/\s+/g,' ').trim()).split(' ').filter(Boolean)).join(' ');
   if(!name)return 0;
   if(/^(mega|megaevoluzione|mega evolution)( ex)?$/i.test(name))return 0.1; /* solo Mega: specie persa, non chiudere scan */
   if(/[\u3040-\u30ff\u4e00-\u9fff]/.test(name))return 0.9;
@@ -4312,6 +4351,114 @@ function scanApplyExactCandidateName(read,list){
   const name=scanExactCandidateName(read,list);
   if(name&&read)read.name=name;
   return name;
+}
+/* ===== Carta trovata (screenshot Sewaddle 2026-12-15) =====
+ * Nome corretto, numero letto incompleto "1", candidati Sewaddle
+ * 001/086 WHT IT/EN: la carta ERA trovata, ma campo numero "1",
+ * titolo "Non la riconosce?" e candidati identici senza evidenza
+ * facevano sembrare il contrario. Un numero incompleto (solo la
+ * parte collezionista, senza totale) non deve bloccare nulla: se
+ * nome + numero + codice set (WHT) concordano su un candidato,
+ * completiamo il numero stampato (001/086), mettiamo l'italiano
+ * primo a parità e marchiamo la carta "✅ Carta trovata". */
+function scanCandidateSetId(c){
+  return (c&&(c._setId||c.set?.id))
+    ||String(c?.id||'').slice(0,String(c?.id||'').lastIndexOf('-'))||String(c?.id||'');
+}
+function scanCandidateTotal(c){
+  return Number(c?.set?.cardCount?.official)||Number(c?._setTotalOfficial)||0;
+}
+function scanFormatCollectorNumber(c,read){
+  const local=String(c?.localId||'').trim();
+  if(!local)return '';
+  if(local.includes('/'))return local.toUpperCase();
+  let total=scanCandidateTotal(c);
+  const denom=parseInt(String(read?.number||'').split('/')[1],10)||0;
+  if(!total&&denom)total=denom;
+  if(!total||!/^\d+[a-z]?$/i.test(local))return local;
+  /* Stampato 001/086: totale a 3 cifre come il numero collezionista */
+  const width=Math.max(local.replace(/\D/g,'').length,String(total).length,total>=100?3:0);
+  const num=/^\d+$/.test(local)?local.padStart(width,'0'):local;
+  return num+'/'+String(total).padStart(width,'0');
+}
+/* A parità (stessa carta IT/EN, scarto solo da lingua/visual) vince
+ * l'italiano, salvo lettura esplicitamente inglese (lang/setLang EN):
+ * in quel caso la carta inglese è evidenza vera, non parità. */
+function scanCandidateCompare(a,b,read){
+  const diff=(b?._score||0)-(a?._score||0);
+  const explicitEN=String(read?.lang||'').toLowerCase()==='en'
+    ||String(read?.setLang||'').toLowerCase()==='en';
+  if(!explicitEN&&a&&b&&a.id===b.id&&Math.abs(diff)<=16
+    &&((a._lang==='it'&&b._lang==='en')||(a._lang==='en'&&b._lang==='it')))
+    return a._lang==='it'?-1:1;
+  return diff;
+}
+function scanExactFoundCandidate(read,list){
+  if(!read||!Array.isArray(list)||!list.length)return null;
+  const top=list[0];
+  if(!top||top._conflict)return null;
+  const printedId=(typeof scanPrintedSetId==='function')
+    ?scanPrintedSetId(read.printedSetCode):'';
+  const denom=parseInt(String(read.number||'').split('/')[1],10)||0;
+  const isExact=c=>{
+    if(!c||!read.number||!scanLocalIdMatches(c.localId,read.number))return false;
+    const total=scanCandidateTotal(c);
+    /* Totale stampato letto e diverso dal totale ufficiale del set
+     * (fuori dalle secret, numero oltre il totale): non è lei. */
+    if(denom&&total&&total!==denom&&parseInt(scanNormLocalId(c.localId),10)<=denom)return false;
+    const sim=Math.max(Number(c._sim)||0,
+      (read.name&&typeof batchNameSimilarity==='function')
+        ?batchNameSimilarity(read.name,c.name):0);
+    const setSignal=!!(c._signals?.set||c._fromTotalExact
+      ||(printedId&&scanCandidateSetId(c)===printedId));
+    if(sim>=0.9)return true;
+    /* Nome illeggibile/spazzatura ma set+numero esatti: è trovata lo stesso */
+    return setSignal&&!(read.name&&scanPlausibleName(read.name));
+  };
+  const exacts=list.filter(isExact);
+  if(!exacts.length)return null;
+  /* Il primo deve essere l'esatto (o la stessa carta in altra lingua):
+   * un esatto sepolto sotto un altro candidato non si marchia trovato. */
+  if(!exacts.some(c=>c===top||c.id===top.id))return null;
+  const setSignal=exacts.some(c=>c._signals?.set||c._fromTotalExact
+    ||(printedId&&scanCandidateSetId(c)===printedId));
+  const distinctSets=new Set(exacts.map(scanCandidateSetId));
+  /* Nome+numero uguali in più set senza codice set letto: ambiguo,
+   * niente completamento numero né marchio "trovata" a caso. */
+  if(!setSignal&&distinctSets.size>1)return null;
+  const explicitEN=String(read.lang||'').toLowerCase()==='en'
+    ||String(read.setLang||'').toLowerCase()==='en';
+  if(!explicitEN){
+    const it=exacts.find(c=>c._lang==='it'&&c.id===top.id);
+    if(it)return it;
+  }
+  return exacts.find(c=>c===top)||exacts[0];
+}
+function scanExactFoundLabel(read,list){
+  const c=scanExactFoundCandidate(read,list);
+  if(!c)return '';
+  const num=scanFormatCollectorNumber(c,read);
+  return '✅ Carta trovata: '+c.name+(num?' '+num:'')
+    +' · '+languageName(c._lang)
+    +(read.printedSetCode?' · '+String(read.printedSetCode).toUpperCase():'');
+}
+/* Numero incompleto "1" -> numero stampato completo "001/086" nel
+ * campo e nella lettura: non deve restare un "1" che sembra errore. */
+function scanApplyExactCandidateNumber(read,list){
+  const c=scanExactFoundCandidate(read,list);
+  if(!c||!read)return '';
+  const formatted=scanFormatCollectorNumber(c,read);
+  if(formatted&&formatted.includes('/')&&read.number!==formatted){
+    read.number=formatted;read.numberIncomplete='';
+    return formatted;
+  }
+  return '';
+}
+function scanPaintCandidatesTitle(exactLabel){
+  const t=document.getElementById('scan-candidates-title');
+  const h=document.getElementById('scan-candidates-hint');
+  if(t)t.textContent=exactLabel?'✅ Carta trovata':'Candidati';
+  if(h)h.textContent=exactLabel?'tocca la carta evidenziata':'tocca la carta giusta';
 }
 /* Similarità frammento debole: "toso" può ancora suggerire Tropius,
  * ma con peso basso e mai sopra numero/totale esatti. */
@@ -4508,9 +4655,9 @@ function scanParseCornerDetails(text){
   const ill=raw.match(/\bIll(?:us)?\.?\s+([A-Za-zÀ-ÿ][A-Za-zÀ-ÿ' .-]{2,34})/)
          ||raw.match(/\bIllustrator:?\s+([A-ZÀ-ÿ][A-Za-zÀ-ÿ' .-]{2,34})/i);
   if(ill)out.illustrator=ill[1].replace(/\s+/g,' ').replace(/\s+(?:©|\d{4}).*$/,'').trim();
-  if(/\bFASE\s*2\b|\bSTAGE\s*2\b/i.test(raw))out.stage='2';
-  else if(/\bFASE\s*1\b|\bSTAGE\s*1\b/i.test(raw))out.stage='1';
-  else if(/\bBASE\b|\bBASIC\b/i.test(raw))out.stage='base';
+  if(/(?:FASE|STAGE|PHASE|NIVEAU|EST[ÁA]GIO)\s*2(?![0-9])/i.test(raw)||/2\s*進化|二階進化|二阶进化|2\s*진화/.test(raw))out.stage='2';
+  else if(/(?:FASE|STAGE|PHASE|NIVEAU|EST[ÁA]GIO)\s*1(?![0-9])/i.test(raw)||/1\s*進化|一階進化|一阶进化|1\s*진화/.test(raw))out.stage='1';
+  else if(/\b(?:BASE|BASIC|B[ÁA]SICO|BASIS)\b|たね|基礎|基础|기본/i.test(raw))out.stage='base';
   const ev=raw.match(/(?:Si evolve|Evolve) da\s+([A-ZÀ-ÿ][A-Za-zÀ-ÿ0-9' .-]{1,28})/i)
         ||raw.match(/Evolves from\s+([A-ZÀ-ÿ][A-Za-zÀ-ÿ0-9' .-]{1,28})/i);
   if(ev)out.evolvesFrom=ev[1].replace(/\s+/g,' ').trim();
@@ -4632,7 +4779,7 @@ function batchParseOCR(text,source){
   const code=clean.match(/\b(SV\d{1,2}(?:\.\d)?|SWSH\d{1,2}(?:\.\d)?|SM\d{1,2}|XY\d{1,2}|BW\d{1,2}|DP\d{1,2}|ME\d{1,2}|MEP|PAR|PAF|TEF|TWM|SFA|SCR|SSP|PRE|JTG|DRI|BLK|WHT|MEG|PFL|ASC|POR|CRI|PBL|CHA|OBF|MEW|PAL|SVI|BRS|ASR|LOR|SIT|CRZ|PGO|FST|EVS|CRE|BST|VIV|DAA|RCL|SSH|CEC|UNM|UNB|TEU|LOT|DRM|CES|FLI|UPR|CIN|BUS|GRI|SUM|EVO|STS|FCO|BKP|BKT|AOR|ROS|PRC|PHF|FFI|FLF|XYB|KSS|LTR|PLB|PLF|PLS|BCR|DRX|DEX|NXD|NVI|EPO|BLW|CL|TM|UL|HS|PL|SF|LA|MD|GE|SW|MT|DP|PK|DF|CG|LM|DS|UF|EM|DX|TRR|FRLG|HL|MA|DR|SS|RS|SK|AQ|EX|N4|N3|N2|N1|G2|G1|TR|FO|JU|BS)\b/i);
   if(code)setCode=code[1].toUpperCase();
   let name=scanCleanName(base.name||'');
-  const nameAfterStage=raw.match(/\b(?:BASE|BASIC|FASE\s*\d|STAGE\s*\d)\s+([A-ZÀ-ÿ][A-Za-zÀ-ÿ0-9'& .-]{2,32}?)(?=\s+(?:PS|HP)\b|\n|$)/i);
+  const nameAfterStage=raw.match(/(?:BASE|BASIC|B[ÁA]SICO|BASIS|(?:FASE|STAGE|PHASE|NIVEAU|EST[ÁA]GIO)\s*[12]?)\s*[:\-]?\s*([A-ZÀ-ÿ][A-Za-zÀ-ÿ0-9'& .-]{2,32}?)(?=\s+(?:PS|HP|PV)\b|\n|$)/i);
   if(nameAfterStage)name=scanCleanName(nameAfterStage[1]);
   if(!name){
     const lines=raw.split(/\n+/).map(x=>x.trim()).filter(Boolean);
@@ -4996,7 +5143,8 @@ function batchEnhanceCanvas(ctx,w,h,mode){
  * nome sotto la categoria, CJK nome nella stessa fascia alta. */
 const SCAN_CARD_ROIS={
   name:{x:0.165,y:0.018,w:0.54,h:0.082}, /* h 8,2%: fuori la cornice illustrazione in basso, che in PSM7 confondeva l'OCR (Cacnea/Heracross catalogo: nome perso -> esatto) */
-  nameWide:{x:0.045,y:0.012,w:0.76,h:0.115},
+  nameWide:{x:0.145,y:0.012,w:0.66,h:0.115}, /* dopo la pill BASE/FASE/STAGE a sinistra */
+  nameAfterPill:{x:0.185,y:0.018,w:0.52,h:0.082}, /* testata evoluzioni/Mega: nome dopo pill FASE 1 (foto reale: OCR x0,185 = MegaGolisopod conf58, x0,225 taglia la M) */
   categoryName:{x:0.045,y:0.070,w:0.72,h:0.105},
   bottomLeft:{x:0.015,y:0.885,w:0.52,h:0.105},
   codeLine:{x:0.015,y:0.895,w:0.50,h:0.08},
@@ -5082,10 +5230,10 @@ async function batchPrepareImages(blob){
     corners={
       /* Fascia nome stretta: solo testata carta, niente illustrazione,
        * riga Pokédex (peso/altezza) o attacchi. Upscale forte. */
-      nameBand:lazy(()=>cropCorner(0.02,0.012,0.74,0.125,'gray',1900)),
-      nameBandBin:lazy(()=>cropCorner(0.02,0.012,0.74,0.125,'binary',1700)),
-      nameBandInv:lazy(()=>cropCorner(0.02,0.012,0.74,0.125,'invert',1700)),
-      nameBandAdaptive:lazy(()=>cropCorner(0.02,0.012,0.74,0.125,'adaptive',1700)),
+      nameBand:lazy(()=>cropCorner(0.145,0.012,0.615,0.125,'gray',1900)),
+      nameBandBin:lazy(()=>cropCorner(0.145,0.012,0.615,0.125,'binary',1700)),
+      nameBandInv:lazy(()=>cropCorner(0.145,0.012,0.615,0.125,'invert',1700)),
+      nameBandAdaptive:lazy(()=>cropCorner(0.145,0.012,0.615,0.125,'adaptive',1700)),
       /* Crop stretti Heracross: nome senza BASE/PS/icona tipo e riga
        * codice senza illustratore/flavor. normthr anti-ombra binder.
        * Varianti inset per carta spostata nella tasca del binder. */
@@ -5099,7 +5247,7 @@ async function batchPrepareImages(blob){
        * più in basso del previsto (foto reali 14/12: nome a y~12-19% della
        * foto, ROI nome sul tessuto binder). Fasce spostate in giù, usate
        * solo se il nome manca ancora: caso buono invariato. */
-      nameBandDown:lazy(()=>cropCorner(0.02,0.075,0.74,0.14,'gray',1700)),
+      nameBandDown:lazy(()=>cropCorner(0.145,0.075,0.615,0.14,'gray',1700)),
       categoryDown:lazy(()=>cropCorner(0.045,0.145,0.72,0.105,'normthr',1400)),
       nameOnlyInset:lazy(()=>cropCorner(0.20,0.055,0.50,0.095,'normthr',1100)),
       /* Nome corto (Smoliv): crop stretto alto-sinistra, meno sfondo
@@ -5107,12 +5255,14 @@ async function batchPrepareImages(blob){
        * maiuscoli. Solo in retry se il nome è debole: caso buono invariato. */
       nameShort:lazy(()=>cropCorner(0.165,0.018,0.34,0.082,'gray',1100)),
       nameShortThr:lazy(()=>cropCorner(0.165,0.018,0.34,0.082,'normthr',1100)),
+      /* Nome dopo pill sinistra: retry solo se nome debole (FASE 1 Mega...) */
+      nameAfterPill:lazy(()=>cropCorner(SCAN_CARD_ROIS.nameAfterPill.x,SCAN_CARD_ROIS.nameAfterPill.y,SCAN_CARD_ROIS.nameAfterPill.w,SCAN_CARD_ROIS.nameAfterPill.h,'gray',1100)),
       codeLine:lazy(()=>cropCorner(SCAN_CARD_ROIS.codeLine.x,SCAN_CARD_ROIS.codeLine.y,SCAN_CARD_ROIS.codeLine.w,SCAN_CARD_ROIS.codeLine.h,'normthr',800)),
       /* Mega ex/full-art: nome giallo tight + fallback foto intera binder
        * (rect non rilevato: nome piu in basso), numero bianco fill-holes,
        * riga codice bianco/giallo su colorato. Lazy: caso buono costo 0. */
-      nameYellow:lazy(()=>cropCorner(0.155,0.038,0.475,0.062,'yellowfill',1100)),
-      nameYellowDown:lazy(()=>cropCorner(0.02,0.075,0.74,0.14,'yellowfill',1700)),
+      nameYellow:lazy(()=>cropCorner(0.185,0.038,0.445,0.062,'yellowfill',1100)) /* dopo pill FASE 1: solo nome giallo */,
+      nameYellowDown:lazy(()=>cropCorner(0.16,0.075,0.60,0.14,'yellowfill',1700)),
       codeLineLight:lazy(()=>cropCorner(SCAN_CARD_ROIS.codeLine.x,SCAN_CARD_ROIS.codeLine.y,SCAN_CARD_ROIS.codeLine.w,SCAN_CARD_ROIS.codeLine.h,'lightthr',1000)),
       numFill:lazy(()=>cropCorner(0.175,0.918,0.20,0.052,'fillholes',900)),
       numFillDown:lazy(()=>cropCorner(0.13,0.845,0.28,0.05,'fillholes',1100)) /* foto intera binder: OCR reale 011/103 */,
@@ -5315,6 +5465,12 @@ async function batchRecognize(file,onStep){
         {whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÀÈÉÌÒÙàèéìòù0123456789/.- ●◆★☆✦○◇*'});
     merged=batchMergeReads(reads);
     if(!merged.name||!scanPlausibleName(merged.name)){
+      onStep?.('Rileggo il nome dopo la scritta FASE/BASE a sinistra…');
+      await add(imgs.corners?.nameAfterPill,7,'nameOnly',1.85,
+        {whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÀÈÉÌÒÙàèéìòù .'-&"});
+      merged=batchMergeReads(reads);
+    }
+    if(!merged.name||!scanPlausibleName(merged.name)){
       onStep?.('Rileggo il nome in alto a sinistra con fascia più larga…');
       await add(imgs.corners?.nameWide,7,'nameOnly',1.75,
         {whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÀÈÉÌÒÙàèéìòù0123456789 .'-&"});
@@ -5485,7 +5641,7 @@ function batchRankCandidates(list,read,setTotals){
       ||(String(read.lang).startsWith('zh')&&String(c._lang).startsWith('zh')));
     if(langOk){score+=9;reasons.push('lingua '+languageName(c._lang))}
     else if(read.lang)score-=4;
-    if(c._lang==='it')score+=3;
+    if(c._lang==='it')score+=(read.lang==='en'||String(read.setLang||'').toLowerCase()==='en')?3:6; /* IT prioritaria a parità */
     if(read.hp&&c.hp&&Number(c.hp)===Number(read.hp)){score+=16;reasons.push(read.hp+' PS')}
     else if(read.hp&&c.hp)score-=10;
     /* Codice stampato basso-sinistra (DLR IT) -> set TCGdex: segnale fortissimo */
@@ -5614,7 +5770,7 @@ function batchRankCandidates(list,read,setTotals){
     if(_sig.illustrator&&(_sig.number||_sig.set)){score+=20;reasons.push('illustratore conferma il basso-sinistra')}
     if(_sig.rarity&&_sig.number)score+=10;
     return{...c,_score:Math.round(score*10)/10,_sim:sim,_reasons:reasons,_setId:setId,_signals:_sig};
-  }).sort((a,b)=>b._score-a._score);
+  }).sort((a,b)=>scanCandidateCompare(a,b,read));
 }
 async function scanFetchSetTotals(candidates,read){
   const totals=new Map();
@@ -5912,11 +6068,30 @@ async function batchFindCandidates(read){
       }
     }catch(e){}
   }
+  /* Numero incompleto senza totale ("1"): recupera il totale ufficiale
+   * del set del miglior candidato nome+numero, così il campo si
+   * completa in "001/086" invece di restare un "1" ambiguo. */
+  const _exactTop=list[0];
+  if(_exactTop&&localId&&scanLocalIdMatches(_exactTop.localId,read.number)
+    &&!scanCandidateTotal(_exactTop)){
+    try{
+      const _setId=scanCandidateSetId(_exactTop);
+      const _r=await fetch(API+'/it/sets/'+encodeURIComponent(_setId),
+        {signal:AbortSignal.timeout?AbortSignal.timeout(10000):undefined});
+      if(_r.ok){
+        const _d=await _r.json();
+        const _official=Number(_d?.cardCount?.official)||0;
+        if(_official)list.forEach(c=>{
+          if(scanCandidateSetId(c)===_setId)c._setTotalOfficial=_official;
+        });
+      }
+    }catch(e){/* totale non recuperato: resta il numero letto */}
+  }
   if(localId){
     const exact=list.filter(c=>scanLocalIdMatches(c.localId,read.number));
     /* Filtro rigido solo se un candidato col numero esatto è plausibile:
      * se il numero OCR era sbagliato, il nome giusto resta visibile. */
-    const nameExact=list.filter(c=>c._sim>=0.9&&!scanLocalIdMatches(c.localId,read.number));if(exact.length&&!nameExact.length&&(exact[0]._sim>=0.45||!read.name))list=exact;else if(exact.length&&nameExact.length)list=[...exact,...nameExact].sort((a,b)=>b._score-a._score);
+    const nameExact=list.filter(c=>c._sim>=0.9&&!scanLocalIdMatches(c.localId,read.number));if(exact.length&&!nameExact.length&&(exact[0]._sim>=0.45||!read.name))list=exact;else if(exact.length&&nameExact.length)list=[...exact,...nameExact].sort((a,b)=>scanCandidateCompare(a,b,read));
   }
   return list.slice(0,24);
 }
@@ -5962,20 +6137,37 @@ function batchShowCurrent(step){
     if(!batchScan||batchScan.busy)return;batchScan.busy=true;const _b=batchScan,_tok=_b.token,_idx=_b.index;
     const corrected={...batchScan.currentRead,name:document.getElementById('batch-name').value.trim(),number:document.getElementById('batch-number').value.trim()};
     batchScan.currentRead=corrected;lastScanRead=corrected;batchShowCurrent('Cerco con le tue correzioni…');
-    try{const _c=await batchFindCandidates(corrected);if(batchScan!==_b||_b.token!==_tok||_b.index!==_idx)return;batchScan.currentCandidates=_c;batchPaintCandidates()}
-    finally{if(batchScan===_b&&_b.token===_tok&&_b.index===_idx){batchScan.busy=false;batchShowCurrent(batchScan.currentCandidates.length?'Tocca la carta giusta qui sotto':'Nessun candidato: correggi o salta questa foto')}}
+    try{const _c=await batchFindCandidates(corrected);if(batchScan!==_b||_b.token!==_tok||_b.index!==_idx)return;batchScan.currentCandidates=_c;
+      scanApplyExactCandidateName(corrected,_c);scanApplyExactCandidateNumber(corrected,_c);
+      document.getElementById('scan-name').value=corrected.name||'';
+      document.getElementById('scan-number').value=corrected.number||'';
+      batchPaintCandidates()}
+    finally{if(batchScan===_b&&_b.token===_tok&&_b.index===_idx){batchScan.busy=false;
+      const _exactLabel=scanExactFoundLabel(batchScan.currentRead,batchScan.currentCandidates||[]);
+      batchShowCurrent(_exactLabel?_exactLabel+' — tocca la carta evidenziata qui sotto, poi scegli la variante'
+        :(batchScan.currentCandidates.length?'Tocca la carta giusta qui sotto':'Nessun candidato: correggi o salta questa foto'))}}
   };
 }
 function batchPaintCandidates(){
   const b=batchScan,box=document.getElementById('scan-results');if(!b||!box)return;
   const list=b.currentCandidates||[];window.lastScanCandidates=list;
+  const exactFound=list.length?scanExactFoundCandidate(b.currentRead,list):null;
+  scanPaintCandidatesTitle(exactFound?scanExactFoundLabel(b.currentRead,list):'');
   if(!list.length){box.innerHTML='<div class="empty"><div class="empty-icon">🤔</div><h3>Nessun candidato sicuro</h3><p>Correggi nome o numero qui sopra, riprova OCR oppure salta la foto. Non aggiungo nulla in automatico.</p></div>';return}
-  box.innerHTML=list.map(c=>'<article class="card candidate" data-scan-add="'+escapeHTML(c._lang)+'::'+escapeHTML(c.id)+'">'
+  box.innerHTML=list.map(c=>{
+    const isExact=!!exactFound&&c===exactFound;
+    return '<article class="card candidate'+(isExact?' exact-found':'')+'" data-scan-add="'+escapeHTML(c._lang)+'::'+escapeHTML(c.id)+'">'
+    +(isExact?'<span class="exact-found-badge">✅ Carta trovata</span>':'')
     +imageMarkup(cardImage(c),c.name,c.id)+'<div class="card-name">'+escapeHTML(c.name)+'</div>'
-    +'<div class="card-meta">'+escapeHTML(languageName(c._lang))+(c.localId?' · N. '+escapeHTML(c.localId):'')
-    +'<br>Set: '+escapeHTML(String(c.id).slice(0,String(c.id).lastIndexOf('-'))||c.id)
+    +'<div class="card-meta">'+escapeHTML(languageName(c._lang))
+    +(c.localId?' · N. '+escapeHTML(isExact?scanFormatCollectorNumber(c,b.currentRead):c.localId):'')
+    +'<br>Set: '+escapeHTML(isExact&&b.currentRead?.printedSetCode
+      ?String(b.currentRead.printedSetCode).toUpperCase()+' ('+scanCandidateSetId(c)+')'
+      :(String(c.id).slice(0,String(c.id).lastIndexOf('-'))||c.id))
     +(c._reasons?.length?'<br>✓ '+escapeHTML(c._reasons.join(' · ')):'')
-    +'</div>'+(window.smartConfidenceHTML?smartConfidenceHTML(c,b.currentRead,list):'')+'<button type="button">Scegli questa carta</button></article>').join('');
+    +'</div>'+(window.smartConfidenceHTML?smartConfidenceHTML(c,b.currentRead,list):'')
+    +'<button type="button">'+(isExact?'✅ Aggiungi questa carta':'Scegli questa carta')+'</button></article>';
+  }).join('');
 }
 async function batchProcessCurrent(retry){
   const b=batchScan;if(!b||b.busy)return;
@@ -5999,9 +6191,14 @@ async function batchProcessCurrent(retry){
     if(scanApplyExactCandidateName(read,b.currentCandidates)){
       document.getElementById('scan-name').value=read.name;
     }
+    if(scanApplyExactCandidateNumber(read,b.currentCandidates)){
+      document.getElementById('scan-number').value=read.number;
+    }
     b.busy=false;
     batchPaintCandidates();
-    batchShowCurrent(b.currentCandidates.length?'Tocca la carta giusta qui sotto, poi scegli la variante':'Non riconosciuta con sicurezza: correggi, riprova o salta');
+    const _exactLabel=scanExactFoundLabel(read,b.currentCandidates);
+    batchShowCurrent(_exactLabel?_exactLabel+' — tocca la carta evidenziata qui sotto, poi scegli la variante'
+      :(b.currentCandidates.length?'Tocca la carta giusta qui sotto, poi scegli la variante':'Non riconosciuta con sicurezza: correggi, riprova o salta'));
     scanStatus(b.currentCandidates.length?'Foto '+(b.index+1)+' di '+b.files.length+': scegli il candidato giusto.':'Foto '+(b.index+1)+' non riconosciuta con sicurezza: nessuna aggiunta automatica.');
   }catch(e){
     if(batchScan!==b||b.token!==token)return;
@@ -6017,6 +6214,7 @@ function batchAdvance(result){
   else{b.unrecognized.push(file);b.unrecognizedNames.push(file.name||('Foto '+(b.index+1)))}
   b.index++;b.currentRead=null;b.currentCandidates=[];b.lastAddedName='';
   document.getElementById('scan-results').innerHTML='';
+  scanPaintCandidatesTitle('');
   if(b.index>=b.files.length)batchFinish(false);else batchProcessCurrent(false);
 }
 function batchSkipCurrent(){
@@ -6039,6 +6237,7 @@ function batchFinish(cancelled){
     +'<button type="button" id="batch-close">Chiudi riepilogo</button></div>');
   scanStatus(cancelled?'Coda annullata. Le carte già confermate restano in collezione.':'Scan multiplo finito: '+b.added.length+' carte aggiunte.');
   document.getElementById('scan-results').innerHTML='';
+  scanPaintCandidatesTitle('');
   const summary={added:b.added.length,skipped:b.skipped.length,unrecognized:b.unrecognized.length};
   batchScan=null;
   document.getElementById('batch-close').onclick=()=>{document.getElementById('scan-batch-panel').hidden=true};
@@ -6398,9 +6597,12 @@ function liveRenderMeta(){
 function liveQueueItemHTML(item){
   const read=item.read||{};
   const exactName=(typeof scanExactCandidateName==='function')?scanExactCandidateName(read,item.candidates||[]):'';
+  const exactFound=(typeof scanExactFoundCandidate==='function')?scanExactFoundCandidate(read,item.candidates||[]):null;
+  const exactNumber=exactFound?scanFormatCollectorNumber(exactFound,read):'';
   const head='<div class="live-queue-item">'
     +(item.thumb?'<img class="live-queue-thumb" src="'+item.thumb+'" alt="Fotogramma della carta da confermare">':'<div class="live-queue-thumb" aria-hidden="true"></div>')
-    +'<div class="live-queue-read">Nome: <b>'+escapeHTML(exactName||read.name||'—')+'</b> · Numero: <b>'+escapeHTML(read.number||'—')+'</b>'
+    +'<div class="live-queue-read">Nome: <b>'+escapeHTML(exactName||read.name||'—')+'</b> · Numero: <b>'+escapeHTML(exactNumber||read.number||'—')+'</b>'
+    +(exactFound?'<br><b>'+escapeHTML(scanExactFoundLabel(read,item.candidates||[]))+'</b> — tocca la carta evidenziata':'')
     +(read.setCode?' · Codice set: <b>'+escapeHTML(read.setCode)+'</b>':'')
     +'<br><span class="batch-confidence">'+escapeHTML(batchConfidenceLabel(read,item.candidates||[]))+'</span>'
     +' <span>OCR '+escapeHTML(read.confidence||0)+'%</span>'
@@ -6433,10 +6635,12 @@ function liveQueueItemHTML(item){
   const candidates=shown.length
     ?'<div class="live-candidates">'+shown.map((c,i)=>{
         const idx=list.indexOf(c);
-        return '<button type="button" class="live-candidate" data-live-candidate="'+idx+'"'+(liveScan.confirmBusy?' disabled':'')+'>'
+        const isExact=!!exactFound&&c===exactFound;
+        return '<button type="button" class="live-candidate'+(isExact?' exact-found':'')+'" data-live-candidate="'+idx+'"'+(liveScan.confirmBusy?' disabled':'')+'>'
           +imageMarkup(cardImage(c),c.name,c.id)
-          +'<span><b>'+escapeHTML(c.name)+'</b><small>'+escapeHTML(languageName(c._lang))
-          +(c.localId?' · N. '+escapeHTML(c.localId):'')
+          +'<span>'+(isExact?'<span class="exact-found-badge">✅ Carta trovata</span>':'')
+          +'<b>'+escapeHTML(c.name)+'</b><small>'+escapeHTML(languageName(c._lang))
+          +(c.localId?' · N. '+escapeHTML(isExact?scanFormatCollectorNumber(c,read):c.localId):'')
           +'<br>Set: '+escapeHTML(String(c.id).slice(0,String(c.id).lastIndexOf('-'))||c.id)
           +(c._reasons?.length?'<br>✓ '+escapeHTML(c._reasons.join(' · ')):'')
           +'</small>'+(window.smartConfidenceHTML?smartConfidenceHTML(c,read,list):'')+'</span></button>';
@@ -6449,7 +6653,7 @@ function liveQueueItemHTML(item){
     +'<div class="batch-correction"><div><label class="field-label" for="live-fix-name">Nome</label>'
     +'<input class="search" id="live-fix-name" value="'+escapeHTML(item.draftName!=null?item.draftName:(read.name||''))+'" placeholder="Nome carta"></div>'
     +'<div><label class="field-label" for="live-fix-number">Numero</label>'
-    +'<input class="search" id="live-fix-number" value="'+escapeHTML(item.draftNumber!=null?item.draftNumber:(read.number||''))+'" placeholder="Es. 251/182"></div></div>'
+    +'<input class="search" id="live-fix-number" value="'+escapeHTML(item.draftNumber!=null?item.draftNumber:(exactNumber||read.number||''))+'" placeholder="Es. 251/182"></div></div>'
     +'<div class="live-queue-actions"><button type="button" class="primary" data-live-action="research"'+(liveScan.confirmBusy?' disabled':'')+'>🔎 Cerca con le correzioni</button><span></span></div></details>'
     +'<div class="live-queue-actions">'
     +'<button type="button" class="danger" data-live-action="skip"'+(liveScan.confirmBusy?' disabled':'')+'>Salta questa carta ›</button>'
@@ -6885,10 +7089,15 @@ async function liveResearchFirst(){
     const corrected={...item.read,name,number};
     item.read=corrected;
     item.candidates=(await batchFindCandidates(corrected)).slice(0,12);
+    scanApplyExactCandidateName(corrected,item.candidates);
+    scanApplyExactCandidateNumber(corrected,item.candidates);
+    item.draftName=null;item.draftNumber=null;
     item.stage='candidate';item.selected=null;item.showAll=false;
-    liveStatus(item.candidates.length
+    const _exactLabel=scanExactFoundLabel(corrected,item.candidates);
+    liveStatus(_exactLabel?_exactLabel+' — tocca la carta evidenziata, poi la variante.'
+      :(item.candidates.length
       ?'Nuovi candidati pronti: tocca la carta giusta, poi la variante.'
-      :'Ancora nessun candidato: correggi di nuovo o salta questa carta.','stable');
+      :'Ancora nessun candidato: correggi di nuovo o salta questa carta.'),'stable');
   }catch(e){
     liveStatus('Ricerca non riuscita ('+e.message+'). Controlla la connessione e riprova.','');
   }finally{
@@ -7556,7 +7765,7 @@ function appUpdateChanged(baseline,current){
 }
 /* NEWS-PURE-END */
 const NEWS_KEY='daqu dex_news_v1',NEWS_SETTINGS_KEY='daqu dex_settings_v1';
-const APP_VERSION='2026.12.15.49';
+const APP_VERSION='2026.12.15.51';
 /* Prodotti sigillati (box, ETB, buste): nessuna fonte gratuita affidabile trovata.
    Struttura pronta: quando ci sarà una fonte stabile, i prodotti andranno qui
    come {name,date,note} e compariranno nella sezione Novità senza altre modifiche. */
@@ -11777,7 +11986,7 @@ async function applyVisualMatching(list,read){
   }));
   var visualBest=top.slice().filter(function(c){return typeof c._visual==='number'})
     .sort(function(a,b){return b._visual-a._visual})[0];
-  list.sort(function(a,b){return(b._score||0)-(a._score||0)});
+  list.sort(function(a,b){return typeof scanCandidateCompare==='function'?scanCandidateCompare(a,b,read):(b._score||0)-(a._score||0)});
   /* Verifica incrociata: se l'immagine indica un'altra carta e il testo
    * indica la prima, segnala conflitto e abbassa la confidenza. */
   if(visualBest&&list[0]&&visualBest.id!==list[0].id
