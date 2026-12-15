@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101216"><meta name="description" content="DaQuiDex: organizza la tua collezione Pokémon."><meta name="daquidex-version" content="2026.12.15.55"><link rel="manifest" href="manifest.webmanifest"><link rel="preconnect" href="https://api.tcgdex.net" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://assets.tcgdex.net"><link rel="dns-prefetch" href="https://aajejgsxngaeeejjloql.supabase.co"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DaQuiDex"><meta name="application-name" content="DaQuiDex"><title>DaQuiDex — La tua collezione Pokémon</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101216"><meta name="description" content="DaQuiDex: organizza la tua collezione Pokémon."><meta name="daquidex-version" content="2026.12.15.56"><link rel="manifest" href="manifest.webmanifest"><link rel="preconnect" href="https://api.tcgdex.net" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://assets.tcgdex.net"><link rel="dns-prefetch" href="https://aajejgsxngaeeejjloql.supabase.co"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DaQuiDex"><meta name="application-name" content="DaQuiDex"><title>DaQuiDex — La tua collezione Pokémon</title>
 <style>
 :root{color-scheme:dark;--bg:#17191d;--surface:#22252b;--raised:#2b3038;--line:#3b414c;--yellow:#ffda45;--text:#f7f7f4;--muted:#a5aab4;--danger:#ff8585}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.app{width:min(100%,700px);margin:auto;padding:0 17px calc(100px + env(safe-area-inset-bottom))}header{display:flex;align-items:center;justify-content:space-between;padding:22px 0 18px}.brand{font-size:25px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--yellow)}.avatar{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--yellow);font-size:19px}.view{display:none}.view.active{display:block}.eyebrow{font-size:11px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase;color:var(--yellow)}.hero{position:relative;overflow:hidden;padding:24px;border:1px solid #51482b;border-radius:22px;background:linear-gradient(135deg,#393426,#25272d)}.hero:after{content:"◉";position:absolute;right:-8px;top:-15px;font-size:145px;color:#ffda4510}.hero h1{position:relative;max-width:360px;margin:12px 0 9px;font-size:30px;line-height:1.1;letter-spacing:-.8px}.hero p{position:relative;max-width:350px;margin:0;color:#c4c6cc;font-size:14px;line-height:1.55}.primary{margin-top:17px;padding:13px 17px;border:0;border-radius:12px;background:var(--yellow);color:#17191d;font-weight:850}.head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 13px}.head h2{margin:0;font-size:18px}.head small{color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat{padding:17px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.stat-label{font-size:12px;color:var(--muted)}.stat-value{margin-top:8px;font-size:25px;font-weight:850}.accent{color:var(--yellow)}.page-title{margin:13px 0 7px;font-size:27px;letter-spacing:-.6px}.desc{margin:0 0 19px;color:var(--muted);font-size:14px;line-height:1.5}.search,.control{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text);outline:none}.search:focus,.control:focus{border-color:var(--yellow)}.field-label{display:block;margin:14px 0 7px;color:var(--muted);font-size:12px;font-weight:750}.hint,.status{margin:13px 0;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:13px;line-height:1.5}.status.error{color:var(--danger);border-color:#754747}.results,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}.card{min-width:0;padding:11px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}.image-wrap{position:relative;width:100%;height:180px;border-radius:9px;overflow:hidden;background:#191b20}.card img{display:block;width:100%;height:100%;object-fit:contain;border-radius:9px;background:#191b20}.image-fallback{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px;text-align:center;color:var(--muted);background:linear-gradient(145deg,#292d35,#1c1f25)}.image-fallback[hidden]{display:none}.image-fallback span:first-child{font-size:34px}.image-fallback span:last-child{font-size:11px;line-height:1.35}.card-name{margin:9px 0 4px;font-size:13px;font-weight:800;line-height:1.3}.card-meta{min-height:29px;color:var(--muted);font-size:11px;line-height:1.35}.card button,.qty button{width:100%;margin-top:9px;padding:10px;border:0;border-radius:10px;background:var(--yellow);color:#17191d;font-size:12px;font-weight:850}.card button.secondary{background:#414650;color:#fff}.card .variant-panel{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.language-choice{width:100%;margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-size:12px}.match-row{margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised)}.match-name{font-size:12px;font-weight:750}.match-name span{color:var(--muted);font-weight:400}.match-row button{margin-top:7px}.variant-note{margin:7px 0;color:var(--muted);font-size:11px;line-height:1.4}.qty{display:flex;align-items:center;gap:8px;margin-top:9px}.qty button{width:36px;margin:0;padding:8px}.qty span{flex:1;text-align:center;font-weight:800}.empty{padding:25px 17px;text-align:center;border:1px dashed #4b515d;border-radius:17px;background:var(--surface)}.empty-icon{font-size:35px;margin-bottom:8px}.empty h3{margin:0 0 7px;font-size:16px}.empty p{max-width:350px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.55}.bottom{position:fixed;z-index:5;right:0;bottom:0;left:0;padding:9px 8px calc(9px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#1c1e23f7;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.nav{display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,700px);margin:auto}.nav button{padding:5px 2px;border:0;background:none;color:var(--muted);font-size:11px}.nav button span{display:block;margin-bottom:4px;font-size:20px}.nav button.active{color:var(--yellow);font-weight:850}.footer{text-align:center;color:#777e89;font-size:11px;margin:25px 0 0}.small-button{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-size:12px}@media(min-width:560px){.results,.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.image-wrap{height:205px}}
 
@@ -1558,7 +1558,35 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 #auth-resend-confirmation{border:1px solid rgba(167,243,208,.65);background:transparent;color:#ecfdf5}
 @media(max-width:430px){#profile .auth-panel-hero{padding:19px 16px}.auth-main-actions,.auth-confirmation-actions{grid-template-columns:1fr}.auth-main-actions button,.auth-confirmation-actions button{width:100%}}
 @media(prefers-reduced-motion:reduce){#profile .auth-panel-hero{scroll-behavior:auto}}
-</style></head>
+</style>
+<style id="set-grid-56">
+/* Pagina set come video: griglia 3 colonne in ordine di numerazione */
+.exp-set-hero{border:1px solid rgba(255,210,63,.28);border-radius:20px;padding:14px;margin:8px 0 12px;background:radial-gradient(420px 180px at 15% 0%,rgba(255,210,63,.16),transparent 62%),linear-gradient(160deg,#23262f,#171a20)}
+.exp-set-hero .exp-detail-head{margin:0}
+.exp-set-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.exp-set-stat{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:9px 10px;min-width:0}
+.exp-set-stat small{display:block;color:var(--muted);font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.exp-set-stat b{display:block;font-size:17px;margin-top:2px;overflow-wrap:anywhere}
+.exp-set-stat span{display:block;color:var(--muted);font-size:11px;margin-top:1px}
+.exp-rarity-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.exp-rarity-chip{border:1px solid rgba(255,255,255,.13);background:rgba(0,0,0,.28);border-radius:999px;padding:5px 9px;font-size:11.5px;font-weight:800}
+.exp-rarity-chip i{font-style:normal;color:var(--yellow);margin-right:4px}
+.exp-rarity-chip.done{border-color:rgba(126,231,135,.55);color:#b9f6c0}
+.exp-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(min-width:760px){.exp-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1024px){.exp-cards{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.exp-card{padding:5px;contain-intrinsic-size:auto 300px}
+.exp-card-media{position:relative}
+.exp-card.missing img{opacity:.42;filter:grayscale(.75)}
+.exp-card.missing .exp-card-name,.exp-card.missing .exp-card-num{opacity:.72}
+.exp-price-chip{position:absolute;right:4px;bottom:4px;background:rgba(255,255,255,.94);color:#17130a;font-weight:900;font-size:11px;border-radius:999px;padding:2px 7px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.exp-wish-dot{position:absolute;left:4px;top:4px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:15px}
+.exp-wish-dot.on{color:#ff5d8f;background:rgba(255,255,255,.94)}
+.exp-card .inline-actions{flex-direction:row;gap:6px}
+.exp-card .inline-actions button{flex:1}
+.exp-card-rarity{font-size:10.5px;color:var(--yellow);font-weight:800;margin-top:2px;min-height:1.2em}
+</style>
+</head>
 <body><script>try{if(/(?:^|[#&?])p=[a-z][0-9]\.[A-Za-z0-9_-]+/.test(location.hash))document.documentElement.classList.add('public-snapshot')}catch(e){}</script><div class="app"><header><div class="brand">DaQui<span>Dex</span><small>Parto da qui · Collezione</small></div><button class="notif-btn" id="notif-open" type="button" aria-label="Centro avvisi">🔔<span class="notif-count" id="notif-count" hidden>0</span></button><button class="avatar" id="header-avatar" type="button" data-view="profile" aria-label="Profilo" title="Profilo"><span id="header-avatar-initials">D</span><img id="header-avatar-photo" alt="" hidden></button></header><main>
 <section class="view active" id="home"><div class="hero"><div class="hero-copy"><div class="eyebrow">La tua collezione Pokémon</div><h1>Ogni carta<br>ha una <em>storia.</em></h1><p>Raccogli, organizza e tieni sotto controllo la tua collezione, una carta alla volta.</p></div><button type="button" class="scan-cta" data-view="scan"><span class="scan-cta-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h2.2l1.7-2.5h8.2L17.8 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.2" r="3.6"/></svg></span><span class="scan-cta-text"><strong>Scansiona una carta</strong><small>Foto singola, live continuo o fino a 30 scatti</small></span><span class="scan-cta-arrow" aria-hidden="true">›</span></button><div class="hero-grid" aria-label="Accessi rapidi"><button type="button" class="hero-tile" data-view="search"><span class="hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></span><span class="hero-tile-text"><strong>Cerca una carta</strong><small>Nome, numero e variante</small></span></button><button type="button" class="hero-tile" data-view="expansions"><span class="hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3.5 12 8.5 4.2 8.5-4.2"/><path d="m3.5 16.2 8.5 4.2 8.5-4.2"/></svg></span><span class="hero-tile-text"><strong>Espansioni</strong><small>Tutti i set e le mancanti</small></span><span class="news-badge hero-news-badge" data-news-badge hidden>Novità</span></button><button type="button" class="hero-tile" data-view="duplicates"><span class="hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3.5 20.5 7 17 10.5"/><path d="M20.5 7H8a4.5 4.5 0 0 0-4.5 4.5"/><path d="m7 20.5-3.5-3.5L7 13.5"/><path d="M3.5 17H16a4.5 4.5 0 0 0 4.5-4.5"/></svg></span><span class="hero-tile-text"><strong>Doppioni e scambi</strong><small id="hero-duplicates-meta">Copie extra da scambiare</small></span></button><button type="button" class="hero-tile" data-view="achievements"><span class="hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4.5a.5.5 0 0 0-.5.5C4 9 5.6 10.6 7.6 11M17 6h2.5a.5.5 0 0 1 .5.5c0 2.5-1.6 4.1-3.6 4.5"/></svg></span><span class="hero-tile-text"><strong>Obiettivi</strong><small id="hero-achievements-meta">Distintivi da sbloccare</small></span></button><button type="button" class="hero-tile" data-view="sealed"><span class="hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5v-7Z"/><path d="m4 8.5 8 4.2 8-4.2M12 12.7V20M8 6.2l8 4.3"/></svg></span><span class="hero-tile-text"><strong>Prodotti sigillati</strong><small id="hero-sealed-meta">ETB, UPC e box</small></span></button><button type="button" class="hero-tile" data-view="graded"><span class="hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="5"/><path d="m9.5 9.8-2-5.8h4l.5 3 .5-3h4l-2 5.8"/><path d="m12 11.2 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5L11 13.2l1-2Z"/></svg></span><span class="hero-tile-text"><strong>Carte gradate</strong><small id="hero-graded-meta">Casa, voto e valore</small></span></button><button type="button" class="hero-tile hero-tile-wide" data-view="advanced-stats"><span class="hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="hero-tile-text"><strong>Statistiche avanzate</strong><small>Carte più preziose, set quasi completi e spesa per completarli</small></span><span class="hero-tile-arrow" aria-hidden="true">›</span></button><button type="button" class="hero-tile hero-tile-wide" data-view="releases"><span class="hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="hero-tile-text"><strong>Uscite Pokémon</strong><small>Set e promo IT · EN · JP · ZH, aggiornati da soli</small></span><span class="news-badge hero-news-badge" data-releases-badge hidden>Novità</span><span class="hero-tile-arrow" aria-hidden="true">›</span></button><button type="button" class="hero-tile hero-tile-wide" data-view="shops"><span class="hero-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.8"/></svg></span><span class="hero-tile-text"><strong>Negozi Pokémon</strong><small>Città o CAP, in tutto il mondo</small></span><span class="hero-tile-arrow" aria-hidden="true">›</span></button></div></div><button class="pdq-home-card" type="button" data-view="partodaqui"><img id="pdq-home-photo" alt="Foto profilo Instagram di PARTO DA QUI"><span><strong>📸 PARTO DA QUI su Instagram</strong><small>Chi sono, cosa faccio e perché il prossimo acquisto lo giustifichiamo insieme.</small></span><span class="pdq-arrow" aria-hidden="true">›</span></button><div class="head"><h2>Il tuo riepilogo</h2><small>La tua raccolta</small></div><div class="stats"><div class="stat"><div class="stat-label">Carte possedute</div><div class="stat-value accent" id="total-cards">0</div></div><div class="stat"><div class="stat-label">Valore stimato</div><div class="stat-value" id="total-value">— €</div></div></div><div id="home-stats"></div><div class="head"><h2>La tua collezione</h2><small id="home-count">0 carte</small></div><div id="home-collection"></div><div class="footer">DaQuiDex · La tua collezione Pokémon, il suo valore.</div><button class="support-home-link support-open" type="button">💛 Supporta DaQuiDex</button><button class="feedback-home-link" type="button" data-view="feedback">💬 Dicci cosa ne pensi</button><button class="rarity-home-link" type="button" data-view="rarity-guide">⭐ Riconosci rarità e variante</button><button class="legal-home-link" type="button" data-view="legal">Privacy · Termini · App non ufficiale</button></section>
 <section class="view" id="search"><h1 class="page-title">Cerca carte</h1><p class="desc">Cerca per nome, codice set e numero: es. Charizard 223/197, OBF 223/197, Pikachu Lucca, 020/M-P. Poi scegli lingua e variante.</p><form id="search-form"><label class="field-label" for="search-input">Nome della carta o del Pokémon</label><input class="search" id="search-input" type="search" placeholder="Es. Charizard 223/197, OBF 223, Pikachu Lucca…" autocomplete="off" minlength="2" required></form><div class="meta-grid"><div><label class="field-label" for="filter-number">Numero carta</label><input class="search" id="filter-number" type="search" placeholder="Es. 223/197 o 020/M-P"></div></div><div class="status" id="search-status" aria-live="polite">Scrivi almeno 2 caratteri per iniziare la ricerca in italiano.</div><div class="results" id="search-results"></div></section>
@@ -1648,7 +1676,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="feedback-actions"><button class="feedback-send" type="submit">✉️ Invia via email</button><div class="feedback-alt-row"><button class="feedback-alt" type="button" id="feedback-copy">📋 Copia feedback</button><button class="feedback-alt" type="button" id="feedback-share">🔗 Condividi</button></div></div>
 <p class="feedback-status" id="feedback-status" aria-live="polite"></p>
 <div class="feedback-draft-row"><span class="feedback-draft-note" id="feedback-draft-note">La bozza resta salvata solo su questo dispositivo finché non la invii o la copi.</span><button class="feedback-clear" type="button" id="feedback-clear">Cancella bozza</button></div>
-</form></div></section><section class="view" id="legal"><button class="pdq-back" type="button" data-back="1">← Indietro</button><p class="legal-eyebrow">Trasparenza, senza giri di parole</p><h1 class="page-title">⚖️ Privacy e Termini</h1><p class="desc">DaQuiDex è gratuita per tutti. Qui trovi, in italiano semplice, come vengono trattati i tuoi dati, le regole d’uso dell’app e la dicitura sull’app non ufficiale Pokémon.</p><p class="legal-updated">Ultimo aggiornamento: 15 dicembre 2026 · Versione app 2026.12.15.55</p><div class="legal-jump"><button type="button" data-legal-target="legal-unofficial">App non ufficiale</button><button type="button" data-legal-target="legal-privacy">Privacy</button><button type="button" data-legal-target="legal-terms">Termini d’uso</button></div>
+</form></div></section><section class="view" id="legal"><button class="pdq-back" type="button" data-back="1">← Indietro</button><p class="legal-eyebrow">Trasparenza, senza giri di parole</p><h1 class="page-title">⚖️ Privacy e Termini</h1><p class="desc">DaQuiDex è gratuita per tutti. Qui trovi, in italiano semplice, come vengono trattati i tuoi dati, le regole d’uso dell’app e la dicitura sull’app non ufficiale Pokémon.</p><p class="legal-updated">Ultimo aggiornamento: 15 dicembre 2026 · Versione app 2026.12.15.56</p><div class="legal-jump"><button type="button" data-legal-target="legal-unofficial">App non ufficiale</button><button type="button" data-legal-target="legal-privacy">Privacy</button><button type="button" data-legal-target="legal-terms">Termini d’uso</button></div>
 <div class="legal-card legal-unofficial" id="legal-unofficial"><h2>⭐ App non ufficiale Pokémon</h2><p><strong>DaQuiDex è un progetto indipendente e non ufficiale.</strong> Non è affiliato, approvato, sponsorizzato o in alcun modo collegato a Nintendo, Creatures Inc., GAME FREAK inc. o The Pokémon Company.</p><p>Pokémon, i nomi dei Pokémon, i nomi dei set e degli altri prodotti, i marchi, le immagini delle carte e gli altri contenuti protetti appartengono ai rispettivi proprietari. In DaQuiDex sono mostrati solo in modo descrittivo, per permetterti di riconoscere, organizzare e tenere sotto controllo la <strong>tua collezione personale</strong>.</p><p>DaQuiDex non vende carte Pokémon e non è un negozio ufficiale: è uno strumento gratuito per collezionisti, creato da Emanuele Raffa nell’ambito del progetto PARTO DA QUI.</p></div>
 <div class="legal-card" id="legal-privacy"><h2>🔒 Privacy</h2>
 <h3>Chi tratta i tuoi dati</h3><p>DaQuiDex è un progetto personale di <strong>Emanuele Raffa</strong> (PARTO DA QUI). Per qualsiasi domanda sulla privacy, o per esercitare i tuoi diritti, puoi scrivere a <a href="mailto:emanueleraffa@icloud.com">emanueleraffa@icloud.com</a>. Non vengono raccolti dati per pubblicità mirata e i tuoi dati non vengono venduti.</p>
@@ -3720,7 +3748,7 @@ document.getElementById('modal-content').addEventListener('click',async e=>{
   const wish=e.target.closest('[data-missing-wish]');
   if(wish&&missingContext){
     const lang=missingContext.lang,id=wish.dataset.missingWish,wishId=lang+'::'+id;
-    if(wishlist.some(w=>w.id===wishId)){wishlist=wishlist.filter(w=>w.id!==wishId);wish.textContent='☆ Desideri'}else{wishlist.push({id:wishId,cardId:id,language:lang,name:wish.dataset.missingName,image:wish.dataset.missingImage});wish.textContent='✓ Desideri'}
+    if(wishlist.some(w=>w.id===wishId)){wishlist=wishlist.filter(w=>w.id!==wishId);wish.textContent='♡';renderExpansionDetail(true)}else{wishlist.push({id:wishId,cardId:id,language:lang,name:wish.dataset.missingName,image:wish.dataset.missingImage});wish.textContent='♥';renderExpansionDetail(true)}
     writeStore(WISHLIST_KEY,wishlist);renderWishlist();return;
   }
   const add=e.target.closest('[data-missing-add]');
@@ -3733,7 +3761,7 @@ document.getElementById('modal-content').addEventListener('click',async e=>{
       const variants=extractVariants(d);
       const done=okAdd=>{renderStats();renderCollection();openMissing(lang,setId)};
       showGenericVariantChoice(lang,id,d,variants,setId,done);
-    }catch(err){if(add&&add.isConnected){add.disabled=false;add.textContent='＋ Collezione'}alert('Varianti non caricate: '+err.message)}
+    }catch(err){if(add&&add.isConnected){add.disabled=false;add.textContent='＋ Aggiungi'}alert('Varianti non caricate: '+err.message)}
   }
 });
 // --- andamento valore + avvisi prezzo wishlist ---
@@ -8056,7 +8084,7 @@ function appUpdateChanged(baseline,current){
 }
 /* NEWS-PURE-END */
 const NEWS_KEY='daqu dex_news_v1',NEWS_SETTINGS_KEY='daqu dex_settings_v1';
-const APP_VERSION='2026.12.15.55';
+const APP_VERSION='2026.12.15.56';
 /* Prodotti sigillati (box, ETB, buste): nessuna fonte gratuita affidabile trovata.
    Struttura pronta: quando ci sarà una fonte stabile, i prodotti andranno qui
    come {name,date,note} e compariranno nella sezione Novità senza altre modifiche. */
@@ -8315,59 +8343,148 @@ async function openExpansion(setId){
     if(expDetailSetId===setId){expDetailCards=[];renderExpansionDetail()}
   }
 }
-let expDetailShown=160;
-function renderExpansionDetail(){
+
+/* --- Pagina set ordinata per numerazione (video Emanuele) --- */
+function expCardSortKey(card){
+  const raw=String(card?.localId||'').trim().toUpperCase();
+  const m=raw.match(/^([A-Z]*)0*(\d+)([A-Z]*)$/);
+  if(m)return[m[1]?1:0,m[1],Number(m[2]),m[3],raw];
+  const n=raw.match(/(\d+)/);
+  return[2,raw.replace(/\d+/g,''),n?Number(n[1]):999999,'',raw];
+}
+function expSortCards(cards){
+  return [...(cards||[])].sort((a,b)=>{
+    const ka=expCardSortKey(a),kb=expCardSortKey(b);
+    for(let i=0;i<ka.length;i++){if(ka[i]<kb[i])return-1;if(ka[i]>kb[i])return 1}
+    return String(a.id||'').localeCompare(String(b.id||''));
+  });
+}
+function expRaritySymbol(rarity){
+  const r=String(rarity||'').toLowerCase();
+  if(/comune|common/.test(r)&&!/non|uncommon/.test(r))return'●';
+  if(/non comune|uncommon/.test(r))return'◆';
+  if(/doppia|double/.test(r))return'★★';
+  if(/iper|hyper|gold|oro/.test(r))return'✦';
+  if(/illustrazione speciale|special illustration/.test(r))return'★✦';
+  if(/illustrazione|illustration/.test(r))return'✩';
+  if(/ultra/.test(r))return'★★';
+  if(/rara|rare|promo/.test(r))return'★';
+  return'•';
+}
+const _expMetaPending=new Set();
+function expPersistCardMeta(setId){
+  try{
+    const data=setDataCache.get('it::'+setId);
+    if(data&&expDetailSetId===setId)data.cards=expDetailCards;
+    const store=loadSetCacheStore();
+    if(store['it::'+setId]&&expDetailSetId===setId){store['it::'+setId].data.cards=expDetailCards;saveSetCacheStore(store)}
+  }catch(e){}
+}
+async function enrichExpansionMeta(setId,cards,priorityCount){
+  if(!setId||!Array.isArray(cards)||_expMetaPending.has(setId))return;
+  const todo=cards.filter(c=>c&&c.id&&(c.rarity===undefined||c.priceEur===undefined));
+  if(!todo.length)return;
+  _expMetaPending.add(setId);
+  const ordered=[...todo.slice(0,priorityCount||60),...todo.slice(priorityCount||60)];
+  let idx=0,done=0;
+  async function worker(){
+    while(idx<ordered.length){
+      if(expDetailSetId!==setId)return;
+      const card=ordered[idx++];
+      try{
+        const d=await fetchCardDetail('it',card.id);
+        card.rarity=d.rarity||'';
+        const variants=extractVariants(d);
+        const normal=variants.find(v=>/normale|normal/i.test(v.label+' '+v.key))||variants[0];
+        card.priceEur=normal?pickPrice(d,normal.key):pickPrice(d,'normal');
+      }catch(e){card.rarity=card.rarity||'';if(card.priceEur===undefined)card.priceEur=null}
+      done++;
+      if(done%16===0&&expDetailSetId===setId){expPersistCardMeta(setId);renderExpansionDetail(true)}
+      /* Oltre le visibili: ritmo gentile, niente raffica su set enormi. */
+      if(idx>(priorityCount||60))await new Promise(r=>setTimeout(r,60));
+    }
+  }
+  try{await Promise.all(Array.from({length:Math.min(4,ordered.length)},worker))}
+  finally{_expMetaPending.delete(setId);expPersistCardMeta(setId);if(expDetailSetId===setId)renderExpansionDetail(true)}
+}
+let expDetailShown=60;
+function renderExpansionDetail(keepScroll){
   const head=document.getElementById('exp-detail-head'),box=document.getElementById('exp-detail-cards'),status=document.getElementById('exp-detail-status');
   if(!head||!expDetailSetId)return;
+  const _scrollY=keepScroll?window.scrollY:0;
   const index=expansionsData?expSetIndex(expansionsData):null;
   const set=index?.byId.get(expDetailSetId)||{id:expDetailSetId,name:expDetailSetId,total:0,serieName:''};
   const ownedKeys=ownedKeysForSet(expDetailSetId);
-  const total=set.total||(expDetailCards?expDetailCards.length:0);
-  const owned=expDetailCards&&expDetailCards.length
-    ?expDetailCards.filter(c=>ownedKeys.has(normLocalId(c.localId))).length
+  const sorted=expDetailCards?expSortCards(expDetailCards):null;
+  const total=set.total||(sorted?sorted.length:0);
+  const owned=sorted&&sorted.length
+    ?sorted.filter(c=>ownedKeys.has(normLocalId(c.localId))).length
     :Math.min(ownedKeys.size,total?Math.max(0,total-1):ownedKeys.size);
+  const ownedValue=collection.filter(i=>deriveSetId(i,index||{byId:new Map(),byName:new Map()})===expDetailSetId)
+    .reduce((sum,i)=>sum+(typeof entryValue==='function'?entryValue(i):0),0);
+  const priced=sorted?sorted.filter(c=>typeof c.priceEur==='number'):[];
+  const setValue=priced.reduce((sum,c)=>sum+c.priceEur,0);
+  const rarityMap=new Map();
+  (sorted||[]).forEach(c=>{
+    if(!c.rarity)return;
+    if(!rarityMap.has(c.rarity))rarityMap.set(c.rarity,{total:0,owned:0});
+    const r=rarityMap.get(c.rarity);r.total++;if(ownedKeys.has(normLocalId(c.localId)))r.owned++;
+  });
+  const rarityHTML=rarityMap.size?'<div class="exp-rarity-row" aria-label="Completamento per rarità">'+[...rarityMap.entries()].map(([rarity,r])=>
+    '<span class="exp-rarity-chip'+(r.owned>=r.total?' done':'')+'"><i>'+expRaritySymbol(rarity)+'</i>'+escapeHTML(rarity)+' '+r.owned+'/'+r.total+'</span>').join('')+'</div>'
+    :(sorted&&sorted.length?'<div class="exp-rarity-row"><span class="exp-rarity-chip">Rarità in caricamento…</span></div>':'');
   const logo=expSymbolHTML(set);
-  head.innerHTML='<div class="exp-detail-head">'+logo+'<div><h1 class="page-title" style="margin:0">'+escapeHTML(set.name)+'</h1><p class="desc" style="margin:2px 0">'+escapeHTML(set.serieName||'')+'</p></div></div>'
-    +'<div class="set-progress"><div class="set-progress-top"><span><b>'+owned+'/'+total+'</b> carte uniche</span><b>'+expPctLabel(owned,total)+'</b></div><div class="exp-bar"><div class="exp-fill'+(total&&owned>=total?' complete':'')+'" style="width:'+expPct(owned,total)+'%"></div></div></div>';
+  head.innerHTML='<div class="exp-set-hero"><div class="exp-detail-head">'+logo+'<div><h1 class="page-title" style="margin:0">'+escapeHTML(String(set.name||'').trim())+'</h1><p class="desc" style="margin:2px 0">'+escapeHTML(set.serieName||'')+'</p></div></div>'
+    +'<div class="exp-set-stats">'
+    +'<div class="exp-set-stat"><small>Completamento</small><b>'+expPctLabel(owned,total)+'</b><span>'+owned+'/'+total+' carte uniche</span></div>'
+    +'<div class="exp-set-stat"><small>Valore possedute</small><b>'+fmtEur(ownedValue)+'</b><span>qualsiasi lingua/variante</span></div>'
+    +'<div class="exp-set-stat"><small>Valore set completo</small><b>'+(priced.length?fmtEur(setValue):'— €')+'</b><span>'+(sorted&&priced.length<sorted.length?'prezzi '+priced.length+'/'+sorted.length+' carte':'prezzo base Cardmarket')+'</span></div>'
+    +'</div>'+rarityHTML
+    +'<div class="set-progress" style="padding:12px 0 0"><div class="exp-bar"><div class="exp-fill'+(total&&owned>=total?' complete':'')+'" style="width:'+expPct(owned,total)+'%"></div></div></div></div>';
   if(expDetailCards===null){status.textContent='Carico le carte del set…';box.innerHTML='';return}
   if(!expDetailCards.length){status.textContent='';box.innerHTML='<div class="empty"><p>Carte del set non disponibili. Controlla la connessione e riprova.</p><button class="primary" id="exp-detail-retry">Riprova</button></div>';
     document.getElementById('exp-detail-retry')?.addEventListener('click',()=>openExpansion(expDetailSetId));return}
   const q=expDetailQuery.trim().toLowerCase();
-  const rows=expDetailCards.filter(card=>{
+  const rows=sorted.filter(card=>{
     const isOwned=ownedKeys.has(normLocalId(card.localId));
     if(expDetailFilter==='owned'&&!isOwned)return false;
     if(expDetailFilter==='missing'&&isOwned)return false;
     if(q&&!card.name.toLowerCase().includes(q)&&!card.localId.toLowerCase().includes(q))return false;
     return true;
   });
-  status.textContent=rows.length+' carte mostrate · tocca una carta: si apre il pannello con Quantità, Condizione, Lingua e Versione · evidenziate quelle che hai già (qualsiasi lingua)'+(rows.length>expDetailShown?' · prime '+expDetailShown+' visibili':'');
+  status.textContent=rows.length+' carte in ordine di numerazione · tocca una carta per aggiungerla con quantità, condizione, lingua e versione'+(rows.length>expDetailShown?' · prime '+expDetailShown+' visibili':'');
   queueSetCoversInDom();
   enrichSetImages(expDetailSetId,expDetailCards);
+  enrichExpansionMeta(expDetailSetId,sorted,Math.max(expDetailShown,60));
   box.innerHTML=rows.length?'<div class="exp-cards">'+rows.slice(0,expDetailShown).map(card=>{
     const qty=ownedKeys.get(normLocalId(card.localId))||0;
     const wished=wishlist.some(w=>w.id==='it::'+card.id);
-    const _src=cardImage(card);const img=_src?'<img src="'+escapeHTML(_src.replace('/high.webp','/low.webp'))+'" alt="'+escapeHTML(card.name)+'" loading="lazy" referrerpolicy="no-referrer" data-fallback-card="'+escapeHTML(card.id)+'" onerror="this.style.visibility=\'hidden\';queueCardImageFallbacks(this.parentElement)">':'<img alt="'+escapeHTML(card.name)+'" loading="lazy" referrerpolicy="no-referrer" data-fallback-card="'+escapeHTML(card.id)+'" style="visibility:hidden">';
-    return '<article class="exp-card '+(qty?'owned':'missing')+'" data-exp-card="'+escapeHTML(card.id)+'" tabindex="0" role="button" aria-label="Apri varianti di '+escapeHTML(card.name)+' numero '+escapeHTML(card.localId)+'">'+(qty?'<span class="exp-badge">✓ ×'+qty+'</span>':'')+img
-      +'<div class="exp-card-name">'+escapeHTML(card.name)+'</div><div class="exp-card-num">N. '+escapeHTML(card.localId)+(qty?' · ✓ Posseduta ×'+qty:' · Non posseduta')+'</div><div class="exp-card-tap">Tocca per aggiungere ›</div>'
-      +'<div class="inline-actions"><button type="button" data-exp-add="'+escapeHTML(card.id)+'">＋ Collezione</button>'
-      +'<button type="button" class="alt" data-exp-wish="'+escapeHTML(card.id)+'" data-exp-name="'+escapeHTML(card.name)+'" data-exp-image="'+escapeHTML(cardImage(card))+'">'+(wished?'✓ Desideri':'☆ Desideri')+'</button></div></article>';
+    const _src=cardImage(card);const img=_src?'<img src="'+escapeHTML(_src.replace('/high.webp','/low.webp'))+'" alt="'+escapeHTML(card.name)+'" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer" data-fallback-card="'+escapeHTML(card.id)+'" onerror="this.style.visibility=\'hidden\';queueCardImageFallbacks(this.parentElement)">':'<img alt="'+escapeHTML(card.name)+'" loading="lazy" decoding="async" fetchpriority="low" referrerpolicy="no-referrer" data-fallback-card="'+escapeHTML(card.id)+'" style="visibility:hidden">';
+    const price=typeof card.priceEur==='number'?fmtEur(card.priceEur):'— €';
+    return '<article class="exp-card '+(qty?'owned':'missing')+'" data-exp-card="'+escapeHTML(card.id)+'" tabindex="0" role="button" aria-label="Apri pannello aggiungi per '+escapeHTML(card.name)+' numero '+escapeHTML(card.localId)+(qty?', posseduta':' , mancante')+'">'
+      +'<div class="exp-card-media">'+(qty?'<span class="exp-badge">✓ ×'+qty+'</span>':'')+'<span class="exp-wish-dot'+(wished?' on':'')+'" aria-hidden="true">'+(wished?'♥':'♡')+'</span>'+img+'<span class="exp-price-chip">'+escapeHTML(price)+'</span></div>'
+      +'<div class="exp-card-name">'+escapeHTML(card.name)+'</div><div class="exp-card-num">N. '+escapeHTML(card.localId)+(qty?' · ✓ Posseduta ×'+qty:' · Mancante')+'</div>'
+      +'<div class="exp-card-rarity">'+(card.rarity?expRaritySymbol(card.rarity)+' '+escapeHTML(card.rarity):'')+'</div>'
+      +'<div class="inline-actions"><button type="button" data-exp-add="'+escapeHTML(card.id)+'">＋ Aggiungi</button>'
+      +'<button type="button" class="alt" data-exp-wish="'+escapeHTML(card.id)+'" data-exp-name="'+escapeHTML(card.name)+'" data-exp-image="'+escapeHTML(cardImage(card))+'" aria-label="'+(wished?'Rimuovi dai desideri':'Aggiungi ai desideri')+'">'+(wished?'♥':'♡')+'</button></div></article>';
   }).join('')+'</div>'+(rows.length>expDetailShown?'<button type="button" class="dq-more" data-exp-more>Mostra altre carte ('+(rows.length-expDetailShown)+' restanti)</button>':''):'<div class="empty"><p>Nessuna carta con questi filtri.</p></div>';
   queueCardImageFallbacks(box);
+  if(keepScroll&&_scrollY)window.scrollTo(0,_scrollY);
 }
 document.getElementById('exp-detail-back')?.addEventListener('click',()=>showView('expansions'));
-let _expDetailTimer=null;document.getElementById('exp-detail-search')?.addEventListener('input',e=>{expDetailQuery=e.target.value;expDetailShown=160;clearTimeout(_expDetailTimer);_expDetailTimer=setTimeout(renderExpansionDetail,140)});
+let _expDetailTimer=null;document.getElementById('exp-detail-search')?.addEventListener('input',e=>{expDetailQuery=e.target.value;expDetailShown=60;clearTimeout(_expDetailTimer);_expDetailTimer=setTimeout(renderExpansionDetail,140)});
 document.getElementById('exp-detail-filters')?.addEventListener('click',e=>{
   const b=e.target.closest('[data-exp-detail-filter]');if(!b)return;
-  expDetailFilter=b.dataset.expDetailFilter;expDetailShown=160;
+  expDetailFilter=b.dataset.expDetailFilter;expDetailShown=60;
   document.querySelectorAll('#exp-detail-filters button').forEach(x=>x.classList.toggle('active',x===b));
   renderExpansionDetail();
 });
 document.getElementById('exp-detail-cards')?.addEventListener('click',async e=>{
-  if(e.target.closest('[data-exp-more]')){expDetailShown+=160;renderExpansionDetail();return}
+  if(e.target.closest('[data-exp-more]')){expDetailShown+=60;renderExpansionDetail();return}
   const wish=e.target.closest('[data-exp-wish]');
   if(wish){
     const id=wish.dataset.expWish,wishId='it::'+id;
-    if(wishlist.some(w=>w.id===wishId)){wishlist=wishlist.filter(w=>w.id!==wishId);wish.textContent='☆ Desideri'}else{wishlist.push({id:wishId,cardId:id,language:'it',name:wish.dataset.expName,image:wish.dataset.expImage,setId:expDetailSetId});wish.textContent='✓ Desideri'}
+    if(wishlist.some(w=>w.id===wishId)){wishlist=wishlist.filter(w=>w.id!==wishId);wish.textContent='♡';renderExpansionDetail(true)}else{wishlist.push({id:wishId,cardId:id,language:'it',name:wish.dataset.expName,image:wish.dataset.expImage,setId:expDetailSetId});wish.textContent='♥';renderExpansionDetail(true)}
     writeStore(WISHLIST_KEY,wishlist);renderWishlist();return;
   }
   const add=e.target.closest('[data-exp-add]');
@@ -8378,12 +8495,12 @@ document.getElementById('exp-detail-cards')?.addEventListener('click',async e=>{
     try{
       const d=await fetchCardDetail('it',id);
       const variants=extractVariants(d);
-      const done=okAdd=>{if(okAdd){renderStats();renderCollection();renderExpansionDetail()}else if(add&&add.isConnected){add.disabled=false;add.textContent='＋ Collezione'}};
+      const done=okAdd=>{if(okAdd){renderStats();renderCollection();renderExpansionDetail()}else if(add&&add.isConnected){add.disabled=false;add.textContent='＋ Aggiungi'}};
       /* Toccare la carta nel set apre sempre le varianti documentate
          (standard/holo/reverse/altre), anche se è una sola: quantità,
          prezzo e stato posseduta restano visibili prima di aggiungere. */
       showGenericVariantChoice('it',id,d,variants,expDetailSetId,done);
-    }catch(err){if(add&&add.isConnected){add.disabled=false;add.textContent='＋ Collezione'}alert('Varianti non caricate: '+err.message)}
+    }catch(err){if(add&&add.isConnected){add.disabled=false;add.textContent='＋ Aggiungi'}alert('Varianti non caricate: '+err.message)}
   }
 });
 
