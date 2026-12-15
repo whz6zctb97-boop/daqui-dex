@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual"><meta name="theme-color" content="#101216"><meta name="color-scheme" content="dark"><script>if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('dq-android')</script><meta name="description" content="DaQuiDex: organizza la tua collezione Pokémon."><meta name="daquidex-version" content="2026.12.15.67"><link rel="manifest" href="manifest.webmanifest"><link rel="preconnect" href="https://api.tcgdex.net" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://assets.tcgdex.net"><link rel="dns-prefetch" href="https://aajejgsxngaeeejjloql.supabase.co"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DaQuiDex"><meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><meta name="application-name" content="DaQuiDex"><title>DaQuiDex — La tua collezione Pokémon</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual"><meta name="theme-color" content="#101216"><meta name="color-scheme" content="dark"><script>if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('dq-android')</script><meta name="description" content="DaQuiDex: organizza la tua collezione Pokémon."><meta name="daquidex-version" content="2026.12.15.68"><link rel="manifest" href="manifest.webmanifest"><link rel="preconnect" href="https://api.tcgdex.net" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://assets.tcgdex.net"><link rel="dns-prefetch" href="https://aajejgsxngaeeejjloql.supabase.co"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DaQuiDex"><meta name="format-detection" content="telephone=no,date=no,address=no,email=no"><meta name="application-name" content="DaQuiDex"><title>DaQuiDex — La tua collezione Pokémon</title>
 <style>
 :root{color-scheme:dark;--bg:#17191d;--surface:#22252b;--raised:#2b3038;--line:#3b414c;--yellow:#ffda45;--text:#f7f7f4;--muted:#a5aab4;--danger:#ff8585}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.app{width:min(100%,700px);margin:auto;padding:0 17px calc(100px + env(safe-area-inset-bottom))}header{display:flex;align-items:center;justify-content:space-between;padding:22px 0 18px}.brand{font-size:25px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--yellow)}.avatar{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--yellow);font-size:19px}.view{display:none}.view.active{display:block}.eyebrow{font-size:11px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase;color:var(--yellow)}.hero{position:relative;overflow:hidden;padding:24px;border:1px solid #51482b;border-radius:22px;background:linear-gradient(135deg,#393426,#25272d)}.hero:after{content:"◉";position:absolute;right:-8px;top:-15px;font-size:145px;color:#ffda4510}.hero h1{position:relative;max-width:360px;margin:12px 0 9px;font-size:30px;line-height:1.1;letter-spacing:-.8px}.hero p{position:relative;max-width:350px;margin:0;color:#c4c6cc;font-size:14px;line-height:1.55}.primary{margin-top:17px;padding:13px 17px;border:0;border-radius:12px;background:var(--yellow);color:#17191d;font-weight:850}.head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 13px}.head h2{margin:0;font-size:18px}.head small{color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat{padding:17px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.stat-label{font-size:12px;color:var(--muted)}.stat-value{margin-top:8px;font-size:25px;font-weight:850}.accent{color:var(--yellow)}.page-title{margin:13px 0 7px;font-size:27px;letter-spacing:-.6px}.desc{margin:0 0 19px;color:var(--muted);font-size:14px;line-height:1.5}.search,.control{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text);outline:none}.search:focus,.control:focus{border-color:var(--yellow)}.field-label{display:block;margin:14px 0 7px;color:var(--muted);font-size:12px;font-weight:750}.hint,.status{margin:13px 0;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:13px;line-height:1.5}.status.error{color:var(--danger);border-color:#754747}.results,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}.card{min-width:0;padding:11px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}.image-wrap{position:relative;width:100%;height:180px;border-radius:9px;overflow:hidden;background:#191b20}.card img{display:block;width:100%;height:100%;object-fit:contain;border-radius:9px;background:#191b20}.image-fallback{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px;text-align:center;color:var(--muted);background:linear-gradient(145deg,#292d35,#1c1f25)}.image-fallback[hidden]{display:none}.image-fallback span:first-child{font-size:34px}.image-fallback span:last-child{font-size:11px;line-height:1.35}.card-name{margin:9px 0 4px;font-size:13px;font-weight:800;line-height:1.3}.card-meta{min-height:29px;color:var(--muted);font-size:11px;line-height:1.35}.card button,.qty button{width:100%;margin-top:9px;padding:10px;border:0;border-radius:10px;background:var(--yellow);color:#17191d;font-size:12px;font-weight:850}.card button.secondary{background:#414650;color:#fff}.card .variant-panel{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.language-choice{width:100%;margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-size:12px}.match-row{margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised)}.match-name{font-size:12px;font-weight:750}.match-name span{color:var(--muted);font-weight:400}.match-row button{margin-top:7px}.variant-note{margin:7px 0;color:var(--muted);font-size:11px;line-height:1.4}.qty{display:flex;align-items:center;gap:8px;margin-top:9px}.qty button{width:36px;margin:0;padding:8px}.qty span{flex:1;text-align:center;font-weight:800}.empty{padding:25px 17px;text-align:center;border:1px dashed #4b515d;border-radius:17px;background:var(--surface)}.empty-icon{font-size:35px;margin-bottom:8px}.empty h3{margin:0 0 7px;font-size:16px}.empty p{max-width:350px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.55}.bottom{position:fixed;z-index:5;right:0;bottom:0;left:0;padding:9px 8px calc(9px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#1c1e23f7;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.nav{display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,700px);margin:auto}.nav button{padding:5px 2px;border:0;background:none;color:var(--muted);font-size:11px}.nav button span{display:block;margin-bottom:4px;font-size:20px}.nav button.active{color:var(--yellow);font-weight:850}.footer{text-align:center;color:#777e89;font-size:11px;margin:25px 0 0}.small-button{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-size:12px}@media(min-width:560px){.results,.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.image-wrap{height:205px}}
 
@@ -1742,7 +1742,7 @@ h1 .dq-ic,h2 .dq-ic,h3 .dq-ic{width:1.08em;height:1.08em;vertical-align:-.18em}
 <div class="feedback-actions"><button class="feedback-send" type="submit">✉️ Invia via email</button><div class="feedback-alt-row"><button class="feedback-alt" type="button" id="feedback-copy">📋 Copia feedback</button><button class="feedback-alt" type="button" id="feedback-share">🔗 Condividi</button></div></div>
 <p class="feedback-status" id="feedback-status" aria-live="polite"></p>
 <div class="feedback-draft-row"><span class="feedback-draft-note" id="feedback-draft-note">La bozza resta salvata solo su questo dispositivo finché non la invii o la copi.</span><button class="feedback-clear" type="button" id="feedback-clear">Cancella bozza</button></div>
-</form></div></section><section class="view" id="legal"><button class="pdq-back" type="button" data-back="1">← Indietro</button><p class="legal-eyebrow">Trasparenza, senza giri di parole</p><h1 class="page-title">⚖️ Privacy e Termini</h1><p class="desc">DaQuiDex è gratuita per tutti. Qui trovi, in italiano semplice, come vengono trattati i tuoi dati, le regole d’uso dell’app e la dicitura sull’app non ufficiale Pokémon.</p><p class="legal-updated">Ultimo aggiornamento: 15 dicembre 2026 · Versione app 2026.12.15.67</p><div class="legal-jump"><button type="button" data-legal-target="legal-unofficial">App non ufficiale</button><button type="button" data-legal-target="legal-privacy">Privacy</button><button type="button" data-legal-target="legal-terms">Termini d’uso</button></div>
+</form></div></section><section class="view" id="legal"><button class="pdq-back" type="button" data-back="1">← Indietro</button><p class="legal-eyebrow">Trasparenza, senza giri di parole</p><h1 class="page-title">⚖️ Privacy e Termini</h1><p class="desc">DaQuiDex è gratuita per tutti. Qui trovi, in italiano semplice, come vengono trattati i tuoi dati, le regole d’uso dell’app e la dicitura sull’app non ufficiale Pokémon.</p><p class="legal-updated">Ultimo aggiornamento: 15 dicembre 2026 · Versione app 2026.12.15.68</p><div class="legal-jump"><button type="button" data-legal-target="legal-unofficial">App non ufficiale</button><button type="button" data-legal-target="legal-privacy">Privacy</button><button type="button" data-legal-target="legal-terms">Termini d’uso</button></div>
 <div class="legal-card legal-unofficial" id="legal-unofficial"><h2>⭐ App non ufficiale Pokémon</h2><p><strong>DaQuiDex è un progetto indipendente e non ufficiale.</strong> Non è affiliato, approvato, sponsorizzato o in alcun modo collegato a Nintendo, Creatures Inc., GAME FREAK inc. o The Pokémon Company.</p><p>Pokémon, i nomi dei Pokémon, i nomi dei set e degli altri prodotti, i marchi, le immagini delle carte e gli altri contenuti protetti appartengono ai rispettivi proprietari. In DaQuiDex sono mostrati solo in modo descrittivo, per permetterti di riconoscere, organizzare e tenere sotto controllo la <strong>tua collezione personale</strong>.</p><p>DaQuiDex non vende carte Pokémon e non è un negozio ufficiale: è uno strumento gratuito per collezionisti, creato da Emanuele Raffa nell’ambito del progetto PARTO DA QUI.</p></div>
 <div class="legal-card" id="legal-privacy"><h2>🔒 Privacy</h2>
 <h3>Chi tratta i tuoi dati</h3><p>DaQuiDex è un progetto personale di <strong>Emanuele Raffa</strong> (PARTO DA QUI). Per qualsiasi domanda sulla privacy, o per esercitare i tuoi diritti, puoi scrivere a <a href="mailto:emanueleraffa@icloud.com">emanueleraffa@icloud.com</a>. Non vengono raccolti dati per pubblicità mirata e i tuoi dati non vengono venduti.</p>
@@ -8536,7 +8536,7 @@ function appUpdateChanged(baseline,current){
 }
 /* NEWS-PURE-END */
 const NEWS_KEY='daqu dex_news_v1',NEWS_SETTINGS_KEY='daqu dex_settings_v1';
-const APP_VERSION='2026.12.15.67';
+const APP_VERSION='2026.12.15.68';
 /* Prodotti sigillati (box, ETB, buste): nessuna fonte gratuita affidabile trovata.
    Struttura pronta: quando ci sarà una fonte stabile, i prodotti andranno qui
    come {name,date,note} e compariranno nella sezione Novità senza altre modifiche. */
@@ -14019,4 +14019,164 @@ html.dq-android .tutorial-card,html.dq-android .install-guide-card{max-height:ca
   window.__dqAndroid66={standalone:!!standalone,entries:function(){return entries}};
 })();
 </script>
+<style id="restyling-68">
+/* DaQuiDex v68 — restyling estetico premium.
+   Solo presentazione: nessuna funzione, dato o layout strutturale toccato.
+   Palette: nero antracite, oro, viola e magenta contenuti. */
+:root{
+  --dq-gold:#ffd23f;--dq-gold-soft:#ffe58a;--dq-amber:#ffb02e;
+  --dq-violet:#8b5cf6;--dq-magenta:#d946ef;
+  --dq-ink:#101216;--dq-surface-1:#22272f;--dq-surface-2:#171b21;
+  --dq-hairline:rgba(255,255,255,.09);
+  --dq-card-bg:linear-gradient(165deg,rgba(255,255,255,.045),rgba(255,255,255,0) 42%),linear-gradient(165deg,var(--dq-surface-1),var(--dq-surface-2));
+  --dq-glow-gold:0 14px 34px rgba(255,183,43,.16);
+}
+/* --- Sfondo ambientale: aurora statica oro/viola/magenta, zero blur animato --- */
+body{background:var(--dq-ink)}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(560px 340px at 85% -120px,rgba(255,210,63,.13),transparent 65%),
+    radial-gradient(520px 380px at -140px 32%,rgba(139,92,246,.10),transparent 65%),
+    radial-gradient(480px 360px at 115% 78%,rgba(217,70,239,.07),transparent 65%),
+    linear-gradient(180deg,#12141a 0%,#101216 38%,#0e1014 100%)}
+.app{position:relative;z-index:1}
+::selection{background:rgba(255,210,63,.85);color:#1b1608}
+/* --- Header: firma con filo oro-viola --- */
+header{border-bottom:1px solid transparent;
+  background-image:linear-gradient(180deg,rgba(16,18,22,.96),rgba(16,18,22,.82) 74%,rgba(16,18,22,0)),linear-gradient(90deg,transparent,rgba(255,210,63,.35),rgba(217,70,239,.28),transparent);
+  background-size:100% 100%,100% 1px;background-repeat:no-repeat;background-position:0 0,0 100%}
+.brand small{color:#c9a94e}
+.notif-btn,.avatar{box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 8px 20px rgba(0,0,0,.30)}
+.avatar{border-color:rgba(255,210,63,.45)}
+/* --- Gerarchia titoli di pagina --- */
+.page-title{position:relative;padding-bottom:14px}
+.page-title::after{content:"";position:absolute;left:2px;bottom:0;width:56px;height:4px;border-radius:99px;
+  background:linear-gradient(90deg,var(--dq-gold-soft),var(--dq-amber) 55%,var(--dq-magenta));
+  box-shadow:0 4px 14px rgba(255,183,43,.35)}
+.desc{color:#c2c9d4}
+.eyebrow{color:var(--dq-gold-soft)}
+/* --- Intestazioni di sezione: barretta gradiente + conteggio a pillola --- */
+.head{align-items:center;gap:12px}
+.head h2{position:relative;padding-left:15px}
+.head h2::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:5px;height:1.05em;border-radius:99px;
+  background:linear-gradient(180deg,var(--dq-gold-soft),var(--dq-amber) 55%,var(--dq-magenta));
+  box-shadow:0 0 12px rgba(255,183,43,.40)}
+.head small{padding:5px 11px;border:1px solid rgba(255,210,63,.28);border-radius:999px;
+  background:linear-gradient(160deg,rgba(255,210,63,.10),rgba(139,92,246,.08));color:#e8d9a8;font-weight:750;flex:0 1 auto;max-width:46%;white-space:normal;text-align:center;line-height:1.35;overflow-wrap:anywhere}
+/* --- Hero: bordo luminoso e alone più ricco --- */
+.hero{border-color:rgba(255,210,63,.34);
+  background:
+    radial-gradient(460px 240px at 112% -50px,rgba(255,210,63,.24),transparent 62%),
+    radial-gradient(340px 230px at -12% 118%,rgba(217,70,239,.13),transparent 62%),
+    radial-gradient(300px 200px at 55% 125%,rgba(139,92,246,.12),transparent 65%),
+    linear-gradient(150deg,#2a2620,#1d2027 55%,#171a20);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 26px 60px rgba(0,0,0,.50)}
+.hero h1 em{background:linear-gradient(112deg,#fff3b0 0%,var(--dq-gold) 38%,var(--dq-amber) 72%,#ff9de2 115%)}
+/* --- Tile accessi rapidi: un accento colore per funzione --- */
+.hero-tile{border-color:var(--dq-hairline)}
+.hero-tile:nth-child(2) .hero-tile-icon{color:#c4b5fd;border-color:rgba(139,92,246,.45);
+  background:radial-gradient(circle at 34% 26%,rgba(139,92,246,.34),rgba(139,92,246,.08) 68%)}
+.hero-tile:nth-child(3) .hero-tile-icon{color:#f0abfc;border-color:rgba(217,70,239,.42);
+  background:radial-gradient(circle at 34% 26%,rgba(217,70,239,.30),rgba(217,70,239,.07) 68%)}
+.hero-tile:nth-child(5) .hero-tile-icon{color:#fcd34d;border-color:rgba(255,176,46,.48);
+  background:radial-gradient(circle at 34% 26%,rgba(255,176,46,.34),rgba(255,176,46,.08) 68%)}
+.hero-tile:nth-child(6) .hero-tile-icon{color:#c4b5fd;border-color:rgba(139,92,246,.45);
+  background:radial-gradient(circle at 34% 26%,rgba(139,92,246,.32),rgba(139,92,246,.07) 68%)}
+.hero-tile:nth-child(8) .hero-tile-icon{color:#f0abfc;border-color:rgba(217,70,239,.42);
+  background:radial-gradient(circle at 34% 26%,rgba(217,70,239,.28),rgba(217,70,239,.06) 68%)}
+.hero-tile-text strong{letter-spacing:-.2px}
+.hero-tile-text small{color:#aeb6c2;line-height:1.4}
+/* --- Card e pannelli: superficie unica, filo di luce superiore --- */
+.card,.sg-card,.adv-panel,.legal-card,.shop-card,.ach-badge,.variant-choice,.candidate{
+  border-color:var(--dq-hairline);background:var(--dq-card-bg);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 14px 32px rgba(0,0,0,.34)}
+.cards .card:nth-child(3n+2){background:radial-gradient(200px 120px at 100% 0%,rgba(139,92,246,.10),transparent 62%),var(--dq-card-bg)}
+.cards .card:nth-child(3n){background:radial-gradient(200px 120px at 100% 0%,rgba(217,70,239,.08),transparent 62%),var(--dq-card-bg)}
+.card-name{letter-spacing:-.2px}
+.card-meta{color:#a9b1be}
+.price{font-weight:850}
+.image-wrap{border-radius:14px;background:radial-gradient(160px 110px at 50% 0%,rgba(255,210,63,.10),transparent 68%),linear-gradient(170deg,#262c36,#181c23);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+/* --- Statistiche: numero protagonista --- */
+.stat{border-color:var(--dq-hairline)}
+.stat-label{letter-spacing:.14em;text-transform:uppercase;font-size:10.5px;color:#c9a94e;font-weight:800}
+.stat-value{letter-spacing:-.8px}
+/* --- Pulsanti --- */
+.big-btn,.primary{border-radius:18px}
+.big-btn.alt,.ghost-cta,.small-button{border-color:rgba(255,255,255,.13);
+  background:linear-gradient(160deg,#2a303b,#20242d);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 12px 26px rgba(0,0,0,.28)}
+.pdq-back{display:inline-flex;align-items:center;gap:2px;padding:8px 14px 8px 10px;border:1px solid rgba(255,210,63,.30);border-radius:999px;
+  background:linear-gradient(160deg,rgba(255,210,63,.10),rgba(139,92,246,.07));color:var(--dq-gold-soft)}
+/* --- Campi e ricerca --- */
+.search,.control{border-color:rgba(255,255,255,.12);border-radius:17px;
+  background:linear-gradient(180deg,rgba(255,255,255,.04),transparent),#191d24}
+.search:focus,.control:focus{border-color:var(--dq-gold);
+  box-shadow:0 0 0 4px rgba(255,210,63,.16),0 0 0 1px rgba(217,70,239,.25),0 14px 30px rgba(0,0,0,.24)}
+.field-label{color:#d8c98f;font-weight:800}
+/* --- Chip e filtri --- */
+.exp-chips button,.rel-chips button{border-color:rgba(255,255,255,.12);
+  background:linear-gradient(160deg,#262c36,#1e232c);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.exp-chips button.active,.rel-chips button.active,.exp-chips button[aria-pressed="true"]{
+  border-color:rgba(255,210,63,.65);color:#1b1608;font-weight:850;
+  background:linear-gradient(120deg,var(--dq-gold-soft),var(--dq-gold) 55%,var(--dq-amber));
+  box-shadow:var(--dq-glow-gold)}
+.exp-variant-chip{border-color:rgba(255,255,255,.14)}
+/* --- Progressi: oro che sfuma nel magenta --- */
+.progress-fill,.exp-fill{background:linear-gradient(90deg,var(--dq-amber),var(--dq-gold) 55%,var(--dq-magenta));
+  box-shadow:0 0 14px rgba(255,183,43,.45)}
+/* --- Stati vuoti: medaglione più presente --- */
+.empty{border-color:rgba(255,210,63,.22);
+  background:radial-gradient(320px 180px at 50% 0%,rgba(255,210,63,.11),transparent 64%),
+             radial-gradient(260px 170px at 50% 115%,rgba(139,92,246,.10),transparent 65%),
+             linear-gradient(160deg,#22272f,#181c22)}
+.empty-icon{filter:drop-shadow(0 8px 18px rgba(255,183,43,.25))}
+/* --- Pannelli/modali: maniglia e bordo luminoso --- */
+.modal{border-color:rgba(255,210,63,.20)}
+.modal-head{padding-bottom:12px;border-bottom:1px solid var(--dq-hairline)}
+/* --- Navigazione inferiore: vetro scuro con filo oro --- */
+.bottom{border:1px solid rgba(255,210,63,.20);
+  background:linear-gradient(180deg,rgba(34,38,47,.96),rgba(19,21,27,.97));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 44px rgba(0,0,0,.55)}
+.nav button{border-radius:15px;color:#aeb6c2}
+.nav button.active{color:var(--dq-gold-soft);
+  background:radial-gradient(90px 54px at 50% 0%,rgba(255,210,63,.26),transparent 70%),linear-gradient(180deg,rgba(255,210,63,.13),rgba(217,70,239,.06));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 0 0 1px rgba(255,210,63,.18)}
+/* --- Card PARTO DA QUI e footer --- */
+.pdq-home-card{border-color:rgba(217,70,239,.30);
+  background:radial-gradient(300px 160px at 100% 0%,rgba(217,70,239,.14),transparent 62%),
+             radial-gradient(260px 150px at 0% 115%,rgba(255,210,63,.10),transparent 62%),
+             linear-gradient(160deg,#242933,#191d24);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 16px 36px rgba(0,0,0,.36)}
+.footer{padding-top:18px;border-top:1px solid var(--dq-hairline);text-align:center;letter-spacing:.02em}
+/* --- Scan box --- */
+.scan-box{border-color:rgba(255,210,63,.30);
+  background:radial-gradient(360px 200px at 100% 0%,rgba(255,210,63,.12),transparent 62%),
+             radial-gradient(300px 190px at 0% 115%,rgba(139,92,246,.10),transparent 62%),
+             linear-gradient(165deg,#24211a,#1a1e25)}
+/* --- Piccoli schermi: ritmo compatto, niente overflow --- */
+@media(max-width:380px){
+  .page-title{padding-bottom:12px}
+  .head{gap:9px}
+  .head small{padding:4px 9px;font-size:11.5px}
+  .big-btn,.primary{border-radius:16px}
+}
+@media(max-width:330px){
+  .head small{white-space:normal;text-align:center}
+}
+/* --- Desktop: respiro editoriale --- */
+@media(min-width:760px){
+  .head{margin-top:44px}
+  .desc{font-size:15.5px}
+}
+/* --- Movimento ridotto e fascia bassa: aurora più leggera --- */
+@media(prefers-reduced-motion:reduce){
+  .progress-fill,.exp-fill{box-shadow:none}
+}
+html.dq-low-end body::before{background:linear-gradient(180deg,#12141a,#0e1014)}
+@media(forced-colors:active){
+  body::before{display:none}
+  .page-title::after,.head h2::before{background:CanvasText;box-shadow:none}
+}
+</style>
 </body></html>
