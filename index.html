@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101216"><meta name="description" content="DaQuiDex: organizza la tua collezione Pokémon."><meta name="daquidex-version" content="2026.12.15.46"><link rel="manifest" href="manifest.webmanifest"><link rel="preconnect" href="https://api.tcgdex.net" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://assets.tcgdex.net"><link rel="dns-prefetch" href="https://aajejgsxngaeeejjloql.supabase.co"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DaQuiDex"><meta name="application-name" content="DaQuiDex"><title>DaQuiDex — La tua collezione Pokémon</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101216"><meta name="description" content="DaQuiDex: organizza la tua collezione Pokémon."><meta name="daquidex-version" content="2026.12.15.47"><link rel="manifest" href="manifest.webmanifest"><link rel="preconnect" href="https://api.tcgdex.net" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="dns-prefetch" href="https://assets.tcgdex.net"><link rel="dns-prefetch" href="https://aajejgsxngaeeejjloql.supabase.co"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DaQuiDex"><meta name="application-name" content="DaQuiDex"><title>DaQuiDex — La tua collezione Pokémon</title>
 <style>
 :root{color-scheme:dark;--bg:#17191d;--surface:#22252b;--raised:#2b3038;--line:#3b414c;--yellow:#ffda45;--text:#f7f7f4;--muted:#a5aab4;--danger:#ff8585}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}.app{width:min(100%,700px);margin:auto;padding:0 17px calc(100px + env(safe-area-inset-bottom))}header{display:flex;align-items:center;justify-content:space-between;padding:22px 0 18px}.brand{font-size:25px;font-weight:900;letter-spacing:-1px}.brand span{color:var(--yellow)}.avatar{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--yellow);font-size:19px}.view{display:none}.view.active{display:block}.eyebrow{font-size:11px;font-weight:850;letter-spacing:1.6px;text-transform:uppercase;color:var(--yellow)}.hero{position:relative;overflow:hidden;padding:24px;border:1px solid #51482b;border-radius:22px;background:linear-gradient(135deg,#393426,#25272d)}.hero:after{content:"◉";position:absolute;right:-8px;top:-15px;font-size:145px;color:#ffda4510}.hero h1{position:relative;max-width:360px;margin:12px 0 9px;font-size:30px;line-height:1.1;letter-spacing:-.8px}.hero p{position:relative;max-width:350px;margin:0;color:#c4c6cc;font-size:14px;line-height:1.55}.primary{margin-top:17px;padding:13px 17px;border:0;border-radius:12px;background:var(--yellow);color:#17191d;font-weight:850}.head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 13px}.head h2{margin:0;font-size:18px}.head small{color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat{padding:17px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.stat-label{font-size:12px;color:var(--muted)}.stat-value{margin-top:8px;font-size:25px;font-weight:850}.accent{color:var(--yellow)}.page-title{margin:13px 0 7px;font-size:27px;letter-spacing:-.6px}.desc{margin:0 0 19px;color:var(--muted);font-size:14px;line-height:1.5}.search,.control{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text);outline:none}.search:focus,.control:focus{border-color:var(--yellow)}.field-label{display:block;margin:14px 0 7px;color:var(--muted);font-size:12px;font-weight:750}.hint,.status{margin:13px 0;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--muted);font-size:13px;line-height:1.5}.status.error{color:var(--danger);border-color:#754747}.results,.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}.card{min-width:0;padding:11px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}.image-wrap{position:relative;width:100%;height:180px;border-radius:9px;overflow:hidden;background:#191b20}.card img{display:block;width:100%;height:100%;object-fit:contain;border-radius:9px;background:#191b20}.image-fallback{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:12px;text-align:center;color:var(--muted);background:linear-gradient(145deg,#292d35,#1c1f25)}.image-fallback[hidden]{display:none}.image-fallback span:first-child{font-size:34px}.image-fallback span:last-child{font-size:11px;line-height:1.35}.card-name{margin:9px 0 4px;font-size:13px;font-weight:800;line-height:1.3}.card-meta{min-height:29px;color:var(--muted);font-size:11px;line-height:1.35}.card button,.qty button{width:100%;margin-top:9px;padding:10px;border:0;border-radius:10px;background:var(--yellow);color:#17191d;font-size:12px;font-weight:850}.card button.secondary{background:#414650;color:#fff}.card .variant-panel{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.language-choice{width:100%;margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-size:12px}.match-row{margin-top:9px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--raised)}.match-name{font-size:12px;font-weight:750}.match-name span{color:var(--muted);font-weight:400}.match-row button{margin-top:7px}.variant-note{margin:7px 0;color:var(--muted);font-size:11px;line-height:1.4}.qty{display:flex;align-items:center;gap:8px;margin-top:9px}.qty button{width:36px;margin:0;padding:8px}.qty span{flex:1;text-align:center;font-weight:800}.empty{padding:25px 17px;text-align:center;border:1px dashed #4b515d;border-radius:17px;background:var(--surface)}.empty-icon{font-size:35px;margin-bottom:8px}.empty h3{margin:0 0 7px;font-size:16px}.empty p{max-width:350px;margin:0 auto;color:var(--muted);font-size:13px;line-height:1.55}.bottom{position:fixed;z-index:5;right:0;bottom:0;left:0;padding:9px 8px calc(9px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#1c1e23f7;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}.nav{display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,700px);margin:auto}.nav button{padding:5px 2px;border:0;background:none;color:var(--muted);font-size:11px}.nav button span{display:block;margin-bottom:4px;font-size:20px}.nav button.active{color:var(--yellow);font-weight:850}.footer{text-align:center;color:#777e89;font-size:11px;margin:25px 0 0}.small-button{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--raised);color:var(--text);font-size:12px}@media(min-width:560px){.results,.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.image-wrap{height:205px}}
 
@@ -1616,7 +1616,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="feedback-actions"><button class="feedback-send" type="submit">✉️ Invia via email</button><div class="feedback-alt-row"><button class="feedback-alt" type="button" id="feedback-copy">📋 Copia feedback</button><button class="feedback-alt" type="button" id="feedback-share">🔗 Condividi</button></div></div>
 <p class="feedback-status" id="feedback-status" aria-live="polite"></p>
 <div class="feedback-draft-row"><span class="feedback-draft-note" id="feedback-draft-note">La bozza resta salvata solo su questo dispositivo finché non la invii o la copi.</span><button class="feedback-clear" type="button" id="feedback-clear">Cancella bozza</button></div>
-</form></div></section><section class="view" id="legal"><button class="pdq-back" type="button" data-back="1">← Indietro</button><p class="legal-eyebrow">Trasparenza, senza giri di parole</p><h1 class="page-title">⚖️ Privacy e Termini</h1><p class="desc">DaQuiDex è gratuita per tutti. Qui trovi, in italiano semplice, come vengono trattati i tuoi dati, le regole d’uso dell’app e la dicitura sull’app non ufficiale Pokémon.</p><p class="legal-updated">Ultimo aggiornamento: 15 dicembre 2026 · Versione app 2026.12.15.46</p><div class="legal-jump"><button type="button" data-legal-target="legal-unofficial">App non ufficiale</button><button type="button" data-legal-target="legal-privacy">Privacy</button><button type="button" data-legal-target="legal-terms">Termini d’uso</button></div>
+</form></div></section><section class="view" id="legal"><button class="pdq-back" type="button" data-back="1">← Indietro</button><p class="legal-eyebrow">Trasparenza, senza giri di parole</p><h1 class="page-title">⚖️ Privacy e Termini</h1><p class="desc">DaQuiDex è gratuita per tutti. Qui trovi, in italiano semplice, come vengono trattati i tuoi dati, le regole d’uso dell’app e la dicitura sull’app non ufficiale Pokémon.</p><p class="legal-updated">Ultimo aggiornamento: 15 dicembre 2026 · Versione app 2026.12.15.47</p><div class="legal-jump"><button type="button" data-legal-target="legal-unofficial">App non ufficiale</button><button type="button" data-legal-target="legal-privacy">Privacy</button><button type="button" data-legal-target="legal-terms">Termini d’uso</button></div>
 <div class="legal-card legal-unofficial" id="legal-unofficial"><h2>⭐ App non ufficiale Pokémon</h2><p><strong>DaQuiDex è un progetto indipendente e non ufficiale.</strong> Non è affiliato, approvato, sponsorizzato o in alcun modo collegato a Nintendo, Creatures Inc., GAME FREAK inc. o The Pokémon Company.</p><p>Pokémon, i nomi dei Pokémon, i nomi dei set e degli altri prodotti, i marchi, le immagini delle carte e gli altri contenuti protetti appartengono ai rispettivi proprietari. In DaQuiDex sono mostrati solo in modo descrittivo, per permetterti di riconoscere, organizzare e tenere sotto controllo la <strong>tua collezione personale</strong>.</p><p>DaQuiDex non vende carte Pokémon e non è un negozio ufficiale: è uno strumento gratuito per collezionisti, creato da Emanuele Raffa nell’ambito del progetto PARTO DA QUI.</p></div>
 <div class="legal-card" id="legal-privacy"><h2>🔒 Privacy</h2>
 <h3>Chi tratta i tuoi dati</h3><p>DaQuiDex è un progetto personale di <strong>Emanuele Raffa</strong> (PARTO DA QUI). Per qualsiasi domanda sulla privacy, o per esercitare i tuoi diritti, puoi scrivere a <a href="mailto:emanueleraffa@icloud.com">emanueleraffa@icloud.com</a>. Non vengono raccolti dati per pubblicità mirata e i tuoi dati non vengono venduti.</p>
@@ -3829,7 +3829,7 @@ function parseOCR(text){
   let number='';
   if(numMatch)number=(numMatch[1]+(numMatch[2]&&numMatch[0].includes('/')?'/'+numMatch[2]:numMatch[2]||'')).toUpperCase().replace(/\s/g,'');
   const lines=text.split('\n').map(l=>l.replace(/[^A-Za-zÀ-ÿ0-9'& .-]/g,' ').replace(/\s+/g,' ').trim())
-    .filter(l=>l.length>=3&&/[A-Za-zÀ-ÿ]{3}/.test(l)
+    .filter(l=>l.length>=3&&(/[A-Za-zÀ-ÿ]{3}/.test(l)||/[A-Za-zÀ-ÿ]{2}[-'][A-Za-zÀ-ÿ]/.test(l)) /* Ho-Oh, Farfetch'd */
       &&!/\b(basic|stage|fase|evolves|evolve|si evolve|pokemon|pokémon|trainer|allenatore|energia|energy|supporter|stadium|stadio|item|strumento)\b/i.test(l)
       &&!/\b(peso|weight|altezza|height|kg|lbs|debolezza|weakness|resistenza|resistance|ritirata|retreat|illustratore|illustrator|danni|damage|mazzo|deck)\b/i.test(l)
       &&!/^N\.?\s*\d+/i.test(l));
@@ -3841,8 +3841,9 @@ function parseOCR(text){
     return{cand,score:plaus*10-i*0.7+(/[A-ZÀ-Ÿ]/.test(cand)?0.4:0)};
   }).sort((a,b)=>b.score-a.score);
   let name=(scored[0]&&scored[0].score>2?scored[0].cand:'').trim();
-  // tieni le prime 3 parole significative
-  name=name.split(' ').slice(0,4).join(' ');
+  /* Via token spazzatura ai bordi prima del taglio, altrimenti
+   * "i Palla di Riso Gustosa" perdeva l'ultima parola. */
+  name=(typeof scanStripEdgeGarbage==='function'?scanStripEdgeGarbage(name.split(' ')):name.split(' ')).slice(0,5).join(' ');
   return{name,number};
 }
 async function downscaleImage(blob){
@@ -4089,6 +4090,21 @@ function scanGuessLanguage(text){
   if(/\b(damage|deck|discard|draw|coin|heads|tails)\b/.test(t))en+=2;
   return it>en?'it':(en>it?'en':'');
 }
+/* Token spazzatura ai bordi del crop nome (bordo pill BASE a sinistra,
+ * icona tipo/PS a destra): OCR legge "f Heracross", "Pikachu i",
+ * "Cacnea e", "i Palla di Riso Gustosa". Se in mezzo c'è un nome vero
+ * (>=4 lettere) i token corti ai bordi si buttano; X/Y/ex/GX/Mr restano
+ * perché fanno parte del nome (Mega Charizard X ex, Mr. Mime). */
+function scanStripEdgeGarbage(words){
+  const keep=/^(ex|gx|x|y|mr\.?)$/i;
+  const letters=w=>w.replace(/[^A-Za-zÀ-ÿ]/g,'').length;
+  const out=[...words];
+  while(out.length>1&&letters(out[0])<=2&&!keep.test(out[0])
+    &&out.slice(1).some(w=>letters(w)>=4))out.shift();
+  while(out.length>1&&letters(out[out.length-1])<=2&&!keep.test(out[out.length-1])
+    &&out.slice(0,-1).some(w=>letters(w)>=4))out.pop();
+  return out;
+}
 function scanCleanName(raw){
   let name=String(raw||'')
     .replace(/[|]/g,'I').replace(/[“”«»]/g,'').replace(/\s+/g,' ').trim()
@@ -4104,16 +4120,16 @@ function scanCleanName(raw){
     .replace(/([a-zà-ÿ]{4,})ex\b/g,'$1 ex').replace(/\bEx\b/g,'ex').replace(/\bGX\b/g,'GX').replace(/\bVmax\b/gi,'VMAX')
     .replace(/\bVstar\b/gi,'VSTAR').replace(/\bVunion\b/gi,'V-UNION');
   const stop=/^(pokemon|pokémon|trainer|allenatore|energia|energy|supporter|supporto|aiuto|stadium|stadio|item|strumento|basic|base|stage|fase)$/i;
-  const words=name.split(' ').filter(w=>w&&!stop.test(w));
+  const words=scanStripEdgeGarbage(name.split(' ').filter(w=>w&&!stop.test(w)));
   /* Tieni fino a 4 parole: nomi con forme/suffissi (es. "Mega Charizard X ex") */
-  return words.slice(0,4).join(' ').trim();
+  return words.slice(0,5).join(' ').trim(); /* 5: "Allenamento di Tell e Pat" */
 }
 /* Plausibilità nome OCR (screenshot reali 2026-12-14 23:05-23:11):
  * "4 2ST who", "Mii ia", "toso i", "Peso. 51.3 kg" NON sono nomi carta.
  * Un nome spazzatura inquina query e ranking: va scartato (o tenuto solo
  * come frammento debole) e la ricerca deve appoggiarsi a numero/totale. */
 function scanNamePlausibility(raw){
-  const name=String(raw||'').replace(/\s+/g,' ').trim();
+  const name=scanStripEdgeGarbage(String(raw||'').replace(/\s+/g,' ').trim().split(' ').filter(Boolean)).join(' ');
   if(!name)return 0;
   if(/[\u3040-\u30ff\u4e00-\u9fff]/.test(name))return 0.9;
   if(/\b(peso|weight|altezza|height|kg|lbs|debolezza|weakness|resistenza|resistance|ritirata|retreat|illustratore|illustrator|evolve|evolves|danni|damage|mazzo|deck|scarta|discard|pesca|draw|moneta|coin)\b/i.test(name))return 0;
@@ -4130,7 +4146,10 @@ function scanNamePlausibility(raw){
   const vowelRatio=vowels/Math.max(1,letters.length);
   if(vowelRatio<0.16)return 0.1;
   const strong=tokens.filter(t=>/^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'&.-]{3,}$/.test(t)&&/[aeiouàèéìòù]/i.test(t));
-  const short=tokens.filter(t=>t.replace(/[^A-Za-zÀ-ÿ]/g,'').length<=2);
+  /* Connettori italiani veri nei nomi Allenatore ("Palla di Riso Gustosa",
+   * "Allenamento di Tell e Pat"): non sono spazzatura OCR. */
+  const connector=/^(di|e|a|il|lo|la|le|gli|del|della|dei|delle|da|in|con|su|per|ex|gx|x|y|mr\.?)$/i;
+  const short=tokens.filter(t=>t.replace(/[^A-Za-zÀ-ÿ]/g,'').length<=2&&!connector.test(t));
   let score=0.25;
   if(strong.length)score+=0.45;
   if(tokens.length===1&&strong.length)score+=0.2;
@@ -4143,7 +4162,7 @@ function scanNamePlausibility(raw){
   if(/^(Mr\.?|Mime|Ho-Oh|Porygon|Farfetch|Sirfetch)/i.test(name))score+=0.25;
   if(/\b(ex|GX|VMAX|VSTAR|V-UNION)$/i.test(name)&&strong.length)score+=0.1;
   if(short.length>=2&&!strong.length)score-=0.35; /* Mii ia */
-  if(short.length&&tokens.length>1&&!/^(Mr\.?|Jr\.?|ex|GX|V|X|Y)$/i.test(tokens[tokens.length-1]))score-=0.3; /* toso i */
+  if(short.length&&tokens.length>1&&strong.length<2&&!/^(Mr\.?|Jr\.?|ex|GX|V|X|Y)$/i.test(tokens[tokens.length-1]))score-=0.3; /* toso i */
   if(/(.)\1\1/.test(letters.toLowerCase()))score-=0.15;
   if(tokens.some(t=>/^(who|the|and|with|from|this|that)$/i.test(t)))score-=0.45;
   if(name===name.toLowerCase()&&tokens.length>1)score-=0.12;
@@ -4803,7 +4822,7 @@ function batchEnhanceCanvas(ctx,w,h,mode){
  * totale/codice speciale, full art/ex testo bianco, Allenatore/Energia
  * nome sotto la categoria, CJK nome nella stessa fascia alta. */
 const SCAN_CARD_ROIS={
-  name:{x:0.165,y:0.018,w:0.54,h:0.095},
+  name:{x:0.165,y:0.018,w:0.54,h:0.082}, /* h 8,2%: fuori la cornice illustrazione in basso, che in PSM7 confondeva l'OCR (Cacnea/Heracross catalogo: nome perso -> esatto) */
   nameWide:{x:0.045,y:0.012,w:0.76,h:0.115},
   categoryName:{x:0.045,y:0.070,w:0.72,h:0.105},
   bottomLeft:{x:0.015,y:0.885,w:0.52,h:0.105},
@@ -4903,6 +4922,12 @@ async function batchPrepareImages(blob){
       nameOnlyGray:lazy(()=>cropCorner(SCAN_CARD_ROIS.name.x,SCAN_CARD_ROIS.name.y,SCAN_CARD_ROIS.name.w,SCAN_CARD_ROIS.name.h,'gray',1100)),
       nameWide:lazy(()=>cropCorner(SCAN_CARD_ROIS.nameWide.x,SCAN_CARD_ROIS.nameWide.y,SCAN_CARD_ROIS.nameWide.w,SCAN_CARD_ROIS.nameWide.h,'normthr',1400)),
       categoryName:lazy(()=>cropCorner(SCAN_CARD_ROIS.categoryName.x,SCAN_CARD_ROIS.categoryName.y,SCAN_CARD_ROIS.categoryName.w,SCAN_CARD_ROIS.categoryName.h,'normthr',1400)),
+      /* Carta con margine/binder in foto e rect non rilevato: il nome sta
+       * più in basso del previsto (foto reali 14/12: nome a y~12-19% della
+       * foto, ROI nome sul tessuto binder). Fasce spostate in giù, usate
+       * solo se il nome manca ancora: caso buono invariato. */
+      nameBandDown:lazy(()=>cropCorner(0.02,0.075,0.74,0.14,'gray',1700)),
+      categoryDown:lazy(()=>cropCorner(0.045,0.145,0.72,0.105,'normthr',1400)),
       nameOnlyInset:lazy(()=>cropCorner(0.20,0.055,0.50,0.095,'normthr',1100)),
       codeLine:lazy(()=>cropCorner(SCAN_CARD_ROIS.codeLine.x,SCAN_CARD_ROIS.codeLine.y,SCAN_CARD_ROIS.codeLine.w,SCAN_CARD_ROIS.codeLine.h,'normthr',800)),
       /* 2° particolare intero: illustratore + J + DLR IT + 004/103 + ● */
@@ -5080,6 +5105,20 @@ async function batchRecognize(file,onStep){
       await add(imgs.corners?.categoryName,7,'topLeft',1.7,
         {whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÀÈÉÌÒÙàèéìòù0123456789 .'-&"});
       merged=batchMergeReads(reads);
+    }
+    if(!merged.name){
+      /* Nome ancora mancante: carta probabilmente con margine/binder e
+       * rect non rilevato, nome più in basso nella foto. PSM6 sulla fascia
+       * larga spostata (legge "Palla di Riso Gustosa" sulla foto reale). */
+      onStep?.('Cerco il nome più in basso (carta con margine nella foto)…');
+      await add(imgs.corners?.nameBandDown,6,'topLeft',1.55,
+        {whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÀÈÉÌÒÙàèéìòù0123456789 .'-&"});
+      merged=batchMergeReads(reads);
+      if(!merged.name){
+        await add(imgs.corners?.categoryDown,7,'topLeft',1.5,
+          {whitelist:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÀÈÉÌÒÙàèéìòù0123456789 .'-&"});
+        merged=batchMergeReads(reads);
+      }
     }
   }
   if(!strong(merged)){
@@ -7245,7 +7284,7 @@ function appUpdateChanged(baseline,current){
 }
 /* NEWS-PURE-END */
 const NEWS_KEY='daqu dex_news_v1',NEWS_SETTINGS_KEY='daqu dex_settings_v1';
-const APP_VERSION='2026.12.15.46';
+const APP_VERSION='2026.12.15.47';
 /* Prodotti sigillati (box, ETB, buste): nessuna fonte gratuita affidabile trovata.
    Struttura pronta: quando ci sarà una fonte stabile, i prodotti andranno qui
    come {name,date,note} e compariranno nella sezione Novità senza altre modifiche. */
