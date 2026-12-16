@@ -18,7 +18,7 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.16.89';
+const SW_VERSION = '2026.12.16.90';
 const CACHE_NAME = 'daquidex-shell-' + SW_VERSION;
 const RUNTIME_CACHE = 'daquidex-images-v3';
 const API_CACHE = 'daquidex-api-v3';
@@ -123,11 +123,16 @@ async function handleNavigation(request, event) {
     }).catch(() => {}));
     const response = await Promise.race([
       network,
-      new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 1200))
+      new Promise((resolve) => setTimeout(() => resolve(null), 1200))
     ]);
     if (response && response.ok) return response;
     const cached = await caches.match(INDEX_URL, { ignoreSearch: true });
-    return cached || response;
+    if (cached) return cached;
+    if (response) return response;
+    /* Rete lenta e nessuna cache: aspetta la rete vera, niente
+       pagina offline artificiale mentre sta ancora arrivando. */
+    const late = await network;
+    return late && late.ok ? late : (late || offlineFallback());
   } catch (error) {
     const cached = await caches.match(INDEX_URL, { ignoreSearch: true });
     return cached || offlineFallback();
@@ -137,18 +142,38 @@ async function handleNavigation(request, event) {
 /* Icone e manifest: risposta immediata dalla cache, aggiornamento dietro. */
 async function handleShellAsset(request, event) {
   const cache = await caches.open(CACHE_NAME);
-  const cached = await cache.match(request, { ignoreSearch: true });
+  /* Chiave normalizzata senza query: ?v=timestamp non deve creare
+     copie duplicate né far rispondere la copia vecchia. */
+  const keyUrl = new URL(request.url);
+  keyUrl.search = '';
+  const key = keyUrl.href;
+  const isReel = /\/latest-reel\.(?:json|jpg)$/.test(keyUrl.pathname);
+  const cached = await cache.match(key);
   const network = fetch(request.url, {
     cache: 'no-cache',
     credentials: 'same-origin'
   })
     .then((response) => {
       if (response && response.ok) {
-        cache.put(request, response.clone()).catch(() => {});
+        const put = cache.put(key, response.clone()).catch(() => {});
+        if (event) event.waitUntil(put);
       }
       return response;
     })
     .catch(() => null);
+  if (isReel) {
+    /* Reel: network-first (il cron aggiorna json/cover), cache solo
+       fallback se la rete è lenta o assente. Senza cache si aspetta
+       la rete: niente errore artificiale. */
+    const fresh = await Promise.race([
+      network,
+      new Promise((resolve) => setTimeout(() => resolve(null), 2500))
+    ]);
+    if (fresh && fresh.ok) return fresh;
+    if (cached) { if (event) event.waitUntil(network); return cached; }
+    const late = fresh || await network;
+    return late || Response.error();
+  }
   if (cached) {
     event.waitUntil(network);
     return cached;
@@ -201,12 +226,22 @@ function shouldCachePublicApi(url) {
   return false;
 }
 
+function apiCacheKey(request) {
+  const url = new URL(request.url);
+  const params = [...url.searchParams.entries()]
+    .filter(([k]) => !/^(?:v|t|_|utm_.*|cache|ts)$/i.test(k))
+    .sort((a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]));
+  url.search = '';
+  params.forEach(([k, v]) => url.searchParams.append(k, v));
+  return url.href;
+}
+
 async function cachedApiResponse(cache, request) {
-  const cached = await cache.match(request);
+  const cached = await cache.match(apiCacheKey(request));
   if (!cached) return null;
   const at = Number(cached.headers.get('x-daquidex-cached-at') || 0);
   if (!at || Date.now() - at > 7 * 24 * 3600 * 1000) {
-    await cache.delete(request).catch(() => {});
+    await cache.delete(apiCacheKey(request)).catch(() => {});
     return null;
   }
   return cached;
@@ -224,25 +259,25 @@ async function handlePublicApi(request, event) {
         statusText: response.statusText,
         headers
       });
-      await cache.put(request, copy).catch(() => {});
-      if (++runtimePuts % 20 === 0) trimRuntimeCache(cache, 160).catch(() => {});
+      await cache.put(apiCacheKey(request), copy).catch(() => {});
+      if (++runtimePuts % 20 === 0 && event) {
+        event.waitUntil(trimRuntimeCache(cache, 160).catch(() => {}));
+      }
     }
     return response;
   });
-  try {
-    const response = await Promise.race([
-      network,
-      new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 2500))
-    ]);
-    if (response && response.ok) return response;
-    const cached = await cachedApiResponse(cache, request);
-    return cached || response;
-  } catch (error) {
-    event.waitUntil(network.catch(() => {}));
-    const cached = await cachedApiResponse(cache, request);
-    if (cached) return cached;
-    throw error;
-  }
+  const response = await Promise.race([
+    network.catch(() => null),
+    new Promise((resolve) => setTimeout(() => resolve(null), 2500))
+  ]);
+  if (response && response.ok) return response;
+  const cached = await cachedApiResponse(cache, request);
+  if (cached) { event.waitUntil(network.catch(() => {})); return cached; }
+  if (response) return response;
+  /* Rete lenta e nessuna cache: aspetta la risposta vera invece di
+     inventare un errore di timeout. */
+  const late = await network;
+  return late;
 }
 
 self.addEventListener('fetch', (event) => {
