@@ -18,7 +18,7 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.16.101';
+const SW_VERSION = '2026.12.16.102';
 const CACHE_NAME = 'daquidex-shell-' + SW_VERSION;
 const RUNTIME_CACHE = 'daquidex-images-v3';
 const API_CACHE = 'daquidex-api-v3';
@@ -357,7 +357,8 @@ self.addEventListener('periodicsync', (event) => {
       const cache = await caches.open('daquidex-notif-state');
       const notifyRes = await cache.match('notify-new-sets');
       const notifyOn = !notifyRes || (await notifyRes.json().catch(() => true)) !== false;
-      if (!notifyOn) return;
+      /* Le fiere salvate avvisano anche se gli avvisi novità sono spenti. */
+      if (notifyOn) {
 
       /* Nuovi set in tutti i cataloghi IT/EN/JP/ZH. La prima lettura registra
          soltanto lo stato iniziale, senza avvisi a raffica. */
@@ -410,6 +411,37 @@ self.addEventListener('periodicsync', (event) => {
       }
       if (changed) {
         await cache.put('calendar-notified', new Response(JSON.stringify([...notified].slice(-200)), { headers: { 'Content-Type': 'application/json' } }));
+      }
+      }
+
+      /* Fiere in Italia salvate dall'utente: la pagina sincronizza in
+         Cache Storage solo id, nome, date e città. Avvisi locali a
+         30, 7, 1 e 0 giorni; nessuna posizione e nessun dato personale. */
+      const fairsRes = await cache.match('fairs-saved');
+      const savedFairs = fairsRes ? await fairsRes.json().catch(() => []) : [];
+      if (Array.isArray(savedFairs) && savedFairs.length) {
+        const fairNotifiedRes = await cache.match('fairs-notified');
+        const fairNotified = new Set(fairNotifiedRes ? await fairNotifiedRes.json().catch(() => []) : []);
+        let fairChanged = false;
+        const fairNow = new Date();
+        const fairTodayUtc = Date.UTC(fairNow.getFullYear(), fairNow.getMonth(), fairNow.getDate());
+        for (const fair of savedFairs.slice(0, 100)) {
+          if (!fair || !fair.id || !fair.start) continue;
+          const days = Math.round((Date.parse(fair.start + 'T00:00:00Z') - fairTodayUtc) / 86400000);
+          if (![30, 7, 1, 0].includes(days)) continue;
+          const key = fair.id + ':' + fair.start + ':' + days;
+          if (fairNotified.has(key)) continue;
+          fairNotified.add(key); fairChanged = true;
+          if (self.registration.showNotification) {
+            await self.registration.showNotification('🎪 Fiera salvata', {
+              body: (days === 0 ? 'Inizia oggi' : days === 1 ? 'Inizia domani' : 'Inizia tra ' + days + ' giorni') + ': ' + fair.name + (fair.city ? ' · ' + fair.city : ''),
+              tag: 'daquidex-fair-' + key, icon: 'icons/icon-192.png'
+            });
+          }
+        }
+        if (fairChanged) {
+          await cache.put('fairs-notified', new Response(JSON.stringify([...fairNotified].slice(-200)), { headers: { 'Content-Type': 'application/json' } }));
+        }
       }
     } catch (e) { /* best-effort: nessun errore all'utente */ }
   })());
