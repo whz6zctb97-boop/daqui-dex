@@ -18,7 +18,7 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.16.98';
+const SW_VERSION = '2026.12.16.99';
 const CACHE_NAME = 'daquidex-shell-' + SW_VERSION;
 const RUNTIME_CACHE = 'daquidex-images-v3';
 const API_CACHE = 'daquidex-api-v3';
@@ -185,7 +185,23 @@ async function handleShellAsset(request, event) {
 const PUBLIC_IMAGE_HOSTS = new Set([
   'assets.tcgdex.net',
   'tcgplayer-cdn.tcgplayer.com',
-  'images.pokemontcg.io'
+  'images.pokemontcg.io',
+  /* Immagini pubbliche delle prossime uscite: solo host scelti nel
+     calendario curato, cache limitata e senza dati personali. */
+  'www.pokemon.com',
+  'cdn.shopify.com',
+  'www.gamelife.it',
+  'ebicollectibles.com',
+  'cdn.prod.website-files.com',
+  'www.pokecado.ch',
+  'boosterboyz.com',
+  'tcgeurope.it',
+  'collectorsedge.co.uk',
+  'df91xcjifaff3.cloudfront.net',
+  'www.miniaturemarket.com',
+  'amazingtoys.cstatic.io',
+  'www.kantopost.com',
+  'billsarchive.com'
 ]);
 const PUBLIC_API_HOSTS = new Set(['api.tcgdex.net', 'api.carddex.dev']);
 
