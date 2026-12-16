@@ -18,7 +18,7 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.16.99';
+const SW_VERSION = '2026.12.16.100';
 const CACHE_NAME = 'daquidex-shell-' + SW_VERSION;
 const RUNTIME_CACHE = 'daquidex-images-v3';
 const API_CACHE = 'daquidex-api-v3';
@@ -121,6 +121,8 @@ async function handleNavigation(request, event) {
         await cache.put(INDEX_URL, copy);
       }
     }).catch(() => {}));
+    const cachedFirst = await caches.match(INDEX_URL, { ignoreSearch: true });
+    if (cachedFirst) return cachedFirst;
     const response = await Promise.race([
       network,
       new Promise((resolve) => setTimeout(() => resolve(null), 1200))
@@ -165,12 +167,12 @@ async function handleShellAsset(request, event) {
     /* Reel: network-first (il cron aggiorna json/cover), cache solo
        fallback se la rete è lenta o assente. Senza cache si aspetta
        la rete: niente errore artificiale. */
+    if (cached) { if (event) event.waitUntil(network); return cached; }
     const fresh = await Promise.race([
       network,
       new Promise((resolve) => setTimeout(() => resolve(null), 2500))
     ]);
     if (fresh && fresh.ok) return fresh;
-    if (cached) { if (event) event.waitUntil(network); return cached; }
     const late = fresh || await network;
     return late || Response.error();
   }
@@ -267,20 +269,19 @@ async function cachedApiResponse(cache, request) {
 
 async function handlePublicApi(request, event) {
   const cache = await caches.open(API_CACHE);
-  const network = fetch(request).then(async (response) => {
-    if (response && response.ok) {
-      const headers = new Headers(response.headers);
-      headers.delete('content-encoding');headers.delete('content-length');
-      headers.set('x-daquidex-cached-at', String(Date.now()));
-      const copy = new Response(await response.clone().arrayBuffer(), {
-        status: response.status,
-        statusText: response.statusText,
-        headers
-      });
-      await cache.put(apiCacheKey(request), copy).catch(() => {});
-      if (++runtimePuts % 20 === 0 && event) {
-        event.waitUntil(trimRuntimeCache(cache, 160).catch(() => {}));
-      }
+  const network = fetch(request).then((response) => {
+    if (response && response.ok && event) {
+      const clone = response.clone();
+      event.waitUntil((async () => {
+        const headers = new Headers(clone.headers);
+        headers.delete('content-encoding');headers.delete('content-length');
+        headers.set('x-daquidex-cached-at', String(Date.now()));
+        const copy = new Response(await clone.arrayBuffer(), {
+          status: clone.status, statusText: clone.statusText, headers
+        });
+        await cache.put(apiCacheKey(request), copy).catch(() => {});
+        if (++runtimePuts % 20 === 0) await trimRuntimeCache(cache, 160).catch(() => {});
+      })().catch(() => {}));
     }
     return response;
   });
