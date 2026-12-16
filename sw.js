@@ -18,7 +18,7 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.16.97';
+const SW_VERSION = '2026.12.16.98';
 const CACHE_NAME = 'daquidex-shell-' + SW_VERSION;
 const RUNTIME_CACHE = 'daquidex-images-v3';
 const API_CACHE = 'daquidex-api-v3';
@@ -147,7 +147,7 @@ async function handleShellAsset(request, event) {
   const keyUrl = new URL(request.url);
   keyUrl.search = '';
   const key = keyUrl.href;
-  const isReel = /\/latest-reel\.(?:json|jpg)$/.test(keyUrl.pathname);
+  const isReel = /\/latest-reel(?:-cover)?\.(?:json|jpg)$/.test(keyUrl.pathname);
   const cached = await cache.match(key);
   const network = fetch(request.url, {
     cache: 'no-cache',
@@ -203,8 +203,10 @@ async function handlePublicImage(request, event) {
   if (cached) return cached;
   const response = await fetch(request);
   if (response && response.ok) {
+    handlePublicImage._puts = (handlePublicImage._puts || 0) + 1;
+    const shouldTrim = handlePublicImage._puts % 20 === 0;
     event.waitUntil(cache.put(request, response.clone())
-      .then(() => trimRuntimeCache(cache, 180)).catch(() => {}));
+      .then(() => shouldTrim ? trimRuntimeCache(cache, 180) : null).catch(() => {}));
   }
   return response;
 }
