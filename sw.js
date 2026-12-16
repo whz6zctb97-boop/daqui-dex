@@ -18,7 +18,7 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.16.96';
+const SW_VERSION = '2026.12.16.97';
 const CACHE_NAME = 'daquidex-shell-' + SW_VERSION;
 const RUNTIME_CACHE = 'daquidex-images-v3';
 const API_CACHE = 'daquidex-api-v3';
@@ -335,23 +335,62 @@ self.addEventListener('periodicsync', (event) => {
   if (event.tag !== 'daquidex-daily-check') return;
   event.waitUntil((async () => {
     try {
-      const res = await fetch('https://api.tcgdex.net/v2/it/sets');
-      if (!res.ok) return;
-      const sets = await res.json();
-      const ids = (sets || []).map((s) => String(s.id));
       const cache = await caches.open('daquidex-notif-state');
-      const prevRes = await cache.match('known-sets');
-      const prev = prevRes ? await prevRes.json() : null;
-      await cache.put('known-sets', new Response(JSON.stringify(ids), { headers: { 'Content-Type': 'application/json' } }));
-      const notifyRes=await cache.match('notify-new-sets');const notifyOn=!notifyRes||(await notifyRes.json().catch(()=>true))!==false;
-      if (prev&&prev.length&&notifyOn) {
-        const fresh = ids.filter((id) => !prev.includes(id));
-        if (fresh.length && self.registration.showNotification) {
-          await self.registration.showNotification('🗂️ Novità in DaQuiDex', {
-            body: fresh.length + ' nuovi set Pokémon da vedere.',
-            tag: 'daquidex-new-sets', icon: 'icons/icon-192.png'
+      const notifyRes = await cache.match('notify-new-sets');
+      const notifyOn = !notifyRes || (await notifyRes.json().catch(() => true)) !== false;
+      if (!notifyOn) return;
+
+      /* Nuovi set in tutti i cataloghi IT/EN/JP/ZH. La prima lettura registra
+         soltanto lo stato iniziale, senza avvisi a raffica. */
+      const langs = ['it', 'en', 'ja', 'zh-tw', 'zh-cn'];
+      const results = await Promise.all(langs.map(async (lang) => {
+        try {
+          const res = await fetch('https://api.tcgdex.net/v2/' + lang + '/sets');
+          if (!res.ok) return null;
+          const sets = await res.json();
+          return Array.isArray(sets) ? sets.map((set) => lang + ':' + String(set.id)) : null;
+        } catch (e) { return null; }
+      }));
+      if (results.every(Boolean)) {
+        const ids = results.flat();
+        const prevRes = await cache.match('known-sets-all');
+        const prev = prevRes ? await prevRes.json().catch(() => null) : null;
+        await cache.put('known-sets-all', new Response(JSON.stringify(ids), { headers: { 'Content-Type': 'application/json' } }));
+        if (Array.isArray(prev) && prev.length) {
+          const prevSet = new Set(prev);
+          const fresh = ids.filter((id) => !prevSet.has(id));
+          if (fresh.length && self.registration.showNotification) {
+            await self.registration.showNotification('🗂️ Novità in DaQuiDex', {
+              body: fresh.length + (fresh.length === 1 ? ' nuovo set Pokémon da vedere.' : ' nuovi set Pokémon da vedere.'),
+              tag: 'daquidex-new-sets', icon: 'icons/icon-192.png'
+            });
+          }
+        }
+      }
+
+      /* Date del calendario curato: avviso locale a 7, 1 e 0 giorni.
+         Questa lista minima va tenuta allineata a RELEASE_CALENDAR in index.html. */
+      const calendar = [{"id":"valentines-box-2027","name":"Valentine's Box","date":"2027-01-15","confidence":"official"},{"id":"collezione-san-valentino-it-2027","name":"Collezione San Valentino con buste Colleziona e condividi","date":"2027-01-15","confidence":"reported"},{"id":"zh-cn-chaoqun-huakong-2027","name":"超群划空","date":"2027-01-15","confidence":"official"},{"id":"zh-cn-juesheng-paidang-2027","name":"决胜拍档 · confezioni regalo","date":"2027-01-15","confidence":"reported"},{"id":"colpi-danzanti-prerelease-2027","name":"Tornei prerelease · Megaevoluzione - Colpi Danzanti","date":"2027-01-23","confidence":"official"},{"id":"pokemon-day-2027-collection","name":"Pokémon Day 2027 Collection","date":"2027-01-29","confidence":"reported"},{"id":"wonderful-waters-mini-tins-2027","name":"Mini Tin Splendide Acque / Wonderful Waters Mini Tins","date":"2027-01-29","confidence":"reported"},{"id":"colpi-danzanti-live-2027","name":"Megaevoluzione - Colpi Danzanti su GCC Pokémon Live","date":"2027-02-04","confidence":"official"},{"id":"colpi-danzanti-it-2027","name":"Megaevoluzione - Colpi Danzanti","date":"2027-02-06","confidence":"official"},{"id":"flowing-fists-en-2027","name":"Mega Evolution—Flowing Fists","date":"2027-02-06","confidence":"official"},{"id":"mega-rayquaza-premium-tournament-2027","name":"Mega Rayquaza ex Premium Tournament Collection","date":"2027-02-12","confidence":"official"},{"id":"collezione-torneo-premium-mega-rayquaza-it-2027","name":"Collezione torneo premium Mega Rayquaza-ex","date":"2027-02-13","confidence":"reported"},{"id":"heroic-charge-tins-2027","name":"Heroic Charge Tins","date":"2027-02-12","confidence":"reported"},{"id":"carica-eroica-it-2027","name":"Scatola da collezione Carica Eroica","date":"2027-02-13","confidence":"reported"},{"id":"mega-x-mega-parade-jp-2027","name":"MEGA×MEGAパレード / MEGA x MEGA Parade","date":"2027-02-19","confidence":"rumor"},{"id":"mega-attack-special-set-jp-2027","name":"メガアタックスペシャルセット / MEGA Attack Special Set","date":"2027-03-19","confidence":"rumor"},{"id":"magma-heartbeat-jp-2027","name":"マグマの鼓動 / Magma Heartbeat","date":"2027-05-21","confidence":"rumor"},{"id":"lightning-impact-jp-2027","name":"イナズマの衝撃 / Lightning Impact","date":"2027-05-21","confidence":"rumor"},{"id":"aurora-ripples-jp-2027","name":"オーロラの波紋 / Aurora Ripples","date":"2027-05-21","confidence":"rumor"},{"id":"battle-start-decks-jp-2027","name":"Battle Start Decks Pokémon ex★","date":"2027-05-21","confidence":"rumor"}];
+      const notifiedRes = await cache.match('calendar-notified');
+      const notified = new Set(notifiedRes ? await notifiedRes.json().catch(() => []) : []);
+      const now = new Date();
+      const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      let changed = false;
+      for (const item of calendar) {
+        const days = Math.round((Date.parse(item.date + 'T00:00:00Z') - todayUtc) / 86400000);
+        if (![7, 1, 0].includes(days)) continue;
+        const key = item.id + ':' + days;
+        if (notified.has(key)) continue;
+        notified.add(key); changed = true;
+        if (self.registration.showNotification) {
+          await self.registration.showNotification('🗓️ Prossima uscita Pokémon', {
+            body: (days === 0 ? 'Esce oggi' : days === 1 ? 'Esce domani' : 'Esce tra 7 giorni') + ': ' + item.name + ' · ' + (item.confidence === 'official' ? 'confermata' : 'da confermare'),
+            tag: 'daquidex-calendar-' + key, icon: 'icons/icon-192.png'
           });
         }
+      }
+      if (changed) {
+        await cache.put('calendar-notified', new Response(JSON.stringify([...notified].slice(-200)), { headers: { 'Content-Type': 'application/json' } }));
       }
     } catch (e) { /* best-effort: nessun errore all'utente */ }
   })());
