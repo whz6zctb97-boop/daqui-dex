@@ -18,7 +18,7 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.16.107';
+const SW_VERSION = '2026.12.16.108';
 const CACHE_NAME = 'daquidex-shell-' + SW_VERSION;
 const RUNTIME_CACHE = 'daquidex-images-v3';
 const API_CACHE = 'daquidex-api-v3';
@@ -443,6 +443,55 @@ self.addEventListener('periodicsync', (event) => {
           await cache.put('fairs-notified', new Response(JSON.stringify([...fairNotified].slice(-200)), { headers: { 'Content-Type': 'application/json' } }));
         }
       }
+      /* Prezzi giornalieri: pre-scarico best-effort (Android/Chrome decide
+         quando; NON è un'esecuzione garantita alle 06:00). La pagina
+         sincronizza in Cache Storage solo lingua+id carta e id sigillati,
+         nessun dato personale. I valori grezzi restano in cache locale e
+         DaQuiDex li applica con il riferimento prudente all'apertura;
+         il service worker non può scrivere nel localStorage dell'app. */
+      try {
+        const watchRes = await cache.match('price-watchlist');
+        const watch = watchRes ? await watchRes.json().catch(() => null) : null;
+        if (watch && ((watch.cards || []).length || (watch.sealed || []).length)) {
+          const cards = {}, sealed = {};
+          const queue = (watch.cards || []).slice(0, 600);
+          let idx = 0;
+          const worker = async () => {
+            while (idx < queue.length) {
+              const item = queue[idx++];
+              try {
+                const res = await fetch('https://api.tcgdex.net/v2/' + encodeURIComponent(item.lang || 'it') + '/cards/' + encodeURIComponent(item.id));
+                if (!res.ok) continue;
+                const d = await res.json();
+                if (d && d.pricing) cards[(item.lang || 'it') + '::' + item.id] = {
+                  id: d.id, pricing: d.pricing, variants: d.variants || null,
+                  variants_detailed: Array.isArray(d.variants_detailed) ? d.variants_detailed : []
+                };
+              } catch (e) { /* singola carta saltata */ }
+            }
+          };
+          await Promise.all([worker(), worker(), worker(), worker()]);
+          const sQueue = (watch.sealed || []).slice(0, 300);
+          let sIdx = 0;
+          const sWorker = async () => {
+            while (sIdx < sQueue.length) {
+              const id = sQueue[sIdx++];
+              try {
+                const res = await fetch('https://api.carddex.dev/v1/sealed/' + encodeURIComponent(id));
+                if (!res.ok) continue;
+                const d = await res.json();
+                if (d && d.data && d.data.latest_price) sealed[id] = d.data.latest_price;
+              } catch (e) { /* singolo sigillato saltato */ }
+            }
+          };
+          await Promise.all([sWorker(), sWorker(), sWorker(), sWorker()]);
+          if (Object.keys(cards).length || Object.keys(sealed).length) {
+            await cache.put('price-prefetch', new Response(
+              JSON.stringify({ at: Date.now(), cards, sealed }),
+              { headers: { 'Content-Type': 'application/json' } }));
+          }
+        }
+      } catch (e) { /* best-effort */ }
     } catch (e) { /* best-effort: nessun errore all'utente */ }
   })());
 });
