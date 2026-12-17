@@ -18,7 +18,7 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.17.112';
+const SW_VERSION = '2026.12.17.113';
 const CACHE_NAME = 'daquidex-shell-' + SW_VERSION;
 const RUNTIME_CACHE = 'daquidex-images-v3';
 const API_CACHE = 'daquidex-api-v3';
@@ -105,7 +105,8 @@ function offlineFallback() {
   );
 }
 
-/* Navigazione: rete prima (aggiornamenti immediati), cache solo offline. */
+/* Navigazione: cache immediata (velocità) + aggiornamento in background;
+ * la nuova versione arriva alla riapertura o dal banner aggiornamento. */
 async function handleNavigation(request, event) {
   try {
     /* no-cache: rivalida con il server, niente index vecchio dalla
@@ -164,9 +165,8 @@ async function handleShellAsset(request, event) {
     })
     .catch(() => null);
   if (isReel) {
-    /* Reel: network-first (il cron aggiorna json/cover), cache solo
-       fallback se la rete è lenta o assente. Senza cache si aspetta
-       la rete: niente errore artificiale. */
+    /* Reel: cache immediata + aggiornamento in background (il cron
+       aggiorna json/cover); senza cache si aspetta la rete. */
     if (cached) { if (event) event.waitUntil(network); return cached; }
     const fresh = await Promise.race([
       network,
@@ -287,7 +287,7 @@ async function handlePublicApi(request, event) {
   });
   const response = await Promise.race([
     network.catch(() => null),
-    new Promise((resolve) => setTimeout(() => resolve(null), 2500))
+    new Promise((resolve) => setTimeout(() => resolve(null), 6000))
   ]);
   if (response && response.ok) return response;
   const cached = await cachedApiResponse(cache, request);
