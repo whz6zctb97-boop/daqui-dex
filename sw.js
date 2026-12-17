@@ -18,7 +18,7 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.17.114';
+const SW_VERSION = '2026.12.17.115';
 const CACHE_NAME = 'daquidex-shell-' + SW_VERSION;
 const RUNTIME_CACHE = 'daquidex-images-v3';
 const API_CACHE = 'daquidex-api-v3';
@@ -57,7 +57,7 @@ self.addEventListener('install', (event) => {
     })
     /* Niente skipWaiting forzato qui: la nuova versione si attiva alla
      * chiusura/riapertura dell'app, senza interrompere chi la sta usando.
-     * L'index è comunque network-first, quindi i contenuti sono freschi. */
+     * La navigazione è cache-first con rivalidazione in background: la nuova versione arriva dal banner o alla riapertura. */
   );
 });
 
