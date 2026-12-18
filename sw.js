@@ -2,9 +2,9 @@
  *
  * Strategia prudente:
  * - App shell (index, manifest, icone) in cache: l'app si apre anche offline.
- * - Navigazioni (index.html) NETWORK-FIRST: online si riceve sempre la
- *   versione più recente pubblicata su GitHub Pages; la copia in cache è
- *   solo il fallback offline. Gli aggiornamenti non restano "bloccati".
+ * - Navigazioni (index.html) CACHE-FIRST con rivalidazione in
+ *   background: apertura immediata, nuova versione dal banner o alla
+ *   riapertura, copia in cache come fallback offline.
  * - Icone/manifest: stale-while-revalidate (veloci, si aggiornano da soli).
  * - Runtime cache SOLO per contenuti pubblici: immagini carte/loghi e GET
  *   catalogo/prezzi TCGdex/CardDex (rete prima, cache solo fallback).
@@ -18,7 +18,7 @@
  */
 'use strict';
 
-const SW_VERSION = '2026.12.18.119';
+const SW_VERSION = '2026.12.18.120';
 const CACHE_NAME = 'daquidex-shell-' + SW_VERSION;
 const RUNTIME_CACHE = 'daquidex-images-v3';
 const API_CACHE = 'daquidex-api-v3';
@@ -122,14 +122,15 @@ async function handleNavigation(request, event) {
         await cache.put(INDEX_URL, copy);
       }
     }).catch(() => {}));
-    const cachedFirst = await caches.match(INDEX_URL, { ignoreSearch: true });
+    const _shellCache = await caches.open(CACHE_NAME);
+    const cachedFirst = await _shellCache.match(INDEX_URL, { ignoreSearch: true });
     if (cachedFirst) return cachedFirst;
     const response = await Promise.race([
       network,
       new Promise((resolve) => setTimeout(() => resolve(null), 1200))
     ]);
     if (response && response.ok) return response;
-    const cached = await caches.match(INDEX_URL, { ignoreSearch: true });
+    const cached = await (await caches.open(CACHE_NAME)).match(INDEX_URL, { ignoreSearch: true });
     if (cached) return cached;
     if (response) return response;
     /* Rete lenta e nessuna cache: aspetta la rete vera, niente
@@ -137,7 +138,7 @@ async function handleNavigation(request, event) {
     const late = await network;
     return late && late.ok ? late : (late || offlineFallback());
   } catch (error) {
-    const cached = await caches.match(INDEX_URL, { ignoreSearch: true });
+    const cached = await (await caches.open(CACHE_NAME)).match(INDEX_URL, { ignoreSearch: true });
     return cached || offlineFallback();
   }
 }
@@ -165,14 +166,14 @@ async function handleShellAsset(request, event) {
     })
     .catch(() => null);
   if (isReel) {
-    /* Reel: cache immediata + aggiornamento in background (il cron
-       aggiorna json/cover); senza cache si aspetta la rete. */
-    if (cached) { if (event) event.waitUntil(network); return cached; }
+    /* Reel: rete prima con timeout breve, così un nuovo Reel non resta
+       nascosto dalla cache; fallback alla copia salvata se offline/lento. */
     const fresh = await Promise.race([
       network,
       new Promise((resolve) => setTimeout(() => resolve(null), 2500))
     ]);
     if (fresh && fresh.ok) return fresh;
+    if (cached) { if (event) event.waitUntil(network); return cached; }
     const late = fresh || await network;
     return late || Response.error();
   }
@@ -234,7 +235,7 @@ async function handlePublicImage(request, event) {
 function shouldCachePublicApi(url) {
   /* Mai cacheare ricerche libere: i termini resterebbero nelle chiavi
    * Cache Storage sul dispositivo. Solo catalogo/set/serie/prezzi. */
-  if (url.searchParams.has('name') || url.searchParams.has('q')) return false;
+  if ([...url.searchParams.keys()].some((k) => !/^(?:page|pageSize|include|days)$/i.test(k))) return false;
   if (url.hostname === 'api.tcgdex.net') {
     return /^\/v2\/(?:it|en|ja|zh-tw|zh-cn)\/(?:sets|series)(?:\/|$)/.test(url.pathname) ||
       /^\/v2\/(?:it|en|ja|zh-tw|zh-cn)\/cards\/[^/]+$/.test(url.pathname);
@@ -289,10 +290,9 @@ async function handlePublicApi(request, event) {
     network.catch(() => null),
     new Promise((resolve) => setTimeout(() => resolve(null), 6000))
   ]);
-  if (response && response.ok) return response;
+  if (response) return response; /* anche 404/500: mai mascherati da cache vecchia */
   const cached = await cachedApiResponse(cache, request);
   if (cached) { event.waitUntil(network.catch(() => {})); return cached; }
-  if (response) return response;
   /* Rete lenta e nessuna cache: aspetta la risposta vera invece di
      inventare un errore di timeout. */
   const late = await network;
