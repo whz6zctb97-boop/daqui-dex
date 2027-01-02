@@ -18,7 +18,7 @@
  */
 'use strict';
 
-const SW_VERSION = '2027.01.01.163';
+const SW_VERSION = '2027.01.02.164';
 const CACHE_NAME = 'daquidex-shell-' + SW_VERSION;
 const RUNTIME_CACHE = 'daquidex-images-v3';
 const API_CACHE = 'daquidex-api-v3';
